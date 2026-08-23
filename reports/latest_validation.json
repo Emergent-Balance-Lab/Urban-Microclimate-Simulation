@@ -1,0 +1,363 @@
+{
+  "schema_version": "0.5.0",
+  "validated_at": "2026-08-12T01:30:30+08:00",
+  "project": "UrbanMicroCA",
+  "scope": "sixth-round independent offline building-height candidate provenance, matching, admission, fault, and regression validation",
+  "engineering_status": "PASS_OFFLINE_BUILDING_HEIGHT_CANDIDATE_QC_AND_BOUNDED_SYNTHETIC_MVP_WITH_SCOPED_LIMITATIONS",
+  "scientific_validation_status": "NOT_VALIDATED",
+  "production_deployment_status": "NOT_READY",
+  "source_code_sha256": "4150729a1fb9d220893556046f3144f6b9ec51bbf1c94544bc9955419fbc90b8",
+  "test_summary": {
+    "unittest_all_dependencies": {
+      "command": "PYTHONPATH=src uv run --isolated --no-project --with 'numpy>=1.24' --with 'PyYAML>=6' --with 'jsonschema>=4.23' --with 'referencing>=0.35' --with 'shapely>=2.0' --with 'pyproj>=3.6' python -m unittest discover -s tests -q",
+      "exit_code": 0,
+      "tests_run": 55,
+      "passed": 55,
+      "skipped": 0,
+      "seconds": 43.904
+    },
+    "pytest_all_dependencies": {
+      "command": "PYTHONPATH=src uv run --isolated --no-project --with 'numpy>=1.24' --with 'PyYAML>=6' --with 'jsonschema>=4.23' --with 'referencing>=0.35' --with 'shapely>=2.0' --with 'pyproj>=3.6' --with 'pytest>=8' python -m pytest -q -s -rs",
+      "exit_code": 0,
+      "passed": 55,
+      "skipped": 0,
+      "subtests_passed": 97,
+      "seconds": 44.13
+    },
+    "unittest_default_python": {
+      "command": "PYTHONPATH=src python3 -m unittest discover -s tests -q",
+      "exit_code": 0,
+      "tests_run": 55,
+      "skipped": 5,
+      "seconds": 34.789,
+      "skip_reason": "default interpreter lacks optional jsonschema and/or height-adapter geospatial dependencies; complete evidence is the isolated all-dependency run"
+    },
+    "pytest_project_venv": {
+      "command": "PYTHONPATH=src .venv/bin/python -m pytest -q -s -rs",
+      "exit_code": 1,
+      "error": "No module named pytest",
+      "authoritative": false
+    },
+    "compileall": {
+      "command": "python3 -m compileall -q src tests",
+      "exit_code": 0
+    },
+    "schema_validation": {
+      "count": 8,
+      "height_candidate_schema_sha256": "6a85f0c9504ee9682b10a1e4d6461ce36b984720f26110b4573e079f3b2c7495",
+      "height_candidate_fixture_sha256": "78fe89bf96a4d532ae024f2ff68906237260f5a78b351f202eafb88800c598c5",
+      "meta_valid": true,
+      "source_fixture_valid": true,
+      "generated_match_fixture_valid": true,
+      "coverage_defect_found_and_resolved": true,
+      "negative_cases_rejected": [
+        "candidate output parent traversal",
+        "wrong AOI CRS",
+        "wrong height units",
+        "QC_COMPLETE coverage with null evidence",
+        "QC_FAILED coverage with artifacts",
+        "matched root with NOT_RUN coverage",
+        "license autoapproval",
+        "BY-NC commercial promotion",
+        "unacquired raster nodata claim",
+        "simulation admission promotion"
+      ]
+    }
+  },
+  "height_candidate": {
+    "cli_command": "PYTHONPATH=src .venv/bin/python -m urban_microclimate height-candidate-adapt --candidate data/candidates/shipai_building_height_candidate.json --project-root . --output-dir TMP/output",
+    "clean_cli_exit_code": 8,
+    "fault_cli_exit_code": 9,
+    "adapter_status": "MATCH_QC_COMPLETE_SIMULATION_BLOCKED",
+    "simulation_eligibility": "BLOCKED_CANDIDATE_ONLY",
+    "network_access_performed": false,
+    "model_invoked": false,
+    "run_created": false,
+    "target_writeback_performed": false,
+    "scenario_real_simulation_blocker_preserved": true,
+    "working_crs": "EPSG:32649",
+    "primary_iou_threshold": 0.5,
+    "threshold_status": "SCREENING_ONLY_NOT_SCIENTIFICALLY_VALIDATED",
+    "outputs": [
+      {
+        "name": "shipai_3d_globfp_overture_height_matches.json",
+        "bytes": 30811,
+        "sha256": "320e72f5b5d4bfa926db8ea86f0c79273ef68cec69e35b101a3bd5254db2637e"
+      },
+      {
+        "name": "shipai_3d_globfp_aoi_source_footprints.geojson",
+        "bytes": 311158,
+        "sha256": "7b70bc076d41f0e890e0576d31705be598a6d0461a253fff18dc50487b3ea795"
+      }
+    ]
+  },
+  "source_provenance": {
+    "product": "3D-GloBFP",
+    "observation_year": 2020,
+    "measurement_class": "MODEL_DERIVED_NOT_MEASURED",
+    "zenodo_record_id": 15487037,
+    "figshare_article_id": 28904453,
+    "figshare_file_id": 54101540,
+    "figshare_version": 4,
+    "license": "CC BY 4.0",
+    "archive": {
+      "path": "data/shipai_pilot/source/3d_globfp/2264_112.5_22.5_113.75_23.75_guangdongCN.zip",
+      "bytes": 279684592,
+      "official_md5": "00f97cf17bb6f4276a9ade92d9df0e6c",
+      "sha256": "8f5f15004af1c1e281435f128cca02b5f14782449f9e0982966464c03185e976",
+      "member_count": 5,
+      "uncompressed_bytes": 776659164,
+      "safe_members": true,
+      "crc_valid": true,
+      "tile_record_count": 3671859,
+      "tile_height_null_count": 0,
+      "tile_height_nonpositive_count": 9
+    },
+    "official_metadata": {
+      "figshare_sha256": "955785eda716ebcdbffe098a2f39b5af858d824f36c06197d35aa5dba147e079",
+      "zenodo_sha256": "01164e318c422ec2c661de9a8029c2940604d89bdb3d37b003c9983d975b5959",
+      "world_grid_sha256": "c8a6047d085d643cd9c281151e5b93368a241b50df873e47ac535165877f6051"
+    },
+    "area_of_interest": {
+      "crs": "EPSG:4326",
+      "bbox": [113.338, 23.128, 113.342, 23.132],
+      "grid_id": 2264,
+      "tile_bbox": [112.5, 22.5, 113.75, 23.75],
+      "unique_world_grid_match": true
+    }
+  },
+  "source_and_matching_qc": {
+    "source_representation": "INDIVIDUAL_BUILDING_VECTOR_FOOTPRINTS",
+    "source_native_horizontal_resolution": null,
+    "aoi_source_feature_count": 115,
+    "aoi_finite_positive_height_count": 115,
+    "height_summary_m": {
+      "minimum": 8.295392,
+      "median": 30.347092,
+      "mean": 38.149738086956525,
+      "maximum": 91.996692
+    },
+    "target_feature_count": 65,
+    "target_height_non_null_count": 0,
+    "target_floor_non_null_count": 2,
+    "intersection_pair_count": 131,
+    "target_any_intersection_count": 62,
+    "target_no_intersection_count": 3,
+    "one_to_one_matched_target_count": 20,
+    "ambiguous_target_count": 0,
+    "decisions": {
+      "HIGH_CONFIDENCE_CANDIDATE": 20,
+      "BELOW_PRIMARY_IOU": 42,
+      "UNMATCHED": 3
+    },
+    "threshold_sensitivity": [
+      {"metric": "BEST_IOU", "threshold": 0.25, "target_count": 32},
+      {"metric": "BEST_IOU", "threshold": 0.5, "target_count": 20},
+      {"metric": "BEST_IOU", "threshold": 0.75, "target_count": 17},
+      {"metric": "TARGET_AREA_COVERAGE", "threshold": 0.5, "target_count": 31},
+      {"metric": "TARGET_AREA_COVERAGE", "threshold": 0.9, "target_count": 22}
+    ],
+    "source_assignment_unique_for_high_confidence": true,
+    "matching_independently_recomputed": true,
+    "writeback_performed": false
+  },
+  "uncertainty_and_license": {
+    "shipai_validation_status": "NOT_VALIDATED",
+    "shipai_rmse_m": null,
+    "per_feature_uncertainty_available": false,
+    "published_china_prior": {
+      "correlation_r": 0.67,
+      "rmse_m": 13.17,
+      "usable_as_per_building_error": false
+    },
+    "height_source_license": "CC BY 4.0",
+    "target_database_license": "ODbL-1.0",
+    "combination_review": "HUMAN_LICENSE_REVIEW_REQUIRED",
+    "public_redistribution": "BLOCKED_PENDING_REVIEW",
+    "gba_height_alternative": {
+      "license": "CC BY-NC 4.0",
+      "representation": "RASTER_HEIGHT_MAP",
+      "native_resolution": "3 m x 3 m",
+      "parent_archive_bytes": 97955277662,
+      "acquisition_status": "NOT_ACQUIRED_BLOCKED",
+      "commercial_use": "PROHIBITED_WITHOUT_SEPARATE_PERMISSION",
+      "raster_finite_nodata_coverage_validated": false
+    }
+  },
+  "faults_rejected": [
+    "candidate fixture hash mismatch",
+    "official metadata parent traversal",
+    "official metadata symbolic link",
+    "official metadata hash mismatch",
+    "wrong CRS",
+    "wrong units",
+    "coverage state mismatch",
+    "unacquired raster nodata claim",
+    "license autoapproval",
+    "simulation promotion",
+    "output symbolic link",
+    "output overwrite"
+  ],
+  "controlled_runs": [
+    {
+      "scale": "minute",
+      "run_id": "micro-20260811T172949654309Z-a73da0",
+      "run_exit_code": 0,
+      "verify_exit_code": 0,
+      "verify_status": "VERIFIED",
+      "evidence_count": 14,
+      "code_sha256": "4150729a1fb9d220893556046f3144f6b9ec51bbf1c94544bc9955419fbc90b8"
+    },
+    {
+      "scale": "hour",
+      "run_id": "micro-20260811T172950123017Z-2c248e",
+      "run_exit_code": 0,
+      "verify_exit_code": 0,
+      "verify_status": "VERIFIED",
+      "evidence_count": 14,
+      "code_sha256": "4150729a1fb9d220893556046f3144f6b9ec51bbf1c94544bc9955419fbc90b8"
+    },
+    {
+      "scale": "day",
+      "run_id": "micro-20260811T172950745362Z-ffb39e",
+      "run_exit_code": 0,
+      "verify_exit_code": 0,
+      "verify_status": "VERIFIED",
+      "evidence_count": 14,
+      "code_sha256": "4150729a1fb9d220893556046f3144f6b9ec51bbf1c94544bc9955419fbc90b8"
+    }
+  ],
+  "bounded_bridge": {
+    "run_id": "micro-20260811T172951490772Z-09de56",
+    "run_exit_code": 0,
+    "verify_exit_code": 0,
+    "verify_status": "VERIFIED"
+  },
+  "historical_snapshot": {
+    "run_id": "micro-20260811T161354043117Z-3c1189",
+    "verify_exit_code": 0,
+    "verify_status": "VERIFIED",
+    "code_verification_mode": "embedded_source_snapshot",
+    "run_code_sha256": "952c5b7a0be4370877647e131de57eb7501287d52ea2cd8cc509ae2c5033917a",
+    "current_checkout_code_sha256": "4150729a1fb9d220893556046f3144f6b9ec51bbf1c94544bc9955419fbc90b8",
+    "current_checkout_matches_run": false
+  },
+  "fastapi_testclient": {
+    "exit_code": 0,
+    "health": 200,
+    "valid_post": 200,
+    "valid_get": 200,
+    "invalid_input": 422,
+    "missing_run": 404,
+    "run_id": "micro-20260811T173011311417Z-a1cfe7",
+    "evidence_count": 14,
+    "verify_status": "VERIFIED",
+    "warning": "Starlette TestClient httpx deprecation warning remains"
+  },
+  "resolved_findings": [
+    {
+      "id": "BUILDING_HEIGHT_SOURCE_PROVENANCE_UNBOUND",
+      "resolution": "archive Figshare Zenodo and world-grid exact fingerprints version and license are independently bound"
+    },
+    {
+      "id": "HEIGHT_CANDIDATE_SPATIAL_QC_ABSENT",
+      "resolution": "AOI grid CRS source-vector height and coverage checks are deterministic and offline"
+    },
+    {
+      "id": "HEIGHT_MATCH_ONE_TO_ONE_UNVERIFIED",
+      "resolution": "full-geometry EPSG:32649 overlaps and unique source assignment were independently recomputed"
+    },
+    {
+      "id": "HEIGHT_CANDIDATE_LICENSE_USE_GATE_ABSENT",
+      "resolution": "CC BY and ODbL review plus CC BY-NC alternative restrictions are machine-readable and fail closed"
+    },
+    {
+      "id": "HEIGHT_CANDIDATE_PROMOTION_FALLTHROUGH_RISK",
+      "resolution": "candidate adapter performs no network model run target writeback voxelization or simulation admission"
+    },
+    {
+      "id": "HEIGHT_COVERAGE_SCHEMA_CROSS_FIELD_GAP",
+      "resolution": "independent fault injection found the gap; final schema ties NOT_RUN QC_COMPLETE QC_FAILED evidence and root matching status"
+    },
+    {
+      "id": "ACTIVE_NUMERICAL_AND_HISTORY_REGRESSION",
+      "resolution": "existing 46-test baseline three scales bridge historical snapshot and FastAPI remain passing"
+    }
+  ],
+  "known_gaps": [
+    {
+      "severity": "high_scientific",
+      "id": "HEIGHTS_NOT_PROMOTED_OR_LOCALLY_VALIDATED",
+      "summary": "20 screening matches are not written back and no Shipai BIM LiDAR survey truth or local error model exists"
+    },
+    {
+      "severity": "high_scientific",
+      "id": "HEIGHT_TEMPORAL_AND_VERTICAL_SEMANTICS_UNRESOLVED",
+      "summary": "2020 to 2026 temporal mismatch vertical reference and roof statistic remain unresolved"
+    },
+    {
+      "severity": "high_data",
+      "id": "RASTER_ALTERNATIVE_NOT_ACQUIRED",
+      "summary": "GBA.Height is not downloaded so raster finite nodata and coverage were not validated"
+    },
+    {
+      "severity": "medium_legal",
+      "id": "LICENSE_COMBINATION_REVIEW_OPEN",
+      "summary": "CC BY and ODbL combination and public redistribution require human review; the BY-NC alternative is more restricted"
+    },
+    {
+      "severity": "high_scientific",
+      "id": "REAL_DATA_MODEL_COUPLING_NOT_IMPLEMENTED",
+      "summary": "height forcing and other real assets remain disconnected from voxelization and the numerical solver"
+    },
+    {
+      "severity": "medium_contract",
+      "id": "RUNTIME_SCHEMA_VALIDATION_SEPARATE",
+      "summary": "runtime uses a frozen fixture hash and deterministic checks but does not automatically execute the full JSON Schema"
+    },
+    {
+      "severity": "high_scientific",
+      "id": "FULL_DOMAIN_PHYSICAL_CONSERVATION_NOT_VALIDATED",
+      "summary": "surface bucket and simplified surface-temperature closure are not full-domain physical conservation"
+    },
+    {
+      "severity": "medium_operational",
+      "id": "RESOURCE_GATES_NOT_HARD_QUOTAS",
+      "summary": "resource checks remain in-process gates rather than OS or container isolation"
+    },
+    {
+      "severity": "medium_operational",
+      "id": "INTERNAL_DIAGNOSTIC_SCALING",
+      "summary": "internal-step records make memory and disk grow linearly"
+    },
+    {
+      "severity": "scope_limit",
+      "id": "AGGREGATION_TEMPORAL_APPROXIMATION",
+      "summary": "means are post-update piecewise-constant and extrema are endpoint approximations"
+    },
+    {
+      "severity": "medium_security",
+      "id": "EVIDENCE_NOT_ATTESTATION",
+      "summary": "local hashes are not signatures trusted timestamps immutable archives or third-party attestations"
+    },
+    {
+      "severity": "high_deployment",
+      "id": "PRODUCTION_SERVICE_GAPS",
+      "summary": "the synchronous API lacks authentication TLS queue cancellation tenant hard quotas persistent storage and audit"
+    }
+  ],
+  "changed_files": [
+    "urban_microclimate/tests/test_schema_config_alignment.py",
+    "urban_microclimate/tests/test_fourth_round_validation.py",
+    "urban_microclimate/tests/test_fifth_round_validation.py",
+    "urban_microclimate/tests/test_sixth_round_validation.py",
+    "urban_microclimate/reports/validation_handoff.md",
+    "urban_microclimate/reports/latest_validation.json"
+  ],
+  "engineering_blockers": [],
+  "scientific_blockers": [
+    "no local building-height ground truth or validated uncertainty model",
+    "candidate heights are not promoted and real assets are not connected to the solver",
+    "temporal vertical license calibration convergence and independent observational validation remain open"
+  ]
+}

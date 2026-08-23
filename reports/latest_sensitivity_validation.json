@@ -1,0 +1,358 @@
+{
+  "schema_version": "0.1",
+  "validated_at": "2026-08-12T11:29:43+08:00",
+  "scope": "recorded_r7_target_contract_r8_spatial_diagnosis_r9_and_isolated_r10_r11_contract_independent_validation",
+  "package_version": "0.5.0",
+  "source_code_sha256": "4bf81bfec1c9967e4e860c0baf807270c63136b534edaead2e092dad84f2e1d7",
+  "engineering_integrity_status": "VERIFIED",
+  "overall_sensitivity_screen_status": "SENSITIVITY_SCREEN_FAIL",
+  "scientific_convergence_status": "NOT_PROVEN",
+  "scientific_validation_status": "NOT_VALIDATED",
+  "production_deployment_status": "NOT_READY",
+  "experiment": {
+    "experiment_id": "synthetic-numerical-sensitivity-r7-20260812",
+    "spec_path": "experiments/sensitivity_r7/experiment_spec.json",
+    "spec_sha256": "31e3b14ba501673f526c156e819e6d89413b4f0cd19c5ad472191c27266f132d",
+    "result_path": "experiments/sensitivity_r7/result.json",
+    "result_sha256": "763ff176fd55404a3b853a6badd8c239676a4b574865e8abb2c803cffeaf82eb",
+    "verifier_path": "experiments/sensitivity_r7/verify_experiment.py",
+    "verifier_sha256": "43d5083d1d270aef5bef5b8aef455ee4b841bc7024192f39f68e70838bbc27a3",
+    "recorded_source_code_sha256": "4150729a1fb9d220893556046f3144f6b9ec51bbf1c94544bc9955419fbc90b8",
+    "current_checkout_source_code_sha256": "4bf81bfec1c9967e4e860c0baf807270c63136b534edaead2e092dad84f2e1d7",
+    "current_checkout_matches_recorded_runs": false,
+    "code_verification_mode": "embedded_source_snapshot",
+    "case_count": 6,
+    "total_cells_times_external_steps": 45830400,
+    "all_run_manifests_complete": true,
+    "all_run_evidence_verified": true,
+    "evidence_count_per_run": 14,
+    "network_accessed": false,
+    "real_data_used": false,
+    "building_height_candidate_used": false,
+    "server_used": false,
+    "formal_simulation_performed": false
+  },
+  "spatial_diagnosis_r9": {
+    "experiment_id": "spatial-mechanism-diagnosis-r9-20260812",
+    "spec_path": "experiments/spatial_diagnosis_r9/experiment_spec.json",
+    "spec_sha256": "522811d344ccdceca2178aaf9b10e59bcbb00cb5641c154c8cf0d0e153e49ef9",
+    "spec_frozen_before_execution_ledger": true,
+    "result_path": "experiments/spatial_diagnosis_r9/result.json",
+    "result_sha256": "3d67cf823d5c7494774cbaf150fbc5e37e1efc0b591c706d44e4b4d3061cebf0",
+    "verifier_path": "experiments/spatial_diagnosis_r9/verify_experiment.py",
+    "verifier_sha256": "ff14cf7da2bf9858be2137019c6041c0d1420a3caf8b7cf3468a12a29a2e8293",
+    "checksums_sha256": "b03629f0e17bd14ae3032c1b3bbb98347768d8768c399bb11a89228d313eeff4",
+    "execution_ledger_sha256": "bcc5a584a01ed4d88537bb1bd4ead924d5c4093b74a0b8b63ffbaf9cf2e9cb07",
+    "source_code_sha256": "4bf81bfec1c9967e4e860c0baf807270c63136b534edaead2e092dad84f2e1d7",
+    "case_count": 12,
+    "case_order": ["B_M", "B_F", "N_M", "N_F", "X_M", "X_F", "S_M", "S_F", "T_M", "T_F", "E_M", "E_F"],
+    "total_cell_times_external_steps": 232243200,
+    "all_run_manifests_complete": true,
+    "all_run_evidence_verified": true,
+    "evidence_count_per_run": 14,
+    "baseline_reproduced_exactly": true,
+    "null_control_within_bounds": true,
+    "fixed_height_bands_independently_recomputed": true,
+    "diagnostic_status": "DIAGNOSTIC_COMPLETE",
+    "integrity_status": "VERIFIED",
+    "claim_level": "DIAGNOSTIC_ONLY_NO_PASS_NO_CONVERGENCE_OR_VALIDATION_CLAIM",
+    "mechanism_strength_interpretation": "screening labels only; not contribution rates, causal attribution, or additive decomposition",
+    "network_accessed": false,
+    "real_data_used": false,
+    "formal_simulation_performed": false,
+    "pass_status_claimed": false
+  },
+  "source_term_correction_r10": {
+    "experiment_id": "source-term-correction-contract-r10-20260812",
+    "status": "PROTOTYPE_CONTRACT_ONLY_NOT_RUNTIME_WIRED",
+    "harness_status": "PROTOTYPE_CONTRACT_CHECKS_COMPLETE",
+    "spec_path": "experiments/source_term_correction_r10/experiment_spec.json",
+    "spec_sha256": "bc06a0d337738470df0a80012498e7edcea0d5f01c49b20dcaaeb48807017ee4",
+    "spec_frozen_before_result": true,
+    "result_path": "experiments/source_term_correction_r10/result.json",
+    "result_sha256": "3e80288b70793509b44ce55d2e3d685c4c40fe8532405d159f1a37d6f457ff68",
+    "checksums_sha256": "acd708279ee6f864fbd56df75ae403156ce6d83610b7cdade49c889e2b56bbda",
+    "source_plan_sha256": "743fcd1485718bed22b4d909e4404ca73d906fec1b08bc03bb1f2fcb79f1fa86",
+    "prototype_script_sha256": {
+      "contract.py": "52672c06cc20f292780dc7d6f1751852b98a5d5745fc8e7eae277ac28239dcf9",
+      "prepare_contract.py": "48ebea758cb2957f8680954a920c4ae1c9d951b0ebc484553f50a6d26069d499",
+      "run_harness.py": "c13547012c186695556ac43648c6dbe68657d475e148b59e3b0d8e71e08b2109",
+      "verify_contract.py": "a0018048c3caef39d3bb8bdb68b147af74f29c9e46b4a43831db7aa3d54bb749"
+    },
+    "source_code_sha256": "4bf81bfec1c9967e4e860c0baf807270c63136b534edaead2e092dad84f2e1d7",
+    "discretizations_dz_m": [10.0, 5.0, 4.0, 2.5],
+    "fixed_physical_support_depth_m": 10.0,
+    "dz_4_overlap_depth_m": [4.0, 4.0, 2.0],
+    "ordinary_checks_passed": 49,
+    "ordinary_checks_total": 49,
+    "full_cell_volume_reverse_reconstruction": {
+      "all_four_discretizations_passed": true,
+      "reconstructed_sensible_energy_j": 7200.0,
+      "reconstructed_evaporation_mass_kg": 0.004,
+      "formula": "sum(dT*rho*cp*area*(upper-lower)); sum(dq*rho*area*(upper-lower))",
+      "dz_4_partial_cell_increment_ratio": 0.5
+    },
+    "safety_rejections_passed": 5,
+    "rain_mode_cases": 3,
+    "legacy_cross_dz_invariant": false,
+    "legacy_expected_failure_observed": true,
+    "legacy_expected_failure_counts_as_suite_failure": false,
+    "runtime_wired": false,
+    "solver_invoked": false,
+    "network_accessed": false,
+    "real_data_used": false,
+    "run_artifacts_created": false,
+    "claim_boundary": "isolated engineering contract only; no runtime/model migration, convergence proof, scientific validation, R7/R9 promotion, or production claim"
+  },
+  "moisture_state_contract_r11": {
+    "experiment_id": "moisture-state-dry-air-basis-r11-20260812",
+    "status": "PROTOTYPE_MOISTURE_STATE_CONTRACT_ONLY_NOT_RUNTIME_WIRED",
+    "harness_status": "PROTOTYPE_CONTRACT_CHECKS_COMPLETE",
+    "spec_path": "experiments/moisture_state_contract_r11/experiment_spec.json",
+    "spec_sha256": "0ecd3f629b41e68789b2a9a6ee88646021683629f0362d6c6eacb97015b6d31d",
+    "result_path": "experiments/moisture_state_contract_r11/result.json",
+    "result_sha256": "7356ae853b52b54821860b4cae06f88bb2e028cea7effe946c1e1dde729da276",
+    "checksums_sha256": "067ba215a87ba7e7f35a735d2aa433f398ddcc96b3f3954b1fa5e9c00c8f0571",
+    "spec_frozen_before_result": true,
+    "case_count": 7,
+    "check_count": 83,
+    "checks_passed": 83,
+    "fail_closed_case_count": 9,
+    "q_r_explicit_added_mass_reconstruction_passed": true,
+    "whole_cell_dry_air_mass_recomputed": true,
+    "dz_4_overlap_depth_m": [4.0, 4.0, 2.0],
+    "zero_case_exactly_invariant": true,
+    "dry_case_initial_vapor_zero": true,
+    "stress_added_vapor_to_dry_air_ratio": 0.0025,
+    "relative_humidity": null,
+    "relative_humidity_status": "NOT_COMPUTED_FOR_ANY_CASE",
+    "approximation_diagnostic_threshold_applied": false,
+    "runtime_wired": false,
+    "solver_invoked": false,
+    "network_accessed": false,
+    "real_data_used": false,
+    "claim_boundary": "isolated exact dry-air-basis moisture algebra only; no RH thermodynamics, runtime migration, solver evidence, convergence, scientific validation, or production claim"
+  },
+  "families": {
+    "explicit_time_step_urban_synthetic": {
+      "status": "SENSITIVITY_SCREEN_PASS",
+      "time_steps_seconds": [6.0, 3.0, 1.5],
+      "auto_substep": false,
+      "medium_to_fine_deltas": {
+        "final_air_temperature_c": 0.00011040122317851342,
+        "final_surface_temperature_c": 0.0003723432452673592,
+        "cumulative_evaporation_kg_m2": 1.4359434547528416e-06
+      }
+    },
+    "flat_domain_spatial_resolution": {
+      "status": "SENSITIVITY_SCREEN_FAIL",
+      "physical_extent_m_xyz": [320.0, 280.0, 40.0],
+      "cell_sizes_m_xyz": [[40.0, 40.0, 10.0], [20.0, 20.0, 5.0], [10.0, 10.0, 2.5]],
+      "medium_to_fine_deltas": {
+        "final_air_temperature_c": 0.3044824632390757,
+        "final_surface_temperature_c": 0.428100344801976,
+        "cumulative_evaporation_kg_m2": 0.003054810556627402
+      },
+      "failed_thresholds": [
+        "final_air_temperature_abs_delta_c_max",
+        "final_surface_temperature_abs_delta_c_max",
+        "cumulative_evaporation_abs_delta_kg_m2_max"
+      ]
+    }
+  },
+  "checks": {
+    "experiment_verifier": {
+      "exit_code": 0,
+      "meaning": "record integrity verified; a faithfully recorded sensitivity FAIL is not an integrity failure"
+    },
+    "checksums_sha256": {"exit_code": 0, "files_checked": 10},
+    "unittest_all_dependencies": {"exit_code": 0, "passed": 82, "skipped": 0},
+    "pytest_all_dependencies": {
+      "exit_code": 0,
+      "passed": 82,
+      "subtests_passed": 182,
+      "skipped": 0
+    },
+    "schema_meta_validation": {
+      "exit_code": 0,
+      "schema_count": 10,
+      "sensitivity_schemas_runtime_wired": false,
+      "target_positive_fixture_count": 2,
+      "target_schema_fail_closed_negative_count": 14,
+      "target_fixture_semantic_negative_count": 4,
+      "spec_schema_sha256": "d0e1816eb7f6fca226d6053bd5d95eb2f4114a78c372af45d622dcab2b65d6c5",
+      "result_schema_sha256": "5de18bf18732155c50d5f32c9abc61e11185dcfdce79b4f7fcbecd2016d94a40",
+      "pending_spec_fixture_sha256": "384dc77fc0c73ca1a1d80241231f542508fda054530d93d5120aec5a55665442",
+      "not_run_result_fixture_sha256": "4298f82028fce9af121de4179a4d98644cc81b7e8047820a4b91fd801100e81b",
+      "recorded_r7_validates_target_contract": false,
+      "fixture_semantic_check_runtime_wired": false
+    },
+    "sensitivity_doctor": {
+      "implemented": true,
+      "command": "sensitivity-doctor",
+      "read_only": true,
+      "positive_pending_exit_code": 0,
+      "positive_not_run_exit_code": 0,
+      "positive_status": "PREFLIGHT_VALID",
+      "compile_status": "COMPILE_BLOCKED",
+      "compiler_wired": false,
+      "runner_wired": false,
+      "orchestrator_wired": false,
+      "execution_performed": false,
+      "writes_performed": false,
+      "network_accessed": false,
+      "model_invoked": false,
+      "failure_exit_code": 10,
+      "fail_closed_fault_cases": 11,
+      "faults_rejected": [
+        "absolute path escape",
+        "parent traversal",
+        "symlinked spec",
+        "frozen schema SHA drift",
+        "duplicate JSON key",
+        "non-finite JSON number",
+        "cross-field mismatch",
+        "resource ceiling",
+        "result experiment identity mismatch",
+        "result raw spec SHA mismatch",
+        "missing optional dependency"
+      ],
+      "filesystem_tree_unchanged": true,
+      "claim_boundary": "target-contract preflight and in-memory compile feasibility only; not the recorded R7 experiment, a config writer, runner, evidence verifier, convergence proof, scientific validation, or deployment"
+    },
+    "compileall": {"exit_code": 0},
+    "spatial_diagnosis_r9_verifier": {
+      "exit_code": 0,
+      "case_count": 12,
+      "integrity_status": "VERIFIED",
+      "diagnostic_status": "DIAGNOSTIC_COMPLETE"
+    },
+    "spatial_diagnosis_r9_checksums": {
+      "exit_code": 0,
+      "files_checked": 200,
+      "correct_working_directory": "experiments/spatial_diagnosis_r9"
+    },
+    "spatial_diagnosis_r9_fault_injection": {
+      "exit_code": 0,
+      "rejected": ["stored result status tamper", "declared checksum tamper"],
+      "verifier_failure_exit_code": 3,
+      "method": "temporary copied package; frozen R9 files were not modified"
+    },
+    "source_term_correction_r10_verifier": {
+      "exit_code": 0,
+      "integrity_status": "VERIFIED",
+      "ordinary_checks_all_passed": true,
+      "legacy_expected_failure_observed": true,
+      "runtime_wired": false
+    },
+    "source_term_correction_r10_checksums": {
+      "exit_code": 0,
+      "files_checked": 7,
+      "correct_working_directory": "experiments/source_term_correction_r10"
+    },
+    "source_term_correction_r10_fault_injection": {
+      "exit_code": 0,
+      "rejected": ["stored result ordinary-check status tamper", "declared checksum tamper"],
+      "verifier_failure_exit_code": 3,
+      "method": "temporary copied package; frozen R10 files were not modified"
+    },
+    "moisture_state_contract_r11_verifier": {
+      "exit_code": 0,
+      "integrity_status": "VERIFIED",
+      "check_count": 83,
+      "all_checks_passed": true,
+      "relative_humidity": null,
+      "runtime_wired": false
+    },
+    "moisture_state_contract_r11_checksums": {
+      "exit_code": 0,
+      "files_checked": 7,
+      "correct_working_directory": "experiments/moisture_state_contract_r11"
+    },
+    "moisture_state_contract_r11_fault_injection": {
+      "exit_code": 0,
+      "rejected": ["stored all-checks status tamper", "declared checksum tamper"],
+      "verifier_failure_exit_code": 3,
+      "method": "temporary copied package; frozen R11 files were not modified"
+    },
+    "current_source_smoke": {
+      "source_code_sha256": "4bf81bfec1c9967e4e860c0baf807270c63136b534edaead2e092dad84f2e1d7",
+      "artifact_root": "r8-current-smoke.NSZSIP",
+      "runs": {
+        "minute": {"run_id": "micro-20260812T020727427904Z-2a747d", "status": "COMPLETE", "verify": "VERIFIED", "evidence_count": 14},
+        "hour": {"run_id": "micro-20260812T020727845381Z-91430a", "status": "COMPLETE", "verify": "VERIFIED", "evidence_count": 14},
+        "day": {"run_id": "micro-20260812T020728414057Z-f12d34", "status": "COMPLETE", "verify": "VERIFIED", "evidence_count": 14},
+        "bounded_bridge": {"run_id": "micro-20260812T020729119396Z-3eae3a", "status": "COMPLETE", "verify": "VERIFIED", "evidence_count": 15}
+      }
+    },
+    "fault_injection": {
+      "exit_code": 0,
+      "rejected": [
+        "recorded final air temperature tamper",
+        "cell-times-external-step budget tamper"
+      ],
+      "method": "in-memory monkeypatch; frozen files were not modified"
+    },
+    "docker_deployment_blueprint": {
+      "compose_config_exit_code": 0,
+      "base_image_digest_pinned": true,
+      "base_image": "python:3.12-slim@sha256:229a2c5bfa27522db7815ea81f9bed70af17ccb9de9fc7ad142b1877b5830d36",
+      "compose_build_exit_code": 1,
+      "build_status": "BLOCKED_REGISTRY_TRANSPORT_403",
+      "failed_registry": "bnoenms4.mirror.aliyuncs.com",
+      "container_build_succeeded": false,
+      "service_started": false,
+      "image_pushed": false,
+      "service_deployed": false,
+      "interpretation": "environmental registry transport evidence only; not a successful container build or deployment"
+    },
+    "related_works_static": {
+      "exit_code": 0,
+      "h2_count": 9,
+      "link_count": 63,
+      "missing_local_links": 0
+    },
+    "related_works_mobile_cdp": {
+      "exit_code": 0,
+      "viewport_width": 390,
+      "inner_width": 390,
+      "document_scroll_width": 390,
+      "body_scroll_width": 390,
+      "final_screenshot_regenerated_after_html_update": true,
+      "final_screenshot_sha256": "91f7c73c5e74b8f5cb54bb5ca3bbd201e47dde4238129a996ffc9112263d507a",
+      "desktop_screenshot_sha256": "fb8664f53f7167b6127c0de8854aff2054208c4d1afc4ee106c02668127e9830"
+    }
+  },
+  "threshold_provenance": {
+    "independently_preregistered": false,
+    "description": "thresholds were frozen after an unpersisted exploratory in-memory run",
+    "use": "engineering screen for the recorded R7 runs only",
+    "prohibited_interpretations": [
+      "statistical significance",
+      "formal convergence order",
+      "Richardson extrapolation",
+      "Grid Convergence Index",
+      "urban morphology convergence",
+      "real-city predictive validity"
+    ]
+  },
+  "known_gaps": [
+    "spatial sensitivity screen failed for all three primary temperature/evaporation metrics",
+    "procedural urban geometry is not nested across grids",
+    "target sensitivity schemas are not wired to a unified runtime orchestrator",
+    "the sensitivity doctor validates and compiles feasibility in memory but does not write configs or implement a runtime runner",
+    "the recorded six-case R7 experiment is intentionally not an instance of the target-only pair contract",
+    "container build is blocked by registry mirror transport 403 and no service was started, pushed, or deployed",
+    "no independent preregistration",
+    "R9 mechanism-strength labels are diagnostic screens, not contribution rates or causal/additive decomposition",
+    "R9 diagnostic completion is not a PASS, convergence proof, scientific validation, or production result",
+    "R10 is an isolated finite-volume contract prototype and is not wired into the runtime model",
+    "R10 expected legacy failure is evidence of the old dz-dependent energy semantics, not a passing legacy operator",
+    "R11 is isolated dry-air-basis moisture algebra and is not wired into the runtime model",
+    "R11 does not compute RH and its approximation errors are diagnostics without a pass threshold",
+    "no local observation validation",
+    "no formal asymptotic-range or GCI evidence",
+    "scientific validity remains NOT_VALIDATED",
+    "production deployment remains NOT_READY"
+  ]
+}

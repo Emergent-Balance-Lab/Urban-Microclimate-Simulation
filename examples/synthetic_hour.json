@@ -1,0 +1,8 @@
+{
+  "name": "synthetic_hour_demo",
+  "seed": 7,
+  "grid": {"nx": 10, "ny": 10, "nz": 6, "dx_m": 30.0, "dy_m": 30.0, "dz_m": 10.0},
+  "time": {"value": 1, "unit": "hour", "steps": 6, "auto_substep": true},
+  "inputs": {"wind_m_s": [0.4, 0.1, 0.0], "building_fraction": 0.12},
+  "forcing": {"rain_peak_mm_h": 1.5, "rain_start_fraction": 0.5, "rain_duration_fraction": 0.2}
+}

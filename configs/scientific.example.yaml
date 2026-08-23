@@ -1,0 +1,83 @@
+# TARGET DESIGN ONLY. This structure is not accepted by the current CLI or
+# SimulationConfig. It is a scientific-complete template requiring calibration.
+schema_version: "0.1.0"
+config_status: target_design_not_runtime
+
+project:
+  name: urban_microclimate_scientific
+  scientific_claim_level: requires_registered_validation
+  formal_simulation_requires_approval: true
+
+grid:
+  dx_m: null
+  dy_m: null
+  dz_m: null
+  max_cells: null
+  local_refinement: false
+  refinement_plan: null
+
+time:
+  physics_dt:
+    mode: adaptive_with_subcycling
+    min_s: null
+    max_s: null
+    safety_factor: null
+  spinup_seconds: null
+  snapshot_interval_s: 60
+  aggregation_windows: [minute, hour, day]
+
+physics:
+  radiation:
+    model: view_factor_multisurface
+    parameter_set_ref: null
+  wind:
+    level: L2_RANS_or_L3_LES
+    adapter_ref: null
+    two_way_buoyancy: null
+  soil:
+    multilayer_heat_moisture: true
+    parameter_set_ref: null
+  vegetation:
+    canopy_energy_balance: true
+    transpiration: true
+    parameter_set_ref: null
+  hydrology:
+    wind_driven_rain: null
+    infiltration_model: null
+    runoff_drainage_adapter_ref: null
+  evaporation:
+    model: multi_resistance
+    parameter_set_ref: null
+
+calibration:
+  registry_ref: null
+  development_split_ref: null
+  calibration_split_ref: null
+  validation_split_ref: null
+  external_split_ref: null
+  objective_registry_ref: null
+  frozen_acceptance_thresholds_ref: null
+  uncertainty_method: null
+
+numerics:
+  scheme_registry_ref: null
+  convergence_protocol_ref: docs/validation_protocol.md
+  cfl_limit: null
+  diffusion_number_limit: null
+  water_balance_tolerance: null
+  energy_balance_tolerance: null
+  fail_on_unregistered_parameter: true
+
+deployment:
+  queue_backend: null
+  metadata_database: null
+  object_store: null
+  public_access: read_only
+  delete_api_enabled: false
+
+provenance:
+  hash_algorithm: sha256
+  immutable_raw_assets: true
+  immutable_run_artifacts: true
+  record_hardware: true
+  record_solver_versions: true

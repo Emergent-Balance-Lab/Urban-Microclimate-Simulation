@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simurisk.local/urban-microclimate/schemas/normalized_pilot_bundle.schema.json",
+  "title": "UrbanMicroclimateNormalizedPilotBundle",
+  "description": "Bounded normalized forcing and QC bundle. Passing normalization does not override geometry admission gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "bundle_id", "adapter_status", "simulation_eligibility",
+    "temporal", "source_assets", "units", "transformations", "forcing_records",
+    "precipitation_crosscheck", "spatial_support", "spatial_qc", "building_geometry_gate",
+    "qc_checks", "artifacts", "limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "bundle_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"},
+    "adapter_status": {"enum": ["QC_COMPLETE_SIMULATION_BLOCKED", "QC_FAILED"]},
+    "simulation_eligibility": {"enum": ["BLOCKED_MISSING_BUILDING_HEIGHTS", "BLOCKED_QC_FAILURE"]},
+    "temporal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start", "end", "timezone", "interval", "record_count"],
+      "properties": {
+        "start": {"type": "string", "format": "date-time"},
+        "end": {"type": "string", "format": "date-time"},
+        "timezone": {"const": "UTC"},
+        "interval": {"const": "PT1H"},
+        "record_count": {"const": 48}
+      }
+    },
+    "source_assets": {
+      "type": "array", "minItems": 7,
+      "items": {"$ref": "#/$defs/source_asset"}
+    },
+    "units": {
+      "type": "object", "additionalProperties": false,
+      "required": ["air_temperature_K", "relative_humidity_fraction", "wind_speed_m_s", "wind_direction_from_deg", "wind_u_east_m_s", "wind_v_north_m_s", "cloud_fraction", "surface_shortwave_w_m2", "precipitation_depth_mm"],
+      "properties": {
+        "air_temperature_K": {"const": "K"},
+        "relative_humidity_fraction": {"const": "1"},
+        "wind_speed_m_s": {"const": "m s-1"},
+        "wind_direction_from_deg": {"const": "degree clockwise from north, direction-from"},
+        "wind_u_east_m_s": {"const": "m s-1, positive eastward"},
+        "wind_v_north_m_s": {"const": "m s-1, positive northward"},
+        "cloud_fraction": {"const": "1"},
+        "surface_shortwave_w_m2": {"const": "W m-2"},
+        "precipitation_depth_mm": {"const": "mm per one-hour interval"}
+      }
+    },
+    "transformations": {
+      "type": "array", "minItems": 5,
+      "items": {"$ref": "#/$defs/transformation"}
+    },
+    "forcing_records": {
+      "type": "array", "minItems": 48, "maxItems": 48,
+      "items": {"$ref": "#/$defs/forcing_record"}
+    },
+    "precipitation_crosscheck": {"$ref": "data_adapter.schema.json#/$defs/cross_temporal_check"},
+    "spatial_support": {
+      "type": "object", "additionalProperties": false,
+      "required": ["forcing_support", "dem_native_resolution", "target_grid_resolution", "interpretation"],
+      "properties": {
+        "forcing_support": {"const": "single regional NASA POWER point"},
+        "dem_native_resolution": {"const": "Copernicus GLO-90 approximately 90 m"},
+        "target_grid_resolution": {"type": "string", "minLength": 1},
+        "interpretation": {"const": "BOUNDARY_FORCING_NOT_VOXEL_RESOLUTION_OBSERVATION"}
+      }
+    },
+    "spatial_qc": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dem", "buildings", "land_cover"],
+      "properties": {
+        "dem": {
+          "type": "object", "additionalProperties": false,
+          "required": ["sample_count", "finite_count", "grid_shape", "elevation_min_m", "elevation_max_m", "native_resolution", "upsampled_to_voxel_grid"],
+          "properties": {
+            "sample_count": {"type": "integer", "minimum": 1},
+            "finite_count": {"type": "integer", "minimum": 0},
+            "grid_shape": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "items": false, "minItems": 2, "maxItems": 2},
+            "elevation_min_m": {"type": "number"},
+            "elevation_max_m": {"type": "number"},
+            "native_resolution": {"type": "string", "minLength": 1},
+            "upsampled_to_voxel_grid": {"const": false}
+          }
+        },
+        "buildings": {
+          "type": "object", "additionalProperties": false,
+          "required": ["feature_count", "valid_geometry_count", "height_non_null_count", "floors_non_null_count", "silent_height_imputation"],
+          "properties": {
+            "feature_count": {"type": "integer", "minimum": 1},
+            "valid_geometry_count": {"type": "integer", "minimum": 0},
+            "height_non_null_count": {"type": "integer", "minimum": 0},
+            "floors_non_null_count": {"type": "integer", "minimum": 0},
+            "silent_height_imputation": {"const": false}
+          }
+        },
+        "land_cover": {
+          "type": "object", "additionalProperties": false,
+          "required": ["feature_count", "valid_geometry_count", "clipped_to_pilot_bbox", "rasterized_to_voxel_grid", "subtypes"],
+          "properties": {
+            "feature_count": {"type": "integer", "minimum": 1},
+            "valid_geometry_count": {"type": "integer", "minimum": 0},
+            "clipped_to_pilot_bbox": {"const": true},
+            "rasterized_to_voxel_grid": {"const": false},
+            "subtypes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+          }
+        }
+      }
+    },
+    "building_geometry_gate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["feature_count", "height_non_null_count", "height_fraction", "floors_non_null_count", "floors_fraction", "required_for_voxelization", "gate_status", "failure_reason"],
+      "properties": {
+        "feature_count": {"const": 65},
+        "height_non_null_count": {"const": 0},
+        "height_fraction": {"const": 0},
+        "floors_non_null_count": {"const": 2},
+        "floors_fraction": {"type": "number", "minimum": 0.030769230769, "maximum": 0.03076923077},
+        "required_for_voxelization": {"const": "documented per-building height or approved uncertainty strategy"},
+        "gate_status": {"const": "FAIL_CLOSED"},
+        "failure_reason": {"const": "BUILDING_HEIGHTS_MISSING_65_OF_65"}
+      }
+    },
+    "qc_checks": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["check_id", "status", "details"],
+        "properties": {
+          "check_id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["PASS", "FAIL_BLOCKING", "WARN"]},
+          "details": {"type": "string", "minLength": 1}
+        }
+      },
+      "contains": {
+        "type": "object",
+        "properties": {"check_id": {"const": "building_height_admission"}, "status": {"const": "FAIL_BLOCKING"}},
+        "required": ["check_id", "status"]
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["artifact_id", "bundle_relative_path", "media_type", "bytes", "sha256"],
+        "properties": {
+          "artifact_id": {"type": "string", "minLength": 1},
+          "bundle_relative_path": {"$ref": "#/$defs/safe_relative_path"},
+          "media_type": {"type": "string", "minLength": 1},
+          "bytes": {"type": ["integer", "null"], "minimum": 0},
+          "sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+        }
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"building_geometry_gate": {"properties": {"gate_status": {"const": "FAIL_CLOSED"}}, "required": ["gate_status"]}}, "required": ["building_geometry_gate"]},
+      "then": {
+        "properties": {
+          "adapter_status": {"const": "QC_COMPLETE_SIMULATION_BLOCKED"},
+          "simulation_eligibility": {"const": "BLOCKED_MISSING_BUILDING_HEIGHTS"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "source_asset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "asset_id", "project_root_relative_path", "bytes", "sha256", "native_resolution"],
+      "properties": {
+        "role": {"enum": ["dem", "buildings", "land_cover", "meteorology", "cloud", "precipitation", "precipitation_daily_crosscheck"]},
+        "asset_id": {"type": "string", "minLength": 1},
+        "project_root_relative_path": {"$ref": "#/$defs/safe_relative_path"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "native_resolution": {"type": ["string", "null"]}
+      }
+    },
+    "safe_relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\.\\./)(?!\\.\\.$)(?!.*/\\.\\.$)(?!.*\\\\).+$"
+    },
+    "transformation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["output_field", "source_field", "source_units", "output_units", "formula", "preserve_source_value"],
+      "properties": {
+        "output_field": {"enum": ["air_temperature_K", "relative_humidity_fraction", "wind_u_east_m_s", "wind_v_north_m_s", "cloud_fraction", "precipitation_depth_mm"]},
+        "source_field": {"enum": ["T2M", "RH2M", "WD10M+WS10M", "CLOUD_AMT", "PRECTOTCORR"]},
+        "source_units": {"type": "string", "minLength": 1},
+        "output_units": {"type": "string", "minLength": 1},
+        "formula": {"enum": ["T_K = T_C + 273.15", "RH_fraction = RH_percent / 100", "u_east = -wind_speed * sin(direction_from_deg)", "v_north = -wind_speed * cos(direction_from_deg)", "cloud_fraction = CLOUD_AMT_percent / 100", "precipitation_depth_mm = PRECTOTCORR_mm_per_day / 24"]},
+        "preserve_source_value": {"const": true}
+      }
+    },
+    "forcing_record": {
+      "type": "object", "additionalProperties": false,
+      "required": ["time_utc", "air_temperature_K", "relative_humidity_fraction", "wind_speed_m_s", "wind_direction_from_deg", "wind_u_east_m_s", "wind_v_north_m_s", "cloud_fraction", "surface_shortwave_w_m2", "precipitation_depth_mm", "source_values"],
+      "properties": {
+        "time_utc": {"type": "string", "format": "date-time"},
+        "air_temperature_K": {"type": "number", "exclusiveMinimum": 0},
+        "relative_humidity_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "wind_speed_m_s": {"type": "number", "minimum": 0},
+        "wind_direction_from_deg": {"type": "number", "minimum": 0, "maximum": 360},
+        "wind_u_east_m_s": {"type": "number"},
+        "wind_v_north_m_s": {"type": "number"},
+        "cloud_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "surface_shortwave_w_m2": {"type": "number", "minimum": 0},
+        "precipitation_depth_mm": {"type": "number", "minimum": 0},
+        "source_values": {
+          "type": "object", "additionalProperties": false,
+          "required": ["T2M_C", "RH2M_percent", "WS10M_m_s", "WD10M_direction_from_deg", "CLOUD_AMT_percent", "ALLSKY_SFC_SW_DWN_W_m2", "PRECTOTCORR_mm_per_day"],
+          "properties": {
+            "T2M_C": {"type": "number"},
+            "RH2M_percent": {"type": "number", "minimum": 0, "maximum": 100},
+            "WS10M_m_s": {"type": "number", "minimum": 0},
+            "WD10M_direction_from_deg": {"type": "number", "minimum": 0, "maximum": 360},
+            "CLOUD_AMT_percent": {"type": "number", "minimum": 0, "maximum": 100},
+            "ALLSKY_SFC_SW_DWN_W_m2": {"type": "number", "minimum": 0},
+            "PRECTOTCORR_mm_per_day": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

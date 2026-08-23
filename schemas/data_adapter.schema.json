@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simurisk.local/urban-microclimate/schemas/data_adapter.schema.json",
+  "title": "UrbanMicroclimateDataAdapter",
+  "description": "Auditable source-to-normalized conversion and cross-temporal QC contract. It does not itself grant simulation admission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "adapter_id", "adapter_kind", "adapter_status", "execution_scope",
+    "source_assets", "documentation_conflict", "transformations",
+    "cross_temporal_check", "admission", "limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "adapter_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"},
+    "adapter_kind": {"const": "nasa_power_hourly_precipitation"},
+    "adapter_status": {
+      "enum": ["CONTRACT_ONLY_NOT_EXECUTED", "QC_COMPLETE_SIMULATION_BLOCKED", "QC_FAILED"]
+    },
+    "execution_scope": {
+      "enum": ["STATIC_CROSSCHECK_NOT_RUNTIME_ADAPTER", "OFFLINE_BOUNDED_ADAPTER"]
+    },
+    "source_assets": {
+      "type": "array", "minItems": 3,
+      "items": {"$ref": "#/$defs/source_asset"}
+    },
+    "documentation_conflict": {
+      "type": "object", "additionalProperties": false,
+      "required": ["official_documentation_uri", "documented_hourly_units", "response_metadata_units", "decision"],
+      "properties": {
+        "official_documentation_uri": {"type": "string", "format": "uri"},
+        "documented_hourly_units": {"const": "mm/hour"},
+        "response_metadata_units": {"const": "mm/day"},
+        "decision": {"const": "PRESERVE_RESPONSE_METADATA_AND_VALIDATE_AS_HOURLY_MEAN_RATE"}
+      }
+    },
+    "transformations": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/transformation"},
+      "contains": {
+        "type": "object",
+        "properties": {"transformation_id": {"const": "power_mm_per_day_rate_to_hourly_depth"}},
+        "required": ["transformation_id"]
+      }
+    },
+    "cross_temporal_check": {"$ref": "#/$defs/cross_temporal_check"},
+    "admission": {
+      "type": "object", "additionalProperties": false,
+      "required": ["normalized_forcing_allowed", "real_simulation_allowed", "simulation_eligibility", "reasons"],
+      "properties": {
+        "normalized_forcing_allowed": {"type": "boolean"},
+        "real_simulation_allowed": {"const": false},
+        "simulation_eligibility": {
+          "enum": ["BLOCKED_MISSING_BUILDING_HEIGHTS", "BLOCKED_QC_FAILURE"]
+        },
+        "reasons": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "source_asset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_role", "project_root_relative_path", "sha256", "bytes", "media_type", "variable", "reported_units", "temporal_resolution"],
+      "properties": {
+        "source_role": {"enum": ["hourly_raw", "hourly_normalized_preflight", "daily_crosscheck_raw"]},
+        "project_root_relative_path": {"$ref": "#/$defs/safe_relative_path"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "media_type": {"const": "application/json"},
+        "variable": {"const": "PRECTOTCORR"},
+        "reported_units": {"const": "mm/day"},
+        "temporal_resolution": {"enum": ["PT1H", "P1D"]}
+      }
+    },
+    "safe_relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\.\\./)(?!\\.\\.$)(?!.*/\\.\\.$)(?!.*\\\\).+$"
+    },
+    "transformation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["transformation_id", "source_variable", "source_units", "source_value_semantics", "formula", "divisor", "output_field", "output_units", "output_interval", "guardrails"],
+      "properties": {
+        "transformation_id": {"const": "power_mm_per_day_rate_to_hourly_depth"},
+        "source_variable": {"const": "PRECTOTCORR"},
+        "source_units": {"const": "mm/day"},
+        "source_value_semantics": {"const": "hourly_mean_rate_expressed_as_mm_per_day"},
+        "formula": {"const": "hourly_depth_mm = source_value_mm_per_day / 24"},
+        "divisor": {"const": 24},
+        "output_field": {"const": "precipitation_depth_mm"},
+        "output_units": {"const": "mm per one-hour interval"},
+        "output_interval": {"const": "PT1H"},
+        "guardrails": {
+          "type": "array", "minItems": 2, "uniqueItems": true,
+          "items": {"enum": ["reject_fill_value", "reject_negative", "require_24_records_per_utc_day", "preserve_source_value"]}
+        }
+      }
+    },
+    "cross_temporal_check": {
+      "type": "object", "additionalProperties": false,
+      "required": ["timezone", "grouping", "hourly_aggregation", "daily_reference", "residual_definition", "tolerance", "results", "all_pass"],
+      "properties": {
+        "timezone": {"const": "UTC"},
+        "grouping": {"const": "UTC calendar day"},
+        "hourly_aggregation": {"const": "sum(source_value_mm_per_day / 24)"},
+        "daily_reference": {"const": "NASA POWER Daily API PRECTOTCORR mm/day"},
+        "residual_definition": {"const": "converted_hourly_depth_sum_mm - daily_api_depth_mm"},
+        "tolerance": {
+          "type": "object", "additionalProperties": false,
+          "required": ["absolute", "unit", "comparison", "basis"],
+          "properties": {
+            "absolute": {"const": 0.01},
+            "unit": {"const": "mm/day"},
+            "comparison": {"const": "abs(residual) <= tolerance"},
+            "basis": {"const": "conservative combination of up to 0.005 mm/day hourly-rate rounding after aggregation and up to 0.005 mm/day Daily API rounding"}
+          }
+        },
+        "results": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["utc_date", "hourly_record_count", "hourly_source_sum_mm_per_day", "converted_hourly_depth_sum_mm", "daily_api_depth_mm", "residual_mm", "absolute_residual_mm", "pass"],
+            "properties": {
+              "utc_date": {"type": "string", "format": "date"},
+              "hourly_record_count": {"const": 24},
+              "hourly_source_sum_mm_per_day": {"type": "number"},
+              "converted_hourly_depth_sum_mm": {"type": "number", "minimum": 0},
+              "daily_api_depth_mm": {"type": "number", "minimum": 0},
+              "residual_mm": {"type": "number"},
+              "absolute_residual_mm": {"type": "number", "minimum": 0, "maximum": 0.01},
+              "pass": {"const": true}
+            }
+          }
+        },
+        "all_pass": {"const": true}
+      }
+    }
+  }
+}

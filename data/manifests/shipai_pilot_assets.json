@@ -1,0 +1,357 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "shipai-pilot-assets-20260811",
+  "title": "广州石牌小区域真实数据候选资产清单（仅预检）",
+  "status": "preflight_only",
+  "execution_eligibility": "preflight_only",
+  "path_base": "manifest_directory",
+  "area_of_interest": {
+    "name": "广州石牌约 1 km 筛选框",
+    "bbox_wgs84": {
+      "west": 113.335,
+      "south": 23.12,
+      "east": 113.345,
+      "north": 23.13
+    },
+    "boundary_status": "approximate_screening_bbox",
+    "intended_use": "用于验证目录查询、许可登记、空间时间覆盖和下载前资源估算；不是石牌行政、地籍或研究样区权威边界。"
+  },
+  "assets": [
+    {
+      "asset_id": "shipai-dem-copernicus-glo30-candidate",
+      "role": "dem",
+      "provider": "Copernicus Data Space Ecosystem",
+      "product": "Copernicus DEM GLO-30",
+      "product_version": "candidate_current_release_at_acquisition",
+      "release": null,
+      "source_uri": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "local_path": null,
+      "download_status": "not_downloaded",
+      "bytes": null,
+      "sha256": null,
+      "media_type": "image/tiff; application=geotiff",
+      "query": {
+        "access_method": "CDSE catalogue/browser or documented API after account and licence acceptance",
+        "endpoint": "https://dataspace.copernicus.eu/browser/",
+        "http_method": "CATALOGUE",
+        "parameters": {
+          "collection": "COP-DEM_GLO-30-DGED",
+          "bbox_wgs84": [113.335, 23.12, 113.345, 23.13],
+          "selection_rule": "select every source tile intersecting AOI and record exact release/tile IDs"
+        },
+        "request_body": null
+      },
+      "spatial": {
+        "crs": "WGS 84 geographic grid; confirm exact CRS from acquired tile metadata",
+        "vertical_datum": "product-defined elevation reference; inspect acquired metadata before transformation",
+        "bbox_wgs84": {"west": 113.335, "south": 23.12, "east": 113.345, "north": 23.13},
+        "native_resolution": "1 arc-second grid spacing, commonly described as about 30 m"
+      },
+      "temporal": {
+        "start": null,
+        "end": null,
+        "resolution": null,
+        "timezone": null
+      },
+      "variables": [
+        {"name": "elevation", "units": "m", "value_semantics": "instantaneous"}
+      ],
+      "content_summary": {
+        "feature_count": null,
+        "raster_dimensions": null,
+        "attribute_completeness": []
+      },
+      "license": {
+        "name": "Copernicus WorldDEM-30 / GLO-30 terms; acceptance and current access category must be checked at acquisition",
+        "uri": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+        "attribution": "Use the exact GLO-30 attribution notice required by the current Copernicus licence and record any adaptation notice.",
+        "terms_checked_at": "2026-08-11T00:00:00+08:00"
+      },
+      "quality": {
+        "status": "candidate",
+        "flags": ["NOT_DOWNLOADED", "DSM_LIKE_PRODUCT", "COARSER_THAN_STREET_CANYON"],
+        "limitations_reviewed": true
+      },
+      "limitations": [
+        "GLO-30 is a global surface-elevation product, not a survey-grade bare-earth DEM for this street block.",
+        "Its native spacing cannot resolve curb, alley, facade or roof-edge geometry and must not be presented as street-canyon truth.",
+        "Release, tile IDs, access eligibility, file size, checksum and vertical reference remain unknown until acquisition."
+      ]
+    },
+    {
+      "asset_id": "shipai-buildings-osm-overpass-candidate",
+      "role": "buildings",
+      "provider": "OpenStreetMap contributors",
+      "product": "OpenStreetMap building features selected with Overpass QL",
+      "product_version": "live_database_snapshot_at_acquisition",
+      "release": null,
+      "source_uri": "https://www.openstreetmap.org/",
+      "local_path": null,
+      "download_status": "not_downloaded",
+      "bytes": null,
+      "sha256": null,
+      "media_type": "application/json",
+      "query": {
+        "access_method": "Overpass API read-only query subject to endpoint policy and capacity",
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "http_method": "POST",
+        "parameters": {
+          "bbox_order": "south,west,north,east",
+          "requested_tags": ["building", "height", "building:levels", "min_height", "roof:shape"]
+        },
+        "request_body": "[out:json][timeout:60];(way[\"building\"](23.120,113.335,23.130,113.345);relation[\"building\"](23.120,113.335,23.130,113.345););out body geom;"
+      },
+      "spatial": {
+        "crs": "EPSG:4326",
+        "vertical_datum": null,
+        "bbox_wgs84": {"west": 113.335, "south": 23.12, "east": 113.345, "north": 23.13},
+        "native_resolution": "crowd-sourced vector geometry; no uniform resolution"
+      },
+      "temporal": {
+        "start": null,
+        "end": null,
+        "resolution": "database snapshot at acquisition time",
+        "timezone": "UTC"
+      },
+      "variables": [
+        {"name": "building_footprint", "units": null, "value_semantics": "geometry"},
+        {"name": "height", "units": "m when tagged; otherwise unknown", "value_semantics": "instantaneous"},
+        {"name": "building:levels", "units": "count when tagged", "value_semantics": "instantaneous"}
+      ],
+      "content_summary": {
+        "feature_count": null,
+        "raster_dimensions": null,
+        "attribute_completeness": [
+          {"attribute": "height", "non_null_count": null, "total_count": null, "fraction": null},
+          {"attribute": "building:levels", "non_null_count": null, "total_count": null, "fraction": null}
+        ]
+      },
+      "license": {
+        "name": "Open Data Commons Open Database License (ODbL) 1.0",
+        "uri": "https://www.openstreetmap.org/copyright",
+        "attribution": "© OpenStreetMap contributors; make clear that the data are available under ODbL and review share-alike obligations for distributed databases.",
+        "terms_checked_at": "2026-08-11T00:00:00+08:00"
+      },
+      "quality": {
+        "status": "candidate",
+        "flags": ["NOT_DOWNLOADED", "COMMUNITY_MAPPED", "HEIGHT_COMPLETENESS_UNKNOWN"],
+        "limitations_reviewed": true
+      },
+      "limitations": [
+        "Feature completeness, geometry currency and building-height tag completeness are unknown until the snapshot is inspected.",
+        "Missing height must remain unknown or enter an explicit sensitivity branch; it must not be silently replaced by a constant.",
+        "OSM geometry is not a cadastral survey and cannot by itself validate facade-level or street-canyon geometry."
+      ]
+    },
+    {
+      "asset_id": "shipai-meteorology-era5-single-levels-candidate",
+      "role": "meteorology",
+      "provider": "Copernicus Climate Change Service / ECMWF",
+      "product": "ERA5 hourly data on single levels",
+      "product_version": "current CDS dataset snapshot at acquisition",
+      "release": null,
+      "source_uri": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download",
+      "local_path": null,
+      "download_status": "not_downloaded",
+      "bytes": null,
+      "sha256": null,
+      "media_type": "application/x-netcdf",
+      "query": {
+        "access_method": "CDS API after account setup and dataset terms acceptance",
+        "endpoint": "https://cds.climate.copernicus.eu/api",
+        "http_method": "POST",
+        "parameters": {
+          "dataset": "reanalysis-era5-single-levels",
+          "product_type": "reanalysis",
+          "variables": ["2m_temperature", "2m_dewpoint_temperature", "10m_u_component_of_wind", "10m_v_component_of_wind", "surface_pressure", "surface_solar_radiation_downwards", "surface_thermal_radiation_downwards"],
+          "date": "2025-07-15",
+          "times_utc": "00:00 through 23:00 hourly",
+          "area_north_west_south_east": [23.13, 113.335, 23.12, 113.345],
+          "format": "netcdf"
+        },
+        "request_body": null
+      },
+      "spatial": {
+        "crs": "EPSG:4326 regular latitude-longitude grid",
+        "vertical_datum": null,
+        "bbox_wgs84": {"west": 113.335, "south": 23.12, "east": 113.345, "north": 23.13},
+        "native_resolution": "0.25 degree atmospheric reanalysis grid"
+      },
+      "temporal": {
+        "start": "2025-07-15T00:00:00Z",
+        "end": "2025-07-15T23:00:00Z",
+        "resolution": "PT1H",
+        "timezone": "UTC"
+      },
+      "variables": [
+        {"name": "2m_temperature", "units": "K", "value_semantics": "instantaneous"},
+        {"name": "2m_dewpoint_temperature", "units": "K", "value_semantics": "instantaneous"},
+        {"name": "10m_u_component_of_wind", "units": "m s-1", "value_semantics": "instantaneous"},
+        {"name": "10m_v_component_of_wind", "units": "m s-1", "value_semantics": "instantaneous"},
+        {"name": "surface_pressure", "units": "Pa", "value_semantics": "instantaneous"},
+        {"name": "surface_solar_radiation_downwards", "units": "J m-2 over product-defined accumulation interval", "value_semantics": "accumulation"},
+        {"name": "surface_thermal_radiation_downwards", "units": "J m-2 over product-defined accumulation interval", "value_semantics": "accumulation"}
+      ],
+      "content_summary": {
+        "feature_count": null,
+        "raster_dimensions": null,
+        "attribute_completeness": []
+      },
+      "license": {
+        "name": "CC BY 4.0 as displayed by the ERA5 CDS dataset page; accept current dataset terms before retrieval",
+        "uri": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download",
+        "attribution": "Cite the ERA5 dataset DOI and Copernicus Climate Change Service according to the acquisition-time terms.",
+        "terms_checked_at": "2026-08-11T00:00:00+08:00"
+      },
+      "quality": {
+        "status": "candidate",
+        "flags": ["NOT_DOWNLOADED", "REANALYSIS_NOT_LOCAL_OBSERVATION", "COARSE_BOUNDARY_FORCING"],
+        "limitations_reviewed": true
+      },
+      "limitations": [
+        "The 0.25 degree field is a regional background boundary/forcing candidate, not a measurement within the Shipai street canyon.",
+        "Subsetting or interpolation to the pilot grid does not create new spatial information and must retain the native-resolution flag.",
+        "Radiation accumulation semantics and valid-time conventions must be decoded from acquired metadata before use."
+      ]
+    },
+    {
+      "asset_id": "shipai-cloud-era5-total-cloud-cover-candidate",
+      "role": "cloud",
+      "provider": "Copernicus Climate Change Service / ECMWF",
+      "product": "ERA5 hourly total cloud cover on single levels",
+      "product_version": "current CDS dataset snapshot at acquisition",
+      "release": null,
+      "source_uri": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download",
+      "local_path": null,
+      "download_status": "not_downloaded",
+      "bytes": null,
+      "sha256": null,
+      "media_type": "application/x-netcdf",
+      "query": {
+        "access_method": "CDS API after account setup and dataset terms acceptance",
+        "endpoint": "https://cds.climate.copernicus.eu/api",
+        "http_method": "POST",
+        "parameters": {
+          "dataset": "reanalysis-era5-single-levels",
+          "product_type": "reanalysis",
+          "variables": ["total_cloud_cover"],
+          "date": "2025-07-15",
+          "times_utc": "00:00 through 23:00 hourly",
+          "area_north_west_south_east": [23.13, 113.335, 23.12, 113.345],
+          "format": "netcdf"
+        },
+        "request_body": null
+      },
+      "spatial": {
+        "crs": "EPSG:4326 regular latitude-longitude grid",
+        "vertical_datum": null,
+        "bbox_wgs84": {"west": 113.335, "south": 23.12, "east": 113.345, "north": 23.13},
+        "native_resolution": "0.25 degree atmospheric reanalysis grid"
+      },
+      "temporal": {
+        "start": "2025-07-15T00:00:00Z",
+        "end": "2025-07-15T23:00:00Z",
+        "resolution": "PT1H",
+        "timezone": "UTC"
+      },
+      "variables": [
+        {"name": "total_cloud_cover", "units": "1 (fraction)", "value_semantics": "instantaneous"}
+      ],
+      "content_summary": {
+        "feature_count": null,
+        "raster_dimensions": null,
+        "attribute_completeness": []
+      },
+      "license": {
+        "name": "CC BY 4.0 as displayed by the ERA5 CDS dataset page; accept current dataset terms before retrieval",
+        "uri": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download",
+        "attribution": "Cite the ERA5 dataset DOI and Copernicus Climate Change Service according to the acquisition-time terms.",
+        "terms_checked_at": "2026-08-11T00:00:00+08:00"
+      },
+      "quality": {
+        "status": "candidate",
+        "flags": ["NOT_DOWNLOADED", "REANALYSIS_NOT_SKY_CAMERA", "SHARED_SOURCE_WITH_METEOROLOGY"],
+        "limitations_reviewed": true
+      },
+      "limitations": [
+        "Total cloud cover is a coarse ERA5 field, not local cloud-base, cloud-type or facade-scale shading observation.",
+        "This candidate shares the ERA5 data-generating system with the meteorology asset and is not independent validation evidence.",
+        "Interpolation cannot justify minute-level observed cloud variability."
+      ]
+    },
+    {
+      "asset_id": "shipai-precipitation-gpm-imerg-final-v07-candidate",
+      "role": "precipitation",
+      "provider": "NASA GES DISC",
+      "product": "GPM IMERG Final Precipitation L3 Half Hourly 0.1 degree V07",
+      "product_version": "GPM_3IMERGHH_07",
+      "release": "V07",
+      "source_uri": "https://disc.gsfc.nasa.gov/datasets?keywords=GPM_3IMERGHH_07&page=1",
+      "local_path": null,
+      "download_status": "not_downloaded",
+      "bytes": null,
+      "sha256": null,
+      "media_type": "application/x-hdf5",
+      "query": {
+        "access_method": "NASA Earthdata Login plus GES DISC spatial/temporal subset or granule download",
+        "endpoint": "https://disc.gsfc.nasa.gov/datasets",
+        "http_method": "GET",
+        "parameters": {
+          "short_name_version": "GPM_3IMERGHH_07",
+          "date_utc": "2025-07-15",
+          "bbox_wgs84": [113.335, 23.12, 113.345, 23.13],
+          "variables": ["precipitation"]
+        },
+        "request_body": null
+      },
+      "spatial": {
+        "crs": "EPSG:4326 regular latitude-longitude grid",
+        "vertical_datum": null,
+        "bbox_wgs84": {"west": 113.335, "south": 23.12, "east": 113.345, "north": 23.13},
+        "native_resolution": "0.1 degree by 0.1 degree"
+      },
+      "temporal": {
+        "start": "2025-07-15T00:00:00Z",
+        "end": "2025-07-15T23:59:59Z",
+        "resolution": "PT30M",
+        "timezone": "UTC"
+      },
+      "variables": [
+        {"name": "precipitation", "units": "mm h-1; verify exact field metadata in acquired V07 granule", "value_semantics": "mean"}
+      ],
+      "content_summary": {
+        "feature_count": null,
+        "raster_dimensions": null,
+        "attribute_completeness": []
+      },
+      "license": {
+        "name": "NASA ESDIS data-use policy; NASA-led mission data are generally CC0 unless a product-specific restriction is marked",
+        "uri": "https://www.earthdata.nasa.gov/engage/open-data-services-software/data-use-policy",
+        "attribution": "Acknowledge NASA and cite GPM IMERG V07 with DOI 10.5067/GPM/IMERG/3B-HH/07; recheck product-specific labels at acquisition.",
+        "terms_checked_at": "2026-08-11T00:00:00+08:00"
+      },
+      "quality": {
+        "status": "candidate",
+        "flags": ["NOT_DOWNLOADED", "SATELLITE_RETRIEVAL", "COARSER_THAN_PILOT_AOI"],
+        "limitations_reviewed": true
+      },
+      "limitations": [
+        "The 0.1 degree satellite retrieval footprint is larger than the pilot area and is only a precipitation boundary candidate.",
+        "It must not be treated as a street-level rain gauge or used to claim facade-scale rainfall truth.",
+        "The exact precipitation field, quality fields, interval semantics, Earthdata authentication and granule checksum remain to be frozen after retrieval."
+      ]
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-08-11T00:00:00+08:00",
+    "created_by": "Design/Contracts Agent",
+    "source_links_checked_at": "2026-08-11T00:00:00+08:00"
+  },
+  "limitations": [
+    "This manifest contains official catalogue and policy links plus candidate queries; it contains no downloaded data bytes.",
+    "No local_path, byte count or SHA-256 is known, and no asset is eligible for simulation execution.",
+    "The AOI is an approximate screening rectangle and must be replaced or approved before scientific use.",
+    "Coarse DEM, ERA5 and IMERG products can supply background or boundary information only; they are not street-canyon ground truth.",
+    "Schema validation and link reachability are V0/preflight evidence only, not evidence of data quality, adapter correctness or model accuracy."
+  ]
+}

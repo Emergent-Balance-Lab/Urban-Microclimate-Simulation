@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "synthetic-flat-sensitivity-r7",
+  "experiment_type": "BOUNDED_SYNTHETIC_NUMERICAL_SENSITIVITY",
+  "contract_status": "TARGET_DESIGN_NOT_RUNTIME_WIRED",
+  "execution_admission": "BLOCKED_PENDING_THRESHOLD_REGISTRATION",
+  "claim_ceiling": "ENGINEERING_SENSITIVITY_SCREEN_ONLY_NOT_CONVERGENCE_PROOF",
+  "scope": {
+    "data_mode": "SYNTHETIC_ONLY",
+    "real_data_asset_refs": [],
+    "network_access": false,
+    "server_mode": false,
+    "formal_simulation": false,
+    "scientific_validation_status": "NOT_VALIDATED"
+  },
+  "shared_case": {
+    "seed": 20260812,
+    "duration_seconds": 3600,
+    "scene_mode": "FLAT_HOMOGENEOUS_NO_BUILDING",
+    "physical_extent_m": {"x": 320, "y": 280, "z": 40},
+    "inputs": {
+      "base_elevation_m": 0,
+      "dem_amplitude_m": 0,
+      "building_fraction": 0,
+      "building_min_height_m": 0,
+      "building_max_height_m": 0,
+      "initial_air_temperature_c": 28,
+      "initial_surface_temperature_c": 31,
+      "initial_relative_humidity": 0.58,
+      "initial_surface_water_kg_m2": 0.25,
+      "vegetation_fraction": 0.22,
+      "wind_m_s": [0.8, 0.2, 0]
+    },
+    "forcing": {
+      "solar_peak_w_m2": 650,
+      "cloud_mean": 0.35,
+      "cloud_amplitude": 0.2,
+      "cloud_period_hours": 3,
+      "rain_peak_mm_h": 2,
+      "rain_start_fraction": 0.4,
+      "rain_duration_fraction": 0.2,
+      "background_air_temperature_c": 27
+    },
+    "physics": {
+      "air_thermal_diffusivity_m2_s": 0.08,
+      "humidity_diffusivity_m2_s": 0.05,
+      "cfl_limit": 0.45,
+      "diffusion_limit": 0.45,
+      "surface_exchange_timescale_s": 1200,
+      "surface_radiative_timescale_s": 7200,
+      "solar_gain_k_per_w_m2_s": 0.000006,
+      "evaporation_coefficient_kg_m2_s": 0.0012,
+      "evapotranspiration_multiplier": 1.6,
+      "latent_heat_j_kg": 2450000,
+      "surface_heat_capacity_j_m2_k": 300000,
+      "humidity_mixing_depth_m": 10,
+      "air_density_kg_m3": 1.2
+    },
+    "invariant_fields": [
+      "seed",
+      "duration_seconds",
+      "physical_extent_m",
+      "scene_mode",
+      "inputs",
+      "forcing",
+      "physics"
+    ],
+    "procedural_urban_family_admission": "INPUT_PIPELINE_ROBUSTNESS_ONLY_NOT_SPATIAL_REFINEMENT"
+  },
+  "families": {
+    "time_step_refinement": {
+      "family_kind": "TIME_STEP_REFINEMENT_PAIR",
+      "comparison_intent": "INTERNAL_TIME_STEP_SENSITIVITY_SCREEN",
+      "coarse": {
+        "member_id": "time-dt-6s",
+        "grid": {"nx": 16, "ny": 14, "nz": 8, "dx_m": 20, "dy_m": 20, "dz_m": 5},
+        "time": {"value": 0.1, "unit": "minute", "steps": 600, "auto_substep": false, "max_internal_substeps": 10000}
+      },
+      "refined": {
+        "member_id": "time-dt-3s",
+        "grid": {"nx": 16, "ny": 14, "nz": 8, "dx_m": 20, "dy_m": 20, "dz_m": 5},
+        "time": {"value": 0.05, "unit": "minute", "steps": 1200, "auto_substep": false, "max_internal_substeps": 10000}
+      },
+      "required_cross_field_checks": [
+        "same_seed",
+        "same_physical_extent",
+        "same_grid",
+        "same_total_duration",
+        "same_inputs",
+        "same_forcing",
+        "same_physics",
+        "automatic_substepping_disabled",
+        "refined_external_step_is_smaller",
+        "all_resource_limits_met"
+      ]
+    },
+    "spatial_refinement": {
+      "family_kind": "SPATIAL_REFINEMENT_PAIR",
+      "comparison_intent": "AGGREGATE_SPATIAL_DISCRETIZATION_SENSITIVITY_SCREEN",
+      "scene_requirement": "FLAT_HOMOGENEOUS_NO_BUILDING_ONLY",
+      "refinement_ratio": 2,
+      "coarse": {
+        "member_id": "space-40m-10m",
+        "grid": {"nx": 8, "ny": 7, "nz": 4, "dx_m": 40, "dy_m": 40, "dz_m": 10},
+        "time": {"value": 0.1, "unit": "minute", "steps": 600, "auto_substep": false, "max_internal_substeps": 10000}
+      },
+      "refined": {
+        "member_id": "space-20m-5m",
+        "grid": {"nx": 16, "ny": 14, "nz": 8, "dx_m": 20, "dy_m": 20, "dz_m": 5},
+        "time": {"value": 0.1, "unit": "minute", "steps": 600, "auto_substep": false, "max_internal_substeps": 10000}
+      },
+      "required_cross_field_checks": [
+        "same_seed",
+        "same_physical_extent",
+        "same_total_duration",
+        "same_external_time_grid",
+        "same_inputs",
+        "same_forcing",
+        "same_physics",
+        "same_auto_substep_setting",
+        "flat_homogeneous_no_building_scene",
+        "integer_isotropic_refinement",
+        "all_resource_limits_met"
+      ]
+    }
+  },
+  "thresholds": {
+    "registration_status": "PENDING_PRE_REGISTRATION",
+    "registration_rule": "REGISTER_BEFORE_READING_ANY_FAMILY_RESULT_AND_JUSTIFY_FROM_NUMERICS_OR_USE_CASE",
+    "decision_rule": "ALL_INVARIANTS_TRUE_AND_ALL_FIVE_REGISTERED_THRESHOLDS_MET_PER_FAMILY",
+    "metrics": {
+      "final_mean_air_temperature_c": {"operator": "ABS_PAIR_DELTA_LE", "value": null, "unit": "degC", "registration_ref": null, "rationale": "Pending a priori numerical or use-case justification; do not tune after viewing results."},
+      "final_mean_surface_temperature_c": {"operator": "ABS_PAIR_DELTA_LE", "value": null, "unit": "degC", "registration_ref": null, "rationale": "Pending a priori numerical or use-case justification; do not tune after viewing results."},
+      "cumulative_evaporation_mean_kg_m2": {"operator": "ABS_PAIR_DELTA_LE", "value": null, "unit": "kg m-2", "registration_ref": null, "rationale": "Pending a priori numerical or use-case justification; do not tune after viewing results."},
+      "augmented_water_residual_mean_kg_m2": {"operator": "MAX_ABS_PAIR_VALUE_LE", "value": null, "unit": "kg m-2", "registration_ref": null, "rationale": "Pending a priori floating-point closure bound; do not tune after viewing results."},
+      "surface_energy_residual_mean_j_m2": {"operator": "MAX_ABS_PAIR_VALUE_LE", "value": null, "unit": "J m-2", "registration_ref": null, "rationale": "Pending a priori floating-point closure bound; do not tune after viewing results."}
+    }
+  },
+  "resources": {
+    "max_runs": 4,
+    "max_cells_per_run": 100000,
+    "max_internal_updates_per_run": 100000,
+    "max_wall_seconds_total": 900,
+    "max_memory_gb": 4,
+    "max_disk_mb": 1024,
+    "workers": 1,
+    "gpu_count": 0
+  },
+  "required_outputs": [
+    "final_mean_air_temperature_c",
+    "final_mean_surface_temperature_c",
+    "cumulative_evaporation_mean_kg_m2",
+    "augmented_water_residual_mean_kg_m2",
+    "surface_energy_residual_mean_j_m2"
+  ],
+  "prohibitions": {
+    "real_data": true,
+    "network_access": true,
+    "server_execution": true,
+    "formal_simulation": true,
+    "voxel_detail_comparison": true,
+    "scientific_convergence_claim": true,
+    "scientific_validation_claim": true
+  },
+  "result_contract_ref": "schemas/sensitivity_experiment_result.schema.json"
+}

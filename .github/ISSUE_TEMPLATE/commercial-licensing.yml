@@ -1,0 +1,23 @@
+name: Commercial licensing inquiry
+description: Request written authorization for commercial use
+title: "[Commercial Licensing] "
+labels: [licensing]
+body:
+  - type: textarea
+    id: organization
+    attributes:
+      label: Organization and contact
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Intended commercial use
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Deployment scope, users, territory, and timeline
+    validations:
+      required: true

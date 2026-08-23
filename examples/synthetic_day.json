@@ -1,0 +1,8 @@
+{
+  "name": "synthetic_day_demo",
+  "seed": 9,
+  "grid": {"nx": 8, "ny": 8, "nz": 5, "dx_m": 100.0, "dy_m": 100.0, "dz_m": 20.0},
+  "time": {"value": 1, "unit": "day", "steps": 2, "auto_substep": true, "max_internal_substeps": 10000},
+  "inputs": {"wind_m_s": [0.2, 0.05, 0.0], "building_fraction": 0.10},
+  "forcing": {"cloud_period_hours": 24, "rain_peak_mm_h": 3.0, "rain_start_fraction": 0.25, "rain_duration_fraction": 0.15}
+}

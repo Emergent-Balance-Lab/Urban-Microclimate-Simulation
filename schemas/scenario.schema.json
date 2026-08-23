@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simurisk.local/urban-microclimate/schemas/scenario.schema.json",
+  "title": "UrbanMicroclimateScenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scenario_id", "domain", "time", "outputs", "provenance"],
+  "oneOf": [
+    {"required": ["assets", "forcing"]},
+    {"required": ["asset_manifest_ref"]}
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "scenario_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"},
+    "description": {"type": ["string", "null"]},
+    "contract_status": {"enum": ["target_design_not_runtime", "active_bridge_contract"]},
+    "execution_eligibility": {"enum": ["bounded_synthetic", "preflight_only", "real_data_adapter_ready"]},
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["crs", "vertical_datum", "bounds_m", "grid"],
+      "properties": {
+        "crs": {"type": "string", "minLength": 1},
+        "vertical_datum": {"type": ["string", "null"]},
+        "bounds_m": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["xmin", "ymin", "zmin", "xmax", "ymax", "zmax"],
+          "properties": {
+            "xmin": {"type": "number"}, "ymin": {"type": "number"}, "zmin": {"type": "number"},
+            "xmax": {"type": "number"}, "ymax": {"type": "number"}, "zmax": {"type": "number"}
+          }
+        },
+        "grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dx_m", "dy_m", "dz_m", "max_cells"],
+          "properties": {
+            "dx_m": {"type": "number", "exclusiveMinimum": 0},
+            "dy_m": {"type": "number", "exclusiveMinimum": 0},
+            "dz_m": {"type": "number", "exclusiveMinimum": 0},
+            "max_cells": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "timezone", "spinup_seconds"],
+      "properties": {
+        "start": {"type": "string", "format": "date-time"},
+        "end": {"type": "string", "format": "date-time"},
+        "timezone": {"type": "string", "minLength": 1},
+        "spinup_seconds": {"type": "integer", "minimum": 0}
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dem", "buildings", "land_cover"],
+      "properties": {
+        "dem": {"$ref": "#/$defs/asset"},
+        "buildings": {"$ref": "#/$defs/asset"},
+        "land_cover": {"$ref": "#/$defs/asset"},
+        "materials": {"$ref": "#/$defs/asset"},
+        "validation_observations": {"type": "array", "items": {"$ref": "#/$defs/asset"}}
+      }
+    },
+    "asset_manifest_ref": {
+      "description": "Project-root-relative manifest reference. A null hash means a mutable preflight fixture, never a frozen execution input.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_id", "uri", "sha256"],
+      "properties": {
+        "manifest_id": {"type": "string", "minLength": 1},
+        "uri": {"type": "string", "minLength": 1},
+        "sha256": {
+          "oneOf": [
+            {"$ref": "#/$defs/sha256"},
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "normalized_pilot_bundle_ref": {
+      "description": "Optional project-root-relative QC/normalization evidence. A blocked bundle never grants scenario execution eligibility.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "sha256", "adapter_status", "simulation_eligibility"],
+      "properties": {
+        "uri": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "adapter_status": {"enum": ["QC_COMPLETE_SIMULATION_BLOCKED", "QC_FAILED"]},
+        "simulation_eligibility": {"enum": ["BLOCKED_MISSING_BUILDING_HEIGHTS", "BLOCKED_QC_FAILURE"]}
+      }
+    },
+    "building_height_candidate_ref": {
+      "description": "Optional project-root-relative reference to a model-derived height candidate. This reference is evidence of a blocked candidate only and never grants voxelization or simulation eligibility.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "sha256", "status", "execution_eligibility"],
+      "properties": {
+        "uri": {"type": "string", "pattern": "^data/candidates/(?!.*\\.\\.)(?!.*//)[A-Za-z0-9._/-]+\\.json$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "status": {"enum": ["SOURCE_ARCHIVE_VERIFIED_MATCH_NOT_RUN", "MATCH_QC_COMPLETE_SIMULATION_BLOCKED", "REJECTED"]},
+        "execution_eligibility": {"const": "BLOCKED_CANDIDATE_ONLY"}
+      }
+    },
+    "forcing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["meteorology", "cloud", "precipitation"],
+      "properties": {
+        "meteorology": {"$ref": "#/$defs/asset"},
+        "cloud": {"$ref": "#/$defs/asset"},
+        "precipitation": {
+          "allOf": [
+            {"$ref": "#/$defs/asset"},
+            {
+              "type": "object",
+              "required": ["value_semantics", "interval_seconds"],
+              "properties": {
+                "value_semantics": {"enum": ["rate", "accumulation"]},
+                "interval_seconds": {"type": "integer", "minimum": 1}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["core_metrics", "snapshot_interval_seconds", "aggregation_windows"],
+      "properties": {
+        "core_metrics": {
+          "type": "array", "uniqueItems": true, "minItems": 2,
+          "items": {"enum": ["air_temperature_K", "surface_temperature_K", "evaporation_flux_kg_m2_s", "evaporation_depth_mm", "evapotranspiration_depth_mm"]},
+          "allOf": [
+            {"contains": {"enum": ["air_temperature_K", "surface_temperature_K"]}},
+            {"contains": {"enum": ["evaporation_flux_kg_m2_s", "evaporation_depth_mm", "evapotranspiration_depth_mm"]}}
+          ]
+        },
+        "snapshot_interval_seconds": {"type": "integer", "minimum": 1},
+        "aggregation_windows": {"type": "array", "uniqueItems": true, "items": {"enum": ["minute", "hour", "day"]}, "minItems": 1}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "created_by", "scenario_sha256"],
+      "properties": {
+        "created_at": {"type": "string", "format": "date-time"},
+        "created_by": {"type": "string", "minLength": 1},
+        "scenario_sha256": {
+          "description": "Null is allowed only while the scenario is an explicitly mutable preflight fixture.",
+          "oneOf": [
+            {"$ref": "#/$defs/sha256"},
+            {"type": "null"}
+          ]
+        },
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "role", "uri", "sha256", "source_uri", "license", "acquired_at", "valid_time", "crs", "units", "quality"],
+      "properties": {
+        "asset_id": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "uri": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "source_uri": {"type": ["string", "null"]},
+        "license": {"type": ["string", "null"]},
+        "acquired_at": {"type": "string", "format": "date-time"},
+        "valid_time": {
+          "type": "object", "additionalProperties": false, "required": ["start", "end"],
+          "properties": {"start": {"type": ["string", "null"], "format": "date-time"}, "end": {"type": ["string", "null"], "format": "date-time"}}
+        },
+        "crs": {"type": ["string", "null"]},
+        "vertical_datum": {"type": ["string", "null"]},
+        "units": {"type": ["string", "null"]},
+        "native_resolution": {"type": ["string", "null"]},
+        "value_semantics": {"enum": ["instantaneous", "mean", "rate", "accumulation", "categorical", null]},
+        "interval_seconds": {"type": ["integer", "null"], "minimum": 1},
+        "height_reference": {"enum": ["above_ground", "absolute_elevation", "mixed", "not_applicable", "unknown", null]},
+        "quality": {"enum": ["verified", "provisional", "unknown", "rejected"]},
+        "transformations": {"type": "array", "items": {"type": "string"}},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

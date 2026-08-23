@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "request_id": "shipai-preflight-20260812-001",
+  "scenario_ref": "scenarios/shipai_microclimate_pilot/scenario.json",
+  "config_ref": "configs/mvp.example.yaml",
+  "execution_eligibility": "preflight_only",
+  "mode": "dry_run",
+  "seed": 20260811,
+  "resource_limits": {
+    "max_wall_seconds": 120,
+    "max_memory_gb": 2.0,
+    "max_disk_gb": 1.0,
+    "max_cells": 60000,
+    "gpu_count": 0
+  },
+  "requested_outputs": [
+    "air_temperature_K",
+    "evaporation_depth_mm",
+    "diagnostics",
+    "evidence_bundle"
+  ],
+  "approval": {
+    "required": false,
+    "approval_ref": null
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simurisk.local/urban-microclimate/schemas/run_request.schema.json",
+  "title": "UrbanMicroclimateRunRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "scenario_ref", "config_ref", "mode", "seed", "resource_limits", "requested_outputs", "approval"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"},
+    "scenario_ref": {"description": "Path relative to the urban_microclimate project root, not to this request file.", "type": "string", "minLength": 1},
+    "config_ref": {"description": "Path relative to the urban_microclimate project root, not to this request file.", "type": "string", "minLength": 1},
+    "execution_eligibility": {"enum": ["bounded_synthetic", "preflight_only", "real_data_adapter_ready"]},
+    "mode": {"enum": ["dry_run", "bounded_test", "formal_simulation"]},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "resource_limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_wall_seconds", "max_memory_gb", "max_disk_gb", "max_cells"],
+      "properties": {
+        "max_wall_seconds": {"type": "integer", "minimum": 1},
+        "max_memory_gb": {"type": "number", "exclusiveMinimum": 0},
+        "max_disk_gb": {"type": "number", "exclusiveMinimum": 0},
+        "max_cells": {"type": "integer", "minimum": 1},
+        "gpu_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "requested_outputs": {
+      "type": "array", "uniqueItems": true, "minItems": 2,
+      "items": {"enum": ["air_temperature_K", "surface_temperature_K", "evaporation_flux_kg_m2_s", "evaporation_depth_mm", "diagnostics", "evidence_bundle"]},
+      "allOf": [
+        {"contains": {"enum": ["air_temperature_K", "surface_temperature_K"]}},
+        {"contains": {"enum": ["evaporation_flux_kg_m2_s", "evaporation_depth_mm"]}}
+      ]
+    },
+    "approval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["required", "approval_ref"],
+      "properties": {
+        "required": {"type": "boolean"},
+        "approval_ref": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"execution_eligibility": {"const": "preflight_only"}}, "required": ["execution_eligibility"]},
+      "then": {
+        "properties": {
+          "mode": {"const": "dry_run"},
+          "approval": {
+            "properties": {
+              "required": {"const": false},
+              "approval_ref": {"type": "null"}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

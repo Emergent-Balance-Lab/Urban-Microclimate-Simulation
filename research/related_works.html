@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>城市三维微气候动态模拟｜Related Works</title>
+  <style>
+    :root{--ink:#17212b;--muted:#5f6d7a;--paper:#f4f1e9;--card:#fffdf8;--line:#d6d0c2;--blue:#155e75;--green:#427a5b;--orange:#b45309;--red:#a33b2e}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#eef5f2 0,#f4f1e9 38%,#efe8dc 100%);color:var(--ink);font-family:Inter,"Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.7}
+    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}.shell{max-width:1220px;margin:auto;padding:32px 24px 72px}.hero{padding:48px;border:1px solid rgba(21,94,117,.25);border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(232,245,240,.83));box-shadow:0 24px 70px rgba(30,50,55,.10)}
+    .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:800}.hero h1{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.05;margin:.45rem 0 1.15rem;max-width:900px}.lead{font-size:1.18rem;max-width:900px;color:#344653}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.chip{border:1px solid #b9cfc9;border-radius:999px;padding:6px 12px;background:#f8fffc;font-size:.86rem}
+    nav{position:sticky;top:0;z-index:3;margin:18px 0;padding:11px 16px;border-radius:14px;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border:1px solid var(--line);overflow:auto;white-space:nowrap}nav a{margin-right:18px;text-decoration:none;font-size:.9rem;font-weight:700}
+    section{margin:24px 0;padding:30px;border:1px solid var(--line);border-radius:20px;background:rgba(255,253,248,.94)}h2{font-family:Georgia,"Noto Serif SC",serif;font-size:1.8rem;margin:0 0 12px}h3{margin:24px 0 8px;font-size:1.08rem;color:#24434b}.verdict{font-size:1.08rem}.callout{border-left:5px solid var(--green);padding:14px 18px;background:#edf6ef;border-radius:4px 12px 12px 4px}.warn{border-left-color:var(--orange);background:#fff4e6}.no{border-left-color:var(--red);background:#fff0ed}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff}.card h3{margin-top:0}.kicker{font-size:.76rem;font-weight:800;color:var(--green);letter-spacing:.08em;text-transform:uppercase}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:840px;background:#fff}th,td{padding:13px 14px;border-bottom:1px solid #e4dfd5;text-align:left;vertical-align:top;font-size:.9rem}th{background:#eaf1ee;color:#27434a;position:sticky;top:0}tr:last-child td{border-bottom:0}.high{font-weight:800;color:var(--red)}.mid{font-weight:800;color:var(--orange)}
+    code{background:#eef1ef;padding:.12rem .3rem;border-radius:5px}ol,ul{padding-left:1.35rem}.metric{font-size:1.3rem;font-family:Georgia,serif;text-align:center;padding:18px;background:#f1f5f3;border-radius:12px}.sources{columns:2;column-gap:30px}.sources li{break-inside:avoid;margin-bottom:9px}.footer{color:var(--muted);font-size:.88rem;padding:10px 8px}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:800;background:#dcece5;color:#28533f}
+    @media(max-width:760px){.shell{padding:14px 12px 50px}.hero{padding:28px 22px}.grid{grid-template-columns:1fr}section{padding:22px 18px}.sources{columns:1}.hero h1{font-size:2.5rem}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="eyebrow">Related Works · 2026-08-12</div>
+    <h1>城市三维微气候动态模拟</h1>
+    <p class="lead">从离散房屋与语义体素，到建筑—地形—大气—云雨—地表水热耦合；以近地空气温度和蒸发/蒸散为两项主指标，判断分钟—小时—天动态模拟到底已有多少、还剩什么可做。</p>
+    <div class="chips"><span class="chip">16 份本地开放论文/报告</span><span class="chip">PDF + 同名中文笔记</span><span class="chip">一手来源</span><span class="chip">不把“未发现”写成“没人做”</span><span class="chip">未复现实验</span></div>
+  </header>
+
+  <nav aria-label="章节导航"><a href="#verdict">结论</a><a href="#verification">数值验证</a><a href="#map">领域地图</a><a href="#nearest">最邻近工作</a><a href="#systems">系统对比</a><a href="#ca">CA 边界</a><a href="#data">数据</a><a href="#novelty">创新边界</a><a href="#reading">阅读包</a></nav>
+
+  <section id="verdict">
+    <h2>结论：不是空白，但组合仍有研究空间</h2>
+    <p class="verdict">三维体素、城市温度、蒸散、多场耦合、Web 终端和 AI 加速都已有直接先例。最接近的工程组合是 <a href="https://github.com/kunifujiwara/VoxCity">VoxCity</a> 的开放数据与语义体素、<a href="https://docs.palm-model.org/25.04-rc.1/">PALM</a> 的建筑解析/城市冠层多物理、<a href="https://docs.suews.io/latest/">SUEWS/SuPy</a> 的水热守恒和蒸散，以及 WRF/卫星/雨量数据提供的区域边界。</p>
+    <div class="callout"><strong>可成立的研究定位：</strong>面向城市雨后水—热过程的多保真语义体素耦合与审计框架；自动追踪开放数据血缘，在分钟—天尺度联合验证温度、ET 与守恒残差。</div>
+    <div class="callout no" style="margin-top:12px"><strong>不能成立的表述：</strong>“首个三维城市元胞自动机”“首次用 Python/AI 模拟城市温度”“首次把系统放到 Web/服务器”“首次耦合温度与蒸发”。</div>
+  </section>
+
+  <section id="verification">
+    <h2>数值敏感性不等于科学验证</h2>
+    <div class="grid">
+      <article class="card"><div class="kicker">Verification</div><h3>先证明数值记录可信</h3><p><a href="https://doi.org/10.2172/793406">Oberkampf &amp; Trucano</a> 区分代码验证、解验证与现实模型验证；<a href="https://doi.org/10.1115/1.2960953">Celik et al.</a> 的 GCI 程序需要可比细化族和渐近证据。run 哈希、账本闭合与网格敏感性属于有限 verification 证据，不是现实精度。</p></article>
+      <article class="card"><div class="kicker">Validation</div><h3>再对独立观测</h3><p>空气温度、地表温度和 ET 必须匹配变量、高度、时间/空间支持尺度，并把校准期与评价期分开。当前没有石牌站点、通量或高度真值，科学状态必须保持 <strong>NOT_VALIDATED</strong>。</p></article>
+    </div>
+    <p><strong>GCI 有条件适用：</strong>当前 CA 含建筑掩膜、湿/干切换、有限水库截断和阈值规则。若细化同时改变几何/元胞语义，或三层结果非单调、观测阶异常、没有渐近区证据，只能报告原值与相对敏感性，不能给形式化 Richardson/GCI。即使 GCI 成立，它也只是离散不确定度，不是模型误差或总预测区间。</p>
+    <div class="callout warn" style="margin-top:16px"><strong>R7 实跑结果：</strong>显式时间步 3→1.5 s 的温度/蒸发差通过工程门槛；同物理尺寸 flat-domain 的 20→10 m 空间加密仍差 0.3045 °C、0.4281 °C 和 0.003055 kg m<sup>−2</sup>，因此总体必须是 <strong>SENSITIVITY_SCREEN_FAIL</strong>。阈值受探索性预跑影响，procedural urban geometry 又不跨网格 nested，不能报告形式阶、Richardson/GCI 或城市形态解收敛。见 <a href="../reports/numerical_sensitivity_r7.md">完整证据</a>。</div>
+    <p>未来若接 PALM/LES，还需处理滤波尺度与数值尺度的耦合；<a href="https://doi.org/10.1088/1367-2630/6/1/035">Pope 2004</a> 是方法学入口，但当前简化 voxel 原型没有 LES 滤波宽度、亚格子能量或湍流谱，不能套用 LES-IQ 指标。独立观测还应冻结参数、匹配变量/高度/时空支持并传播测量不确定性；<a href="https://doi.org/10.5194/gmd-15-3041-2022">SUEWS 植被评价</a>在绝大多数站点区分参数推导与评价时段，并把 5 min 模拟聚合到 30/60 min 观测支持（论文也明确记录一个资料不足例外）。</p>
+  </section>
+
+  <section id="map">
+    <h2>领域地图</h2>
+    <div class="grid">
+      <article class="card"><div class="kicker">Geometry</div><h3>城市几何与语义</h3><p>OSM、开放建筑高度、DEM、树冠和地表覆盖需要统一坐标、时相、许可和不确定性，再转成建筑/植被/土壤/水体分层体素，而不是单一二值格子。</p></article>
+      <article class="card"><div class="kicker">Physics</div><h3>水—热—流—辐射</h3><p>显热、潜热、储热、土壤水、降雨截留、径流和 ET 必须同时闭合。云在 MVP 中更适合作为辐射边界，雨作为地表质量通量。</p></article>
+      <article class="card"><div class="kicker">Scale</div><h3>多保真与多尺度</h3><p>SUEWS/SLUrb 负责较长时间与较大域，PALM/CFD 负责重点小域；内部秒级积分，输出 1 分钟，守恒聚合到小时和天。</p></article>
+      <article class="card"><div class="kicker">Evidence</div><h3>观测、基线与审计</h3><p>天气站验证空气温度，热红外验证地表温度，通量塔优先验证 ET；每次运行保存输入/配置哈希、版本、状态、残差和证据索引。</p></article>
+    </div>
+  </section>
+
+  <section id="nearest">
+    <h2>最邻近工作：三维 CA 温度已经被明确占位</h2>
+    <div class="table-wrap"><table><thead><tr><th>工作</th><th>已经实现</th><th>与拟议项目重叠</th><th>仍缺什么</th><th>证据</th></tr></thead><tbody>
+      <tr><td><strong>Wagner et al. 2015</strong></td><td>0.15 m 三维立方 CA；参数化辐射、对流、湍流；可接 Agent 交通人为热</td><td class="high">三维 CA + 温度/热传播 + Agent 耦合</td><td>动量方程、水循环、ET、真实城市联合验证</td><td><a href="https://doi.org/10.1016/j.procs.2015.05.480">DOI</a> · <a href="../reference/Wagner_CA_Anthropogenic_Heat_2015.md">中文笔记</a></td></tr>
+      <tr><td><strong>Wurzer et al. 2020</strong></td><td>OSM 三维城市、CA 近似、Web 可编辑绿化、热岛政策情景比较</td><td class="high">Web/终端 + 三维 CA + 可编辑城市 + 决策支持</td><td>高保真物理、水热闭环、云雨和完整验证</td><td><a href="https://doi.org/10.2478/sjce-2020-0010">DOI</a> · <a href="../reference/Wurzer_Web_3D_UHI_CA_2020.md">中文笔记</a></td></tr>
+      <tr><td><strong>Leskovar 2026</strong></td><td>五类元胞、八层传热规则、Python、LLM 辅助开发、30 天人工街区</td><td class="high">三维 CA + Python + AI + 动态温度</td><td>仅初步人工场景；无 ET/雨水/守恒和真实观测验证</td><td><a href="https://doi.org/10.18690/um.fov.5.2026.8">DOI</a> · <a href="../reference/Leskovar_3D_CA_AI_Urban_Heat_2026.md">中文笔记</a></td></tr>
+      <tr><td><strong>VoxCity 2026</strong></td><td>自动下载建筑、树冠、地表、地形；生成语义三维体素；导出 ENVI-met</td><td class="high">开放数据 + 体素城市 + 环境模拟出口</td><td>不是统一温度—ET—云雨求解器</td><td><a href="https://doi.org/10.1016/j.compenvurbsys.2025.102366">DOI</a> · <a href="../reference/VoxCity_2025_arXiv.md">中文笔记</a></td></tr>
+      <tr><td><strong>Che et al. 2024｜3D-GloBFP</strong></td><td>多源 EO 与建筑形态特征；33 区 XGBoost；约 2020 年单体建筑高度</td><td class="mid">LoD1/体素所需的全球建筑高度候选</td><td>ML 估计且高层不确定性更大；全球/中国统计不能替代石牌实测校准</td><td><a href="https://doi.org/10.5194/essd-16-5357-2024">论文</a> · <a href="../reference/Che_3D_GloBFP_2024.md">中文笔记</a></td></tr>
+      <tr><td><strong>PALM / PALM-SLUrb</strong></td><td>建筑解析或冠层参数化；大气、辐射、建筑/地表/植被、湿过程；云雨模块</td><td class="high">三维多场、温度、蒸发/降雨过程和跨尺度</td><td>数据/配置复杂、HPC 成本、模块组合须逐版本验证</td><td><a href="https://doi.org/10.5194/gmd-13-1335-2020">系统论文</a> · <a href="https://doi.org/10.5194/gmd-18-5725-2025">SLUrb</a></td></tr>
+      <tr><td><strong>Local-FNO 2025</strong></td><td>高分辨率三维风温多变量代理，局部训练和几何编码</td><td class="mid">动态三维温度 + 近实时加速</td><td>ET、云雨、守恒、跨城分布外可靠性</td><td><a href="https://doi.org/10.1016/j.buildenv.2025.112668">DOI</a> · <a href="../reference/Local_FNO_Multivariable_3D_Urban_Microclimate_2024_arXiv.md">中文笔记</a></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="systems">
+    <h2>现有系统的合理分工</h2>
+    <div class="grid">
+      <article class="card"><span class="badge">高保真</span><h3>PALM / ENVI-met / OpenFOAM</h3><p>解析建筑周围的风、热、湿与辐射。适合小域、事件级对照，不适合首版直接做全城多年。PALM 功能覆盖最接近，但“有模块”不等于目标组合已兼容或已验证。</p></article>
+      <article class="card"><span class="badge">长期基线</span><h3>SUEWS / PALM-SLUrb / TEB</h3><p>以城市冠层或表面类型聚合能量与水量，适合小时—天及较大域。SuPy 是 Python MVP 最自然的 ET 基线，但不是三维空气流体模型。</p></article>
+      <article class="card"><span class="badge">数据底座</span><h3>VoxCity / PALM static driver</h3><p>负责把开放或市政地理数据变成可计算几何。新项目应复用/对标它们，重点扩展数据血缘、误差、材料/水文语义和求解器中立接口。</p></article>
+      <article class="card"><span class="badge">加速层</span><h3>FNO / Local-FNO</h3><p>在有高保真真值后学习动态场。推理速度不是物理证据；必须报告守恒残差、分布外检测和滚动误差，特别是极端高温与雨后状态。</p></article>
+    </div>
+  </section>
+
+  <section id="ca">
+    <h2>怎样把“元胞自动机”变成可发表的数值方法</h2>
+    <p>规则体素只是状态容器。经典 CA 的任意邻域规则不足以支撑气象结论。更稳妥的定义是<strong>守恒多场体素自动机</strong>：相邻元胞共享面通量，热量、水汽和液态水的流出恰为邻居流入；辐射、相变、降雨、蒸发和人为热作为有单位的源项。</p>
+    <div class="metric">Δ(ρφ)<sub>i</sub>/Δt = − V<sub>i</sub><sup>−1</sup> Σ<sub>f</sub> F<sub>φ,f</sub>A<sub>f</sub> + S<sub>φ,i</sub></div>
+    <p>这在数值本质上更接近结构网格有限体积。创新应来自统一语义/通量契约、可切换保真度和误差证据，而不是重新命名已有 CA。</p>
+    <div class="callout warn"><strong>MVP 建议：</strong>先把云量作为短/长波边界，把降雨作为落地质量通量；先闭合“雨量→截留/入渗/径流/储量→ET→潜热→温度”，再决定是否需要显式云微物理。</div>
+  </section>
+
+  <section id="data">
+    <h2>数据源：分辨率必须诚实</h2>
+    <div class="table-wrap"><table><thead><tr><th>层</th><th>推荐来源</th><th>用途</th><th>不可越过的边界</th></tr></thead><tbody>
+      <tr><td>建筑</td><td><a href="https://wiki.openstreetmap.org/wiki/Buildings">OSM</a>、<a href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft</a>、<a href="https://doi.org/10.5194/essd-16-5357-2024">3D-GloBFP 论文</a>、<a href="https://doi.org/10.5281/zenodo.11397014">亚洲数据 Zenodo</a>、<a href="https://figshare.com/articles/dataset/3D-GloBFP_the_first_global_three-dimensional_building_footprint_dataset_PART_grid_ID_2000-2299_/28904453">Figshare grid 2000–2299</a>、<a href="https://mediatum.ub.tum.de/1520883?show_id=1782307">GlobalBuildingAtlas</a></td><td>轮廓、高度、LoD1；3D-GloBFP 是约 2020 年 ML 高度</td><td>覆盖、时相、轮廓和许可不一致；区域误差不等于单栋/石牌精度，必须抽样核验</td></tr>
+      <tr><td>地形/地表</td><td><a href="https://documentation.dataspace.copernicus.eu/Data/Others/CCM.html?q=COP-DEM_GLO-30-DGED">Copernicus DEM</a>、<a href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1">Dynamic World</a></td><td>区域地形与 10 m 地表类别先验</td><td>30 m DSM 不是街区 LiDAR；单景分类受云影影响</td></tr>
+      <tr><td>气象/云</td><td><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview">ERA5-Land</a>、<a href="https://www.data.jma.go.jp/mscweb/en/himawari89/space_segment/spsg_ahi.html">Himawari</a></td><td>小时气象、10 min 云边界</td><td>再分析和卫星像元远粗于建筑；不是 1 m 真值</td></tr>
+      <tr><td>降雨</td><td>本地雨量计/雷达、<a href="https://gpm.nasa.gov/data/imerg">GPM IMERG</a></td><td>事件选择与地表雨量强迫</td><td>IMERG 为 0.1° 半小时，城市强降雨需地面校正</td></tr>
+      <tr><td>温度/ET 验证</td><td><a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature">Landsat ST</a>、<a href="https://cmr.earthdata.nasa.gov/search/site/collections/directory/LPCLOUD/gov.nasa.eosdis">ECOSTRESS</a>、<a href="https://www.earthdata.nasa.gov/s3fs-public/2025-04/MOD16_User_Guide_V61.pdf">MOD16</a></td><td>地表温度和 ET 空间辅助验证</td><td>地表温度不等于 2 m 空气温度；ET 产品也是反演/模型量</td></tr>
+    </tbody></table></div>
+    <div class="callout warn" style="margin-top:16px"><strong>石牌证据边界：</strong>3D-GloBFP 作者报告 33 区 RMSE 1.9–14.6 m；中国比较为 <em>R</em>=0.67、RMSE 13.17 m，且高层不确定性更大。项目中 grid 2264 与 65 个 Overture 轮廓只有 20 个达到 best IoU ≥ 0.50；<strong>20/65 是本项目几何匹配 QC，不是论文结果、建筑高度精度或本地校准率</strong>。候选高度不得自动写回体素或解除真实仿真门槛。</div>
+  </section>
+
+  <section id="novelty">
+    <h2>创新边界与可检验问题</h2>
+    <div class="grid">
+      <article class="card"><h3>可以研究</h3><ul><li>统一建筑/植被/土壤/水体及面通量的语义守恒契约</li><li>SUEWS/SLUrb 长期粗层与 PALM/CFD 事件细层切换</li><li>雨后 24–72 h 的温度—ET 联合基准</li><li>云/雨观测边界的不确定性传播</li><li>输入血缘、配置哈希、守恒残差和失败证据的服务端审计</li></ul></article>
+      <article class="card"><h3>需要怎样证明</h3><ul><li>体素分辨率对迎风面积、天空可视因子和树冠体积的误差</li><li>能量与水量残差，而非只报温度 RMSE</li><li>晴热、降雨、雨后恢复三类事件</li><li>天气站、雨量计、通量塔优先；遥感作辅助</li><li>跨城市/极端天气的分布外失效边界</li></ul></article>
+    </div>
+    <h3>两项主指标</h3>
+    <p><strong>温度：</strong>以行人层空气温度 T<sub>a</sub> 为主，地表温度 T<sub>s</sub> 和平均辐射温度 T<sub>mrt</sub> 分开报告。<br><strong>蒸散：</strong>报告总 ET 和土壤蒸发、截留蒸发、水面蒸发、植物蒸腾分量；瞬时通量与日累计并存。</p>
+  </section>
+
+  <section id="reading">
+    <h2>本地阅读包与一手入口</h2>
+    <p>已下载并验证 16 份真实 PDF/公开技术报告，每份均有同名中文 Markdown 和 YAML；文件哈希、页数、来源及发表状态见 <a href="../reference/manifest.csv">manifest.csv</a>。R6 历史基线为 14 份，R7 只增加两个直接约束数值与科学验证边界的开放来源。</p>
+    <ol class="sources">
+      <li><a href="../reference/Wagner_CA_Anthropogenic_Heat_2015.md">Wagner 2015｜三维 CA 人为热</a></li>
+      <li><a href="../reference/Wurzer_Web_3D_UHI_CA_2020.md">Wurzer 2020｜Web 三维 CA 热岛</a></li>
+      <li><a href="../reference/Leskovar_3D_CA_AI_Urban_Heat_2026.md">Leskovar 2026｜3D CA + AI</a></li>
+      <li><a href="../reference/Toparlar_CFD_Urban_Microclimate_Review_2017.md">Toparlar 2017｜CFD 综述</a></li>
+      <li><a href="../reference/SuPy_SUEWS_Python_2019.md">SuPy 2019｜Python 水热基线</a></li>
+      <li><a href="../reference/SUEWS_Vegetated_Areas_2022.md">SUEWS 2022｜植被 ET 评价</a></li>
+      <li><a href="../reference/PALM_Model_System_6_2020.md">PALM 6.0｜多物理系统</a></li>
+      <li><a href="../reference/PALM_SLUrb_2025.md">PALM-SLUrb 2025｜多尺度冠层</a></li>
+      <li><a href="../reference/PALM_Geospatial_Input_2020.md">PALM 地理输入｜数据管线</a></li>
+      <li><a href="../reference/VoxCity_2025_arXiv.md">VoxCity 2026｜语义体素</a></li>
+      <li><a href="../reference/Che_3D_GloBFP_2024.md">Che et al. 2024｜3D-GloBFP 建筑高度候选</a></li>
+      <li><a href="../reference/FNO_Real_Time_3D_Urban_Microclimate_2023_arXiv.md">FNO 2024｜实时三维风场</a></li>
+      <li><a href="../reference/Local_FNO_Multivariable_3D_Urban_Microclimate_2024_arXiv.md">Local-FNO 2025｜多变量风温</a></li>
+      <li><a href="../reference/ForEdgeClim_3D_Voxel_Microclimate_2026.md">ForEdgeClim 2026｜体素过程模型</a></li>
+      <li><a href="../reference/Oberkampf_Trucano_VV_CFD_2002.md">Oberkampf &amp; Trucano 2002｜CFD V&amp;V 边界</a></li>
+      <li><a href="../reference/Pope_LES_Ten_Questions_2004.md">Pope 2004｜LES 分辨尺度方法论</a></li>
+    </ol>
+    <div class="callout warn"><strong>证据范围：</strong>这些论文并未在本次任务中复现实验。作者报告的速度、误差和温差只用于理解其主张，不作为本项目已验证指标。HTML 静态检查和浏览器截图也只证明文档结构/渲染，不证明科学模型。</div>
+  </section>
+
+  <p class="footer">调研范围截至 2026-08-12。详细方法、数据矩阵、研究问题与工程边界见 <a href="urban_microclimate_literature_review_20260811.md">完整 Markdown 报告</a>。</p>
+</main>
+</body>
+</html>

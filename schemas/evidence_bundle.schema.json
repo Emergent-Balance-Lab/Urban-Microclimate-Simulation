@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simurisk.local/urban-microclimate/schemas/evidence_bundle.schema.json",
+  "title": "UrbanMicroclimateEvidenceBundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "status", "manifest", "metrics", "diagnostics", "artifacts", "evidence_index", "limitations"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["SUCCEEDED", "FAILED_SAFE", "CANCELLED"]},
+    "failure_reason": {"type": ["string", "null"]},
+    "manifest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scenario_hash", "config_hash", "code_hash", "input_hashes", "seed", "started_at", "finished_at", "solver_mode"],
+      "properties": {
+        "scenario_hash": {"$ref": "#/$defs/sha256"},
+        "config_hash": {"$ref": "#/$defs/sha256"},
+        "code_hash": {"$ref": "#/$defs/sha256"},
+        "input_hashes": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/sha256"}},
+        "seed": {"type": "integer", "minimum": 0},
+        "started_at": {"type": "string", "format": "date-time"},
+        "finished_at": {"type": "string", "format": "date-time"},
+        "solver_mode": {"type": "string", "minLength": 1},
+        "hardware": {"type": "object"}
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["metric_id", "name", "value", "unit", "time_window", "spatial_support", "quality_flag", "artifact_refs"],
+        "properties": {
+          "metric_id": {"type": "string", "minLength": 1},
+          "name": {"enum": ["air_temperature", "surface_temperature", "evaporation_flux", "evaporation_depth"]},
+          "statistic": {"type": ["string", "null"]},
+          "value": {"type": ["number", "null"]},
+          "unit": {"enum": ["K", "degC", "kg m-2 s-1", "mm"]},
+          "time_window": {"type": "object", "required": ["start", "end"], "properties": {"start": {"type": "string", "format": "date-time"}, "end": {"type": "string", "format": "date-time"}}},
+          "spatial_support": {"enum": ["cell", "surface", "street_canyon", "block", "domain"]},
+          "quality_flag": {"enum": ["good", "suspect", "invalid", "not_evaluated"]},
+          "artifact_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object", "additionalProperties": false,
+      "required": ["finite_values", "max_cfl", "max_diffusion_number", "water_balance_residual", "energy_balance_residual", "validation_level"],
+      "properties": {
+        "finite_values": {"type": "boolean"},
+        "max_cfl": {"type": ["number", "null"], "minimum": 0},
+        "max_diffusion_number": {"type": ["number", "null"], "minimum": 0},
+        "water_balance_residual": {"type": ["number", "null"]},
+        "energy_balance_residual": {"type": ["number", "null"]},
+        "validation_level": {"enum": ["V0", "V1", "V2", "V3", "V4", "V5", "V6", "not_evaluated"]},
+        "checks": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}},
+    "evidence_index": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["claim_id", "metric_ids", "artifact_ids", "scope", "limitations"],
+        "properties": {
+          "claim_id": {"type": "string", "minLength": 1},
+          "metric_ids": {"type": "array", "items": {"type": "string"}},
+          "artifact_ids": {"type": "array", "items": {"type": "string"}},
+          "scope": {"type": "string", "minLength": 1},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["artifact_id", "role", "uri", "sha256", "media_type"],
+      "properties": {
+        "artifact_id": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "uri": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "media_type": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1.0",
+  "request_id": "bounded-synthetic-bridge-20260811-001",
+  "scenario_ref": "examples/bridge_bounded_synthetic_scenario.json",
+  "config_ref": "configs/runtime.synthetic.example.yaml",
+  "execution_eligibility": "bounded_synthetic",
+  "mode": "bounded_test",
+  "seed": 20260811,
+  "resource_limits": {
+    "max_wall_seconds": 60,
+    "max_memory_gb": 0.1,
+    "max_disk_gb": 0.05,
+    "max_cells": 2000,
+    "gpu_count": 0
+  },
+  "requested_outputs": [
+    "air_temperature_K",
+    "surface_temperature_K",
+    "evaporation_flux_kg_m2_s",
+    "evaporation_depth_mm",
+    "diagnostics",
+    "evidence_bundle"
+  ],
+  "approval": {"required": false, "approval_ref": null}
+}

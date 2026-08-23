@@ -1,0 +1,123 @@
+# TARGET DESIGN ONLY. This structure is not accepted by the current CLI or
+# SimulationConfig. It describes the intended data-backed MVP architecture.
+schema_version: "0.1.0"
+config_status: target_design_not_runtime
+
+project:
+  name: urban_microclimate_mvp
+  scientific_claim_level: V0_V2_only
+  formal_simulation_requires_approval: true
+
+grid:
+  dx_m: 5.0
+  dy_m: 5.0
+  dz_m: 5.0
+  max_cells: 2000000
+  horizontal_crs: null
+  vertical_datum: null
+  neighborhood: face_6
+  synchronous_update: true
+
+time:
+  timezone: Asia/Shanghai
+  forcing_interpolation:
+    temperature: linear
+    humidity: linear
+    wind: vector_linear
+    cloud_fraction: linear_bounded
+    precipitation: preserve_accumulation
+  physics_dt:
+    mode: adaptive
+    initial_s: 10.0
+    min_s: 0.1
+    max_s: 30.0
+    safety_factor: 0.8
+  snapshot_interval_s: 60
+  aggregation_windows: [minute, hour, day]
+
+physics:
+  radiation:
+    enabled: true
+    model: single_pass_shadow_effective_longwave
+    cloud_parameterization: configurable_empirical
+    calibrated_parameter_set: null
+  wind:
+    enabled: true
+    level: L1_diagnostic_or_external
+    source: null
+    solid_normal_velocity_tolerance_mps: null
+  heat:
+    air_advection_diffusion: true
+    solid_conduction: true
+    buoyancy_feedback: false
+  moisture:
+    air_advection_diffusion: true
+    condensation_mode: fail_if_supersaturation_unhandled
+  rainfall:
+    enabled: true
+    interception: true
+    infiltration_model: bounded_bucket
+    runoff_model: overflow_only
+  evaporation:
+    enabled: true
+    model: water_energy_aerodynamic_limited
+    vegetation_transpiration: false
+    calibrated_parameter_set: null
+
+numerics:
+  advection_scheme: first_order_upwind
+  diffusion_scheme: centered_explicit
+  operator_order:
+    - forcing
+    - radiation
+    - rainfall_and_storage
+    - wind
+    - air_heat_moisture_transport
+    - surface_energy_and_evaporation
+    - solid_conduction
+    - diagnostics
+    - synchronous_commit
+  fail_on_nonfinite: true
+  fail_on_negative_water: true
+  fail_on_stability_violation: true
+  cfl_limit: null
+  diffusion_number_limit: null
+  water_balance_tolerance: null
+  energy_balance_tolerance: null
+
+inputs:
+  dem_asset: null
+  building_asset: null
+  land_cover_asset: null
+  material_table_asset: null
+  meteorology_asset: null
+  cloud_asset: null
+  precipitation_asset: null
+
+outputs:
+  root: ./runs
+  core_metrics:
+    - air_temperature_K
+    - surface_temperature_K
+    - evaporation_flux_kg_m2_s
+    - evaporation_depth_mm
+  formats:
+    arrays: zarr
+    tables: parquet
+    metadata: json
+  preserve_failed_runs: true
+  write_evidence_bundle: true
+
+resources:
+  max_wall_seconds: 3600
+  max_memory_gb: 8
+  max_disk_gb: 10
+  workers: 1
+  gpu_count: 0
+
+provenance:
+  hash_algorithm: sha256
+  require_input_hashes: true
+  require_config_hash: true
+  require_code_hash: true
+  require_seed: true

@@ -1,0 +1,565 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simurisk.local/urban-microclimate/schemas/sensitivity_experiment_result.schema.json",
+  "title": "BoundedSyntheticSensitivityExperimentResult",
+  "description": "Result contract for the bounded paired sensitivity screen. PASS is only an engineering screen label and is never a convergence proof or scientific validation result.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "result_id",
+    "experiment_id",
+    "spec_sha256",
+    "threshold_registration",
+    "status",
+    "claim_level",
+    "scientific_validation_status",
+    "production_status",
+    "executed_at",
+    "families",
+    "resource_usage",
+    "evidence",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "result_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"},
+    "experiment_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"},
+    "spec_sha256": {"$ref": "#/$defs/nullableSha256"},
+    "threshold_registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "registry_sha256", "registered_at", "registration_ref"],
+      "properties": {
+        "status": {"enum": ["PENDING_PRE_REGISTRATION", "REGISTERED_BEFORE_EXECUTION"]},
+        "registry_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "registered_at": {"type": ["string", "null"], "format": "date-time"},
+        "registration_ref": {"type": ["string", "null"], "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "PENDING_PRE_REGISTRATION"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "registry_sha256": {"type": "null"},
+              "registered_at": {"type": "null"},
+              "registration_ref": {"type": "null"}
+            }
+          },
+          "else": {
+            "properties": {
+              "registry_sha256": {"$ref": "#/$defs/sha256"},
+              "registered_at": {"type": "string", "format": "date-time"},
+              "registration_ref": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      ]
+    },
+    "status": {"$ref": "#/$defs/resultStatus"},
+    "claim_level": {"const": "ENGINEERING_SENSITIVITY_SCREEN_ONLY_NOT_CONVERGENCE_PROOF"},
+    "scientific_validation_status": {"const": "NOT_VALIDATED"},
+    "production_status": {"const": "NOT_READY"},
+    "executed_at": {"type": ["string", "null"], "format": "date-time"},
+    "families": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time_step_refinement", "spatial_refinement"],
+      "properties": {
+        "time_step_refinement": {"$ref": "#/$defs/timeFamilyResult"},
+        "spatial_refinement": {"$ref": "#/$defs/spatialFamilyResult"}
+      }
+    },
+    "resource_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runs_attempted", "runs_succeeded", "wall_seconds_total", "peak_memory_gb", "disk_mb", "network_accessed", "server_used", "gpu_used"],
+      "properties": {
+        "runs_attempted": {"type": "integer", "minimum": 0, "maximum": 4},
+        "runs_succeeded": {"type": "integer", "minimum": 0, "maximum": 4},
+        "wall_seconds_total": {"type": ["number", "null"], "minimum": 0},
+        "peak_memory_gb": {"type": ["number", "null"], "minimum": 0},
+        "disk_mb": {"type": ["number", "null"], "minimum": 0},
+        "network_accessed": {"const": false},
+        "server_used": {"const": false},
+        "gpu_used": {"const": false}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spec_path", "result_path", "artifact_refs"],
+      "properties": {
+        "spec_path": {"type": "string", "minLength": 1},
+        "result_path": {"type": ["string", "null"], "minLength": 1},
+        "artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256", "role"],
+            "properties": {
+              "path": {"type": "string", "minLength": 1},
+              "sha256": {"$ref": "#/$defs/sha256"},
+              "role": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 5,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1},
+      "allOf": [
+        {"contains": {"const": "SYNTHETIC_ONLY_NO_REAL_DATA"}},
+        {"contains": {"const": "NOT_A_NUMERICAL_CONVERGENCE_PROOF"}},
+        {"contains": {"const": "NOT_SCIENTIFICALLY_VALIDATED"}},
+        {"contains": {"const": "VOXEL_DETAILS_NOT_DIRECTLY_COMPARABLE"}},
+        {"contains": {"const": "NO_ORDER_OR_GCI_INFERENCE_FROM_ONE_PAIR"}}
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"status": {"enum": ["SENSITIVITY_SCREEN_PASS", "SENSITIVITY_SCREEN_FAIL"]}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "spec_sha256": {"$ref": "#/$defs/sha256"},
+          "threshold_registration": {
+            "properties": {"status": {"const": "REGISTERED_BEFORE_EXECUTION"}}
+          },
+          "executed_at": {"type": "string", "format": "date-time"},
+          "resource_usage": {
+            "properties": {
+              "runs_attempted": {"type": "integer", "minimum": 2},
+              "runs_succeeded": {"type": "integer", "minimum": 2},
+              "wall_seconds_total": {"type": "number"},
+              "peak_memory_gb": {"type": "number"},
+              "disk_mb": {"type": "number"}
+            }
+          },
+          "evidence": {
+            "properties": {
+              "result_path": {"type": "string", "minLength": 1},
+              "artifact_refs": {"minItems": 1}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "SENSITIVITY_SCREEN_PASS"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "families": {
+            "properties": {
+              "time_step_refinement": {"properties": {"status": {"const": "SENSITIVITY_SCREEN_PASS"}}},
+              "spatial_refinement": {"properties": {"status": {"const": "SENSITIVITY_SCREEN_PASS"}}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "SENSITIVITY_SCREEN_FAIL"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "families": {
+            "anyOf": [
+              {"properties": {"time_step_refinement": {"properties": {"status": {"const": "SENSITIVITY_SCREEN_FAIL"}}}}},
+              {"properties": {"spatial_refinement": {"properties": {"status": {"const": "SENSITIVITY_SCREEN_FAIL"}}}}}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "NOT_RUN"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "executed_at": {"type": "null"},
+          "resource_usage": {
+            "properties": {"runs_attempted": {"const": 0}, "runs_succeeded": {"const": 0}}
+          },
+          "families": {
+            "properties": {
+              "time_step_refinement": {"properties": {"status": {"const": "NOT_RUN"}}},
+              "spatial_refinement": {"properties": {"status": {"const": "NOT_RUN"}}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "INVALID_COMPARISON"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "families": {
+            "anyOf": [
+              {"properties": {"time_step_refinement": {"properties": {"status": {"const": "INVALID_COMPARISON"}}}}},
+              {"properties": {"spatial_refinement": {"properties": {"status": {"const": "INVALID_COMPARISON"}}}}}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "EXECUTION_FAILED"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "families": {
+            "anyOf": [
+              {"properties": {"time_step_refinement": {"properties": {"status": {"const": "EXECUTION_FAILED"}}}}},
+              {"properties": {"spatial_refinement": {"properties": {"status": {"const": "EXECUTION_FAILED"}}}}}
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "nullableSha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "resultStatus": {
+      "enum": [
+        "NOT_RUN",
+        "INVALID_COMPARISON",
+        "EXECUTION_FAILED",
+        "SENSITIVITY_SCREEN_PASS",
+        "SENSITIVITY_SCREEN_FAIL"
+      ]
+    },
+    "familyStatus": {"$ref": "#/$defs/resultStatus"},
+    "extent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": {"type": "number", "exclusiveMinimum": 0},
+        "y": {"type": "number", "exclusiveMinimum": 0},
+        "z": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nx", "ny", "nz", "dx_m", "dy_m", "dz_m", "cell_count"],
+      "properties": {
+        "nx": {"type": "integer", "minimum": 3},
+        "ny": {"type": "integer", "minimum": 3},
+        "nz": {"type": "integer", "minimum": 2},
+        "dx_m": {"type": "number", "exclusiveMinimum": 0},
+        "dy_m": {"type": "number", "exclusiveMinimum": 0},
+        "dz_m": {"type": "number", "exclusiveMinimum": 0},
+        "cell_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "memberResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "member_id",
+        "run_status",
+        "run_id",
+        "manifest_sha256",
+        "config_sha256",
+        "code_sha256",
+        "domain_input_sha256",
+        "forcing_sha256",
+        "physics_sha256",
+        "seed",
+        "duration_seconds",
+        "physical_extent_m",
+        "grid",
+        "external_step_seconds",
+        "auto_substep_configured",
+        "auto_substep_used",
+        "effective_internal_step_seconds",
+        "internal_substeps_per_external_step"
+      ],
+      "properties": {
+        "role": {"enum": ["coarse", "refined"]},
+        "member_id": {"type": "string", "minLength": 1},
+        "run_status": {"enum": ["NOT_RUN", "SUCCEEDED", "FAILED"]},
+        "run_id": {"type": ["string", "null"], "minLength": 1},
+        "manifest_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "config_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "code_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "domain_input_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "forcing_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "physics_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "seed": {"type": "integer", "minimum": 0},
+        "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "physical_extent_m": {"$ref": "#/$defs/extent"},
+        "grid": {"$ref": "#/$defs/grid"},
+        "external_step_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "auto_substep_configured": {"type": "boolean"},
+        "auto_substep_used": {"type": ["boolean", "null"]},
+        "effective_internal_step_seconds": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "internal_substeps_per_external_step": {"type": ["integer", "null"], "minimum": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"run_status": {"const": "NOT_RUN"}}, "required": ["run_status"]},
+          "then": {
+            "properties": {
+              "run_id": {"type": "null"},
+              "manifest_sha256": {"type": "null"},
+              "config_sha256": {"type": "null"},
+              "code_sha256": {"type": "null"},
+              "domain_input_sha256": {"type": "null"},
+              "forcing_sha256": {"type": "null"},
+              "physics_sha256": {"type": "null"},
+              "auto_substep_used": {"type": "null"},
+              "effective_internal_step_seconds": {"type": "null"},
+              "internal_substeps_per_external_step": {"type": "null"}
+            }
+          },
+          "else": {
+            "properties": {
+              "run_id": {"type": "string"},
+              "manifest_sha256": {"$ref": "#/$defs/sha256"},
+              "config_sha256": {"$ref": "#/$defs/sha256"},
+              "code_sha256": {"$ref": "#/$defs/sha256"},
+              "domain_input_sha256": {"$ref": "#/$defs/sha256"},
+              "forcing_sha256": {"$ref": "#/$defs/sha256"},
+              "physics_sha256": {"$ref": "#/$defs/sha256"},
+              "auto_substep_used": {"type": "boolean"},
+              "effective_internal_step_seconds": {"type": "number"},
+              "internal_substeps_per_external_step": {"type": "integer"}
+            }
+          }
+        }
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id",
+        "unit",
+        "comparison_operator",
+        "coarse_value",
+        "refined_value",
+        "absolute_delta",
+        "threshold_value",
+        "threshold_registered",
+        "threshold_met",
+        "comparability"
+      ],
+      "properties": {
+        "metric_id": {
+          "enum": [
+            "final_mean_air_temperature_c",
+            "final_mean_surface_temperature_c",
+            "cumulative_evaporation_mean_kg_m2",
+            "augmented_water_residual_mean_kg_m2",
+            "surface_energy_residual_mean_j_m2"
+          ]
+        },
+        "unit": {"enum": ["degC", "kg m-2", "J m-2"]},
+        "comparison_operator": {"enum": ["ABS_PAIR_DELTA_LE", "MAX_ABS_PAIR_VALUE_LE"]},
+        "coarse_value": {"type": ["number", "null"]},
+        "refined_value": {"type": ["number", "null"]},
+        "absolute_delta": {"type": ["number", "null"], "minimum": 0},
+        "threshold_value": {"type": ["number", "null"], "minimum": 0},
+        "threshold_registered": {"type": "boolean"},
+        "threshold_met": {"type": ["boolean", "null"]},
+        "comparability": {"enum": ["COMPARABLE_AGGREGATE", "NOT_COMPARABLE"]}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "metric_id": {"enum": ["final_mean_air_temperature_c", "final_mean_surface_temperature_c"]}
+            },
+            "required": ["metric_id"]
+          },
+          "then": {"properties": {"unit": {"const": "degC"}, "comparison_operator": {"const": "ABS_PAIR_DELTA_LE"}}}
+        },
+        {
+          "if": {"properties": {"metric_id": {"const": "cumulative_evaporation_mean_kg_m2"}}, "required": ["metric_id"]},
+          "then": {"properties": {"unit": {"const": "kg m-2"}, "comparison_operator": {"const": "ABS_PAIR_DELTA_LE"}}}
+        },
+        {
+          "if": {"properties": {"metric_id": {"const": "augmented_water_residual_mean_kg_m2"}}, "required": ["metric_id"]},
+          "then": {"properties": {"unit": {"const": "kg m-2"}, "comparison_operator": {"const": "MAX_ABS_PAIR_VALUE_LE"}}}
+        },
+        {
+          "if": {"properties": {"metric_id": {"const": "surface_energy_residual_mean_j_m2"}}, "required": ["metric_id"]},
+          "then": {"properties": {"unit": {"const": "J m-2"}, "comparison_operator": {"const": "MAX_ABS_PAIR_VALUE_LE"}}}
+        },
+        {
+          "if": {"properties": {"threshold_registered": {"const": false}}, "required": ["threshold_registered"]},
+          "then": {
+            "properties": {"threshold_value": {"type": "null"}, "threshold_met": {"type": "null"}}
+          },
+          "else": {
+            "properties": {
+              "coarse_value": {"type": "number"},
+              "refined_value": {"type": "number"},
+              "absolute_delta": {"type": "number"},
+              "threshold_value": {"type": "number"},
+              "threshold_met": {"type": "boolean"},
+              "comparability": {"const": "COMPARABLE_AGGREGATE"}
+            }
+          }
+        }
+      ]
+    },
+    "comparisons": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/comparison"},
+      "allOf": [
+        {"contains": {"properties": {"metric_id": {"const": "final_mean_air_temperature_c"}}, "required": ["metric_id"]}},
+        {"contains": {"properties": {"metric_id": {"const": "final_mean_surface_temperature_c"}}, "required": ["metric_id"]}},
+        {"contains": {"properties": {"metric_id": {"const": "cumulative_evaporation_mean_kg_m2"}}, "required": ["metric_id"]}},
+        {"contains": {"properties": {"metric_id": {"const": "augmented_water_residual_mean_kg_m2"}}, "required": ["metric_id"]}},
+        {"contains": {"properties": {"metric_id": {"const": "surface_energy_residual_mean_j_m2"}}, "required": ["metric_id"]}}
+      ]
+    },
+    "timeChecks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["same_seed", "same_physical_extent", "same_grid", "same_total_duration", "same_inputs", "same_forcing", "same_physics", "automatic_substepping_disabled", "refined_external_step_is_smaller", "all_resource_limits_met"],
+      "properties": {
+        "same_seed": {"type": ["boolean", "null"]},
+        "same_physical_extent": {"type": ["boolean", "null"]},
+        "same_grid": {"type": ["boolean", "null"]},
+        "same_total_duration": {"type": ["boolean", "null"]},
+        "same_inputs": {"type": ["boolean", "null"]},
+        "same_forcing": {"type": ["boolean", "null"]},
+        "same_physics": {"type": ["boolean", "null"]},
+        "automatic_substepping_disabled": {"type": ["boolean", "null"]},
+        "refined_external_step_is_smaller": {"type": ["boolean", "null"]},
+        "all_resource_limits_met": {"type": ["boolean", "null"]}
+      }
+    },
+    "spatialChecks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["same_seed", "same_physical_extent", "same_total_duration", "same_external_time_grid", "same_inputs", "same_forcing", "same_physics", "same_auto_substep_setting", "flat_homogeneous_no_building_scene", "integer_isotropic_refinement", "all_resource_limits_met"],
+      "properties": {
+        "same_seed": {"type": ["boolean", "null"]},
+        "same_physical_extent": {"type": ["boolean", "null"]},
+        "same_total_duration": {"type": ["boolean", "null"]},
+        "same_external_time_grid": {"type": ["boolean", "null"]},
+        "same_inputs": {"type": ["boolean", "null"]},
+        "same_forcing": {"type": ["boolean", "null"]},
+        "same_physics": {"type": ["boolean", "null"]},
+        "same_auto_substep_setting": {"type": ["boolean", "null"]},
+        "flat_homogeneous_no_building_scene": {"type": ["boolean", "null"]},
+        "integer_isotropic_refinement": {"type": ["boolean", "null"]},
+        "all_resource_limits_met": {"type": ["boolean", "null"]}
+      }
+    },
+    "timeFamilyResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family_kind", "status", "members", "cross_field_checks", "metric_comparisons", "voxel_detail_comparison_performed", "interpretation"],
+      "properties": {
+        "family_kind": {"const": "TIME_STEP_REFINEMENT_PAIR"},
+        "status": {"$ref": "#/$defs/familyStatus"},
+        "members": {"$ref": "#/$defs/members"},
+        "cross_field_checks": {"$ref": "#/$defs/timeChecks"},
+        "metric_comparisons": {"$ref": "#/$defs/comparisons"},
+        "voxel_detail_comparison_performed": {"const": false},
+        "interpretation": {"const": "TIME_STEP_SENSITIVITY_SCREEN_NOT_TEMPORAL_CONVERGENCE_PROOF"}
+      },
+      "allOf": [{"$ref": "#/$defs/familyDecisionRules"}]
+    },
+    "spatialFamilyResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family_kind", "status", "members", "cross_field_checks", "metric_comparisons", "voxel_detail_comparison_performed", "interpretation"],
+      "properties": {
+        "family_kind": {"const": "SPATIAL_REFINEMENT_PAIR"},
+        "status": {"$ref": "#/$defs/familyStatus"},
+        "members": {"$ref": "#/$defs/members"},
+        "cross_field_checks": {"$ref": "#/$defs/spatialChecks"},
+        "metric_comparisons": {"$ref": "#/$defs/comparisons"},
+        "voxel_detail_comparison_performed": {"const": false},
+        "interpretation": {"const": "AGGREGATE_SPATIAL_SENSITIVITY_SCREEN_NOT_SPATIAL_CONVERGENCE_PROOF"}
+      },
+      "allOf": [{"$ref": "#/$defs/familyDecisionRules"}]
+    },
+    "members": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"$ref": "#/$defs/memberResult"},
+      "allOf": [
+        {"contains": {"properties": {"role": {"const": "coarse"}}, "required": ["role"]}},
+        {"contains": {"properties": {"role": {"const": "refined"}}, "required": ["role"]}}
+      ]
+    },
+    "familyDecisionRules": {
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "SENSITIVITY_SCREEN_PASS"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "members": {"items": {"properties": {"run_status": {"const": "SUCCEEDED"}}}},
+              "cross_field_checks": {"additionalProperties": {"const": true}},
+              "metric_comparisons": {"items": {"properties": {"threshold_registered": {"const": true}, "threshold_met": {"const": true}, "comparability": {"const": "COMPARABLE_AGGREGATE"}}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "SENSITIVITY_SCREEN_FAIL"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "members": {"items": {"properties": {"run_status": {"const": "SUCCEEDED"}}}},
+              "cross_field_checks": {"additionalProperties": {"const": true}},
+              "metric_comparisons": {"contains": {"properties": {"threshold_met": {"const": false}}, "required": ["threshold_met"]}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "NOT_RUN"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "members": {"items": {"properties": {"run_status": {"const": "NOT_RUN"}}}},
+              "cross_field_checks": {"additionalProperties": {"type": "null"}},
+              "metric_comparisons": {"items": {"properties": {"coarse_value": {"type": "null"}, "refined_value": {"type": "null"}, "absolute_delta": {"type": "null"}, "threshold_registered": {"const": false}, "threshold_met": {"type": "null"}, "comparability": {"const": "NOT_COMPARABLE"}}}}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "INVALID_COMPARISON"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "cross_field_checks": {
+                "allOf": [
+                  {"additionalProperties": {"type": "boolean"}},
+                  {"not": {"additionalProperties": {"const": true}}}
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "EXECUTION_FAILED"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "members": {
+                "contains": {
+                  "properties": {"run_status": {"const": "FAILED"}},
+                  "required": ["run_status"]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

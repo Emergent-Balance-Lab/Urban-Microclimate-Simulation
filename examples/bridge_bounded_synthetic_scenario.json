@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1.0",
+  "scenario_id": "bounded-synthetic-bridge-demo",
+  "description": "Controlled synthetic-only bridge fixture; all asset URIs identify built-in generators, not real files.",
+  "contract_status": "active_bridge_contract",
+  "execution_eligibility": "bounded_synthetic",
+  "domain": {
+    "crs": "SYNTHETIC_LOCAL_METRIC",
+    "vertical_datum": null,
+    "bounds_m": {"xmin": 0.0, "ymin": 0.0, "zmin": 0.0, "xmax": 320.0, "ymax": 280.0, "zmax": 35.0},
+    "grid": {"dx_m": 20.0, "dy_m": 20.0, "dz_m": 5.0, "max_cells": 1568}
+  },
+  "time": {
+    "start": "2026-08-11T00:00:00Z",
+    "end": "2026-08-11T01:00:00Z",
+    "timezone": "UTC",
+    "spinup_seconds": 0
+  },
+  "assets": {
+    "dem": {
+      "asset_id": "builtin-synthetic-dem", "role": "dem", "uri": "synthetic://builtin/dem",
+      "sha256": "dff6e14015ea9788dbffb55f05358ce054a49e86febbe00b3b66338092dab19c",
+      "source_uri": null, "license": "project synthetic fixture", "acquired_at": "2026-08-11T00:00:00Z",
+      "valid_time": {"start": null, "end": null}, "crs": "SYNTHETIC_LOCAL_METRIC", "units": "m",
+      "quality": "provisional", "transformations": ["generated deterministically from runtime config and seed"],
+      "limitations": ["not an observed DEM"]
+    },
+    "buildings": {
+      "asset_id": "builtin-synthetic-buildings", "role": "buildings", "uri": "synthetic://builtin/buildings",
+      "sha256": "d4a885204716194701fb66bd3920a64c07370fbcf16b7df2b55ae3c297e125d6",
+      "source_uri": null, "license": "project synthetic fixture", "acquired_at": "2026-08-11T00:00:00Z",
+      "valid_time": {"start": null, "end": null}, "crs": "SYNTHETIC_LOCAL_METRIC", "units": "m",
+      "quality": "provisional", "transformations": ["generated deterministically from runtime config and seed"],
+      "limitations": ["not observed buildings"]
+    },
+    "land_cover": {
+      "asset_id": "builtin-synthetic-land-cover", "role": "land_cover", "uri": "synthetic://builtin/land-cover",
+      "sha256": "8f5163105fd6da5e3b86d7e2707cedbac5ad239ce77f5f339f14f564739b924e",
+      "source_uri": null, "license": "project synthetic fixture", "acquired_at": "2026-08-11T00:00:00Z",
+      "valid_time": {"start": null, "end": null}, "crs": "SYNTHETIC_LOCAL_METRIC", "units": "fraction",
+      "quality": "provisional", "transformations": ["generated deterministically from runtime config and seed"],
+      "limitations": ["not observed land cover"]
+    }
+  },
+  "forcing": {
+    "meteorology": {
+      "asset_id": "builtin-synthetic-meteorology", "role": "meteorology", "uri": "synthetic://builtin/meteorology",
+      "sha256": "20011e3ed7564bc5866f05229414daca57d3413c4eef88a28c4b339643a39bbf",
+      "source_uri": null, "license": "project synthetic fixture", "acquired_at": "2026-08-11T00:00:00Z",
+      "valid_time": {"start": "2026-08-11T00:00:00Z", "end": "2026-08-11T01:00:00Z"}, "crs": null, "units": "mixed",
+      "quality": "provisional", "transformations": ["analytic forcing from runtime config"],
+      "limitations": ["not observed meteorology"]
+    },
+    "cloud": {
+      "asset_id": "builtin-synthetic-cloud", "role": "cloud", "uri": "synthetic://builtin/cloud",
+      "sha256": "aebbbad174955a7a43054c1e99ca3597329ce466052eea0083ed1ed0f6bab439",
+      "source_uri": null, "license": "project synthetic fixture", "acquired_at": "2026-08-11T00:00:00Z",
+      "valid_time": {"start": "2026-08-11T00:00:00Z", "end": "2026-08-11T01:00:00Z"}, "crs": null, "units": "fraction",
+      "quality": "provisional", "transformations": ["analytic forcing from runtime config"],
+      "limitations": ["not observed cloud cover"]
+    },
+    "precipitation": {
+      "asset_id": "builtin-synthetic-precipitation", "role": "precipitation", "uri": "synthetic://builtin/precipitation",
+      "sha256": "6e0ed5207595e7809f2384ee93c78da0075676f527f600e53e49b1503383caf8",
+      "source_uri": null, "license": "project synthetic fixture", "acquired_at": "2026-08-11T00:00:00Z",
+      "valid_time": {"start": "2026-08-11T00:00:00Z", "end": "2026-08-11T01:00:00Z"}, "crs": null, "units": "mm h-1",
+      "quality": "provisional", "value_semantics": "rate", "interval_seconds": 300,
+      "transformations": ["analytic forcing from runtime config"],
+      "limitations": ["not observed precipitation"]
+    }
+  },
+  "outputs": {
+    "core_metrics": ["air_temperature_K", "surface_temperature_K", "evaporation_flux_kg_m2_s", "evaporation_depth_mm"],
+    "snapshot_interval_seconds": 300,
+    "aggregation_windows": ["minute", "hour", "day"]
+  },
+  "provenance": {
+    "created_at": "2026-08-11T00:00:00Z",
+    "created_by": "Code/Implementation Agent",
+    "scenario_sha256": null,
+    "limitations": [
+      "The bridge recomputes and records the canonical scenario hash at execution time.",
+      "All fields are deterministic synthetic generators; no real asset is represented."
+    ]
+  }
+}

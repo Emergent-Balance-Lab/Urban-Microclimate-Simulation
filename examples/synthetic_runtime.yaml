@@ -1,0 +1,32 @@
+name: synthetic_yaml_runtime_demo
+seed: 20260812
+grid:
+  nx: 8
+  ny: 8
+  nz: 5
+  dx_m: 30.0
+  dy_m: 30.0
+  dz_m: 10.0
+time:
+  value: 10
+  unit: minute
+  steps: 3
+  auto_substep: true
+  max_internal_substeps: 10000
+inputs:
+  building_fraction: 0.12
+  initial_air_temperature_c: 27.0
+  initial_surface_temperature_c: 30.0
+  initial_relative_humidity: 0.6
+  initial_surface_water_kg_m2: 0.3
+  vegetation_fraction: 0.2
+  wind_m_s: [0.3, 0.1, 0.0]
+forcing:
+  solar_peak_w_m2: 600.0
+  cloud_mean: 0.3
+  cloud_amplitude: 0.1
+  cloud_period_hours: 3.0
+  rain_peak_mm_h: 1.0
+  rain_start_fraction: 0.4
+  rain_duration_fraction: 0.2
+  background_air_temperature_c: 26.0

@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "freeze_timestamp": "2026-08-12T11:34:36+08:00",
+  "target_deadline": "2026-08-12T12:00:00+08:00",
+  "project": "UrbanMicroCA",
+  "package_version": "0.5.0",
+  "engineering_status": "PASS_OFFLINE_BUILDING_HEIGHT_CANDIDATE_QC_AND_BOUNDED_SYNTHETIC_MVP_WITH_SCOPED_LIMITATIONS",
+  "science_status": "NOT_VALIDATED",
+  "convergence_status": "NOT_PROVEN",
+  "production_status": "NOT_READY",
+  "source_code_sha256": "4bf81bfec1c9967e4e860c0baf807270c63136b534edaead2e092dad84f2e1d7",
+  "inventory": {
+    "schemas": 10,
+    "reference_pdfs": 16,
+    "reference_chinese_markdown_notes": 16,
+    "reference_manifest_rows": 16,
+    "source_python_files": 16
+  },
+  "validation": {
+    "unittest_all_dependencies": {
+      "exit_code": 0,
+      "passed": 82,
+      "skipped": 0,
+      "manager_reproduced": true
+    },
+    "pytest_all_dependencies": {
+      "exit_code": 0,
+      "passed": 82,
+      "subtests_passed": 182,
+      "skipped": 0,
+      "independent_validation": true
+    },
+    "compileall_exit_code": 0,
+    "compose_config_exit_code": 0,
+    "docker_build": {
+      "exit_code": 1,
+      "status": "BLOCKED_EXTERNAL_REGISTRY_MIRROR_403",
+      "built": false,
+      "started": false,
+      "pushed": false,
+      "deployed": false
+    }
+  },
+  "r7_sensitivity": {
+    "overall_status": "SENSITIVITY_SCREEN_FAIL",
+    "time_family": "PASS_ENGINEERING_THRESHOLD_ONLY",
+    "spatial_family": "FAIL",
+    "recorded_source_code_sha256": "4150729a1fb9d220893556046f3144f6b9ec51bbf1c94544bc9955419fbc90b8"
+  },
+  "r9_spatial_diagnosis": {
+    "status": "DIAGNOSTIC_COMPLETE",
+    "integrity_status": "VERIFIED",
+    "pass_claim": false,
+    "case_count": 12,
+    "checksum_entries": 200,
+    "spec_sha256": "522811d344ccdceca2178aaf9b10e59bcbb00cb5641c154c8cf0d0e153e49ef9",
+    "result_sha256": "3d67cf823d5c7494774cbaf150fbc5e37e1efc0b591c706d44e4b4d3061cebf0",
+    "checksums_sha256": "b03629f0e17bd14ae3032c1b3bbb98347768d8768c399bb11a89228d313eeff4",
+    "baseline_reproduced_exactly": true,
+    "null_control_within_frozen_bounds": true,
+    "mechanism_labels_are_noncausal_nonadditive": true
+  },
+  "r10_source_term_contract": {
+    "status": "PROTOTYPE_CONTRACT_ONLY_NOT_RUNTIME_WIRED",
+    "integrity_status": "INDEPENDENTLY_VERIFIED",
+    "ordinary_checks_passed": 49,
+    "ordinary_checks_failed": 0,
+    "legacy_expected_failure_observed": true,
+    "runtime_wired": false,
+    "core_source_changed": false,
+    "spec_sha256": "bc06a0d337738470df0a80012498e7edcea0d5f01c49b20dcaaeb48807017ee4",
+    "result_sha256": "3e80288b70793509b44ce55d2e3d685c4c40fe8532405d159f1a37d6f457ff68",
+    "checksums_sha256": "acd708279ee6f864fbd56df75ae403156ce6d83610b7cdade49c889e2b56bbda",
+    "superseded_spec_sha256": "f63712b4afb76e2ae5ba61e46855c99a5260c2df28894047824f7c6385d6eda1",
+    "superseded_result_sha256": "39ee5510d4c9e87108af412cb2308e52fe36e1907689f73d219fd4bc085923ea",
+    "superseded_checksums_sha256": "b45ae42c17a8fd5933c29ace43857f89c982a20592e3adef0b89f9692dc8888b",
+    "superseded_reason": "In v0.1, dz=4 m partial-overlap source increments were divided by overlap sub-volume instead of the full runtime cell volume; whole-cell reconstruction yielded 8640 J versus 7200 J and 0.0048 kg versus 0.004 kg.",
+    "v0_2_whole_cell_reconstruction": {
+      "energy_j": 7200.0,
+      "vapor_mass_kg": 0.004,
+      "dz_4_partial_layer_increment_fraction": 0.5
+    }
+  },
+  "r11_moisture_state_contract": {
+    "status": "PROTOTYPE_MOISTURE_STATE_CONTRACT_ONLY_NOT_RUNTIME_WIRED",
+    "integrity_status": "INDEPENDENTLY_VERIFIED",
+    "case_count": 7,
+    "checks_passed": 83,
+    "checks_failed": 0,
+    "fail_closed_cases": 9,
+    "relative_humidity_computed": false,
+    "runtime_wired": false,
+    "core_source_changed": false,
+    "spec_sha256": "0ecd3f629b41e68789b2a9a6ee88646021683629f0362d6c6eacb97015b6d31d",
+    "result_sha256": "7356ae853b52b54821860b4cae06f88bb2e028cea7effe946c1e1dde729da276",
+    "checksums_sha256": "067ba215a87ba7e7f35a735d2aa433f398ddcc96b3f3954b1fa5e9c00c8f0571"
+  },
+  "claim_ceiling": [
+    "Engineering reproducibility is not scientific validation",
+    "R9 diagnostic completion is not convergence or causal attribution",
+    "R10 contract invariance is not runtime integration or physical validation",
+    "R10 vapor mass closes, but moist-air versus dry-air specific-humidity convention remains unresolved for runtime migration",
+    "R11 fixes a dry-air-mass convention only in an isolated algebraic contract; runtime density, pressure, temperature, RH, saturation and condensation remain unwired",
+    "Synthetic outputs are not real-city forecasts",
+    "Container build and production deployment did not complete"
+  ]
+}

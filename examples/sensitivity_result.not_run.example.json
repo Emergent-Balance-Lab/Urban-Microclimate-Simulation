@@ -1,0 +1,180 @@
+{
+  "schema_version": "0.1.0",
+  "result_id": "synthetic-flat-sensitivity-r7-not-run",
+  "experiment_id": "synthetic-flat-sensitivity-r7",
+  "spec_sha256": null,
+  "threshold_registration": {
+    "status": "PENDING_PRE_REGISTRATION",
+    "registry_sha256": null,
+    "registered_at": null,
+    "registration_ref": null
+  },
+  "status": "NOT_RUN",
+  "claim_level": "ENGINEERING_SENSITIVITY_SCREEN_ONLY_NOT_CONVERGENCE_PROOF",
+  "scientific_validation_status": "NOT_VALIDATED",
+  "production_status": "NOT_READY",
+  "executed_at": null,
+  "families": {
+    "time_step_refinement": {
+      "family_kind": "TIME_STEP_REFINEMENT_PAIR",
+      "status": "NOT_RUN",
+      "members": [
+        {
+          "role": "coarse",
+          "member_id": "time-dt-6s",
+          "run_status": "NOT_RUN",
+          "run_id": null,
+          "manifest_sha256": null,
+          "config_sha256": null,
+          "code_sha256": null,
+          "domain_input_sha256": null,
+          "forcing_sha256": null,
+          "physics_sha256": null,
+          "seed": 20260812,
+          "duration_seconds": 3600,
+          "physical_extent_m": {"x": 320, "y": 280, "z": 40},
+          "grid": {"nx": 16, "ny": 14, "nz": 8, "dx_m": 20, "dy_m": 20, "dz_m": 5, "cell_count": 1792},
+          "external_step_seconds": 6,
+          "auto_substep_configured": false,
+          "auto_substep_used": null,
+          "effective_internal_step_seconds": null,
+          "internal_substeps_per_external_step": null
+        },
+        {
+          "role": "refined",
+          "member_id": "time-dt-3s",
+          "run_status": "NOT_RUN",
+          "run_id": null,
+          "manifest_sha256": null,
+          "config_sha256": null,
+          "code_sha256": null,
+          "domain_input_sha256": null,
+          "forcing_sha256": null,
+          "physics_sha256": null,
+          "seed": 20260812,
+          "duration_seconds": 3600,
+          "physical_extent_m": {"x": 320, "y": 280, "z": 40},
+          "grid": {"nx": 16, "ny": 14, "nz": 8, "dx_m": 20, "dy_m": 20, "dz_m": 5, "cell_count": 1792},
+          "external_step_seconds": 3,
+          "auto_substep_configured": false,
+          "auto_substep_used": null,
+          "effective_internal_step_seconds": null,
+          "internal_substeps_per_external_step": null
+        }
+      ],
+      "cross_field_checks": {
+        "same_seed": null,
+        "same_physical_extent": null,
+        "same_grid": null,
+        "same_total_duration": null,
+        "same_inputs": null,
+        "same_forcing": null,
+        "same_physics": null,
+        "automatic_substepping_disabled": null,
+        "refined_external_step_is_smaller": null,
+        "all_resource_limits_met": null
+      },
+      "metric_comparisons": [
+        {"metric_id": "final_mean_air_temperature_c", "unit": "degC", "comparison_operator": "ABS_PAIR_DELTA_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"},
+        {"metric_id": "final_mean_surface_temperature_c", "unit": "degC", "comparison_operator": "ABS_PAIR_DELTA_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"},
+        {"metric_id": "cumulative_evaporation_mean_kg_m2", "unit": "kg m-2", "comparison_operator": "ABS_PAIR_DELTA_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"},
+        {"metric_id": "augmented_water_residual_mean_kg_m2", "unit": "kg m-2", "comparison_operator": "MAX_ABS_PAIR_VALUE_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"},
+        {"metric_id": "surface_energy_residual_mean_j_m2", "unit": "J m-2", "comparison_operator": "MAX_ABS_PAIR_VALUE_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"}
+      ],
+      "voxel_detail_comparison_performed": false,
+      "interpretation": "TIME_STEP_SENSITIVITY_SCREEN_NOT_TEMPORAL_CONVERGENCE_PROOF"
+    },
+    "spatial_refinement": {
+      "family_kind": "SPATIAL_REFINEMENT_PAIR",
+      "status": "NOT_RUN",
+      "members": [
+        {
+          "role": "coarse",
+          "member_id": "space-40m-10m",
+          "run_status": "NOT_RUN",
+          "run_id": null,
+          "manifest_sha256": null,
+          "config_sha256": null,
+          "code_sha256": null,
+          "domain_input_sha256": null,
+          "forcing_sha256": null,
+          "physics_sha256": null,
+          "seed": 20260812,
+          "duration_seconds": 3600,
+          "physical_extent_m": {"x": 320, "y": 280, "z": 40},
+          "grid": {"nx": 8, "ny": 7, "nz": 4, "dx_m": 40, "dy_m": 40, "dz_m": 10, "cell_count": 224},
+          "external_step_seconds": 6,
+          "auto_substep_configured": false,
+          "auto_substep_used": null,
+          "effective_internal_step_seconds": null,
+          "internal_substeps_per_external_step": null
+        },
+        {
+          "role": "refined",
+          "member_id": "space-20m-5m",
+          "run_status": "NOT_RUN",
+          "run_id": null,
+          "manifest_sha256": null,
+          "config_sha256": null,
+          "code_sha256": null,
+          "domain_input_sha256": null,
+          "forcing_sha256": null,
+          "physics_sha256": null,
+          "seed": 20260812,
+          "duration_seconds": 3600,
+          "physical_extent_m": {"x": 320, "y": 280, "z": 40},
+          "grid": {"nx": 16, "ny": 14, "nz": 8, "dx_m": 20, "dy_m": 20, "dz_m": 5, "cell_count": 1792},
+          "external_step_seconds": 6,
+          "auto_substep_configured": false,
+          "auto_substep_used": null,
+          "effective_internal_step_seconds": null,
+          "internal_substeps_per_external_step": null
+        }
+      ],
+      "cross_field_checks": {
+        "same_seed": null,
+        "same_physical_extent": null,
+        "same_total_duration": null,
+        "same_external_time_grid": null,
+        "same_inputs": null,
+        "same_forcing": null,
+        "same_physics": null,
+        "same_auto_substep_setting": null,
+        "flat_homogeneous_no_building_scene": null,
+        "integer_isotropic_refinement": null,
+        "all_resource_limits_met": null
+      },
+      "metric_comparisons": [
+        {"metric_id": "final_mean_air_temperature_c", "unit": "degC", "comparison_operator": "ABS_PAIR_DELTA_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"},
+        {"metric_id": "final_mean_surface_temperature_c", "unit": "degC", "comparison_operator": "ABS_PAIR_DELTA_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"},
+        {"metric_id": "cumulative_evaporation_mean_kg_m2", "unit": "kg m-2", "comparison_operator": "ABS_PAIR_DELTA_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"},
+        {"metric_id": "augmented_water_residual_mean_kg_m2", "unit": "kg m-2", "comparison_operator": "MAX_ABS_PAIR_VALUE_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"},
+        {"metric_id": "surface_energy_residual_mean_j_m2", "unit": "J m-2", "comparison_operator": "MAX_ABS_PAIR_VALUE_LE", "coarse_value": null, "refined_value": null, "absolute_delta": null, "threshold_value": null, "threshold_registered": false, "threshold_met": null, "comparability": "NOT_COMPARABLE"}
+      ],
+      "voxel_detail_comparison_performed": false,
+      "interpretation": "AGGREGATE_SPATIAL_SENSITIVITY_SCREEN_NOT_SPATIAL_CONVERGENCE_PROOF"
+    }
+  },
+  "resource_usage": {
+    "runs_attempted": 0,
+    "runs_succeeded": 0,
+    "wall_seconds_total": null,
+    "peak_memory_gb": null,
+    "disk_mb": null,
+    "network_accessed": false,
+    "server_used": false,
+    "gpu_used": false
+  },
+  "evidence": {
+    "spec_path": "configs/bounded_sensitivity.pending.example.json",
+    "result_path": null,
+    "artifact_refs": []
+  },
+  "limitations": [
+    "SYNTHETIC_ONLY_NO_REAL_DATA",
+    "NOT_A_NUMERICAL_CONVERGENCE_PROOF",
+    "NOT_SCIENTIFICALLY_VALIDATED",
+    "VOXEL_DETAILS_NOT_DIRECTLY_COMPARABLE",
+    "NO_ORDER_OR_GCI_INFERENCE_FROM_ONE_PAIR"
+  ]
+}

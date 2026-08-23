@@ -1,0 +1,44 @@
+# ACTIVE RUNTIME MAPPING EXAMPLE (synthetic / engineering-only)
+# The current CLI loads this YAML and passes its mapping to SimulationConfig.from_dict.
+# PyYAML must be installed; this file is directly usable by `doctor` and `run`.
+# Values intentionally match examples/synthetic_minute.json.
+name: synthetic_minute_demo
+seed: 20260811
+
+grid:
+  nx: 16
+  ny: 14
+  nz: 7
+  dx_m: 20.0
+  dy_m: 20.0
+  dz_m: 5.0
+
+time:
+  value: 5
+  unit: minute
+  steps: 12
+  auto_substep: true
+  max_internal_substeps: 10000
+
+inputs:
+  base_elevation_m: 1.0
+  dem_amplitude_m: 2.0
+  building_fraction: 0.14
+  building_min_height_m: 5.0
+  building_max_height_m: 16.0
+  initial_air_temperature_c: 28.0
+  initial_surface_temperature_c: 31.0
+  initial_relative_humidity: 0.58
+  initial_surface_water_kg_m2: 0.25
+  vegetation_fraction: 0.22
+  wind_m_s: [0.8, 0.2, 0.0]
+
+forcing:
+  solar_peak_w_m2: 650.0
+  cloud_mean: 0.35
+  cloud_amplitude: 0.2
+  cloud_period_hours: 3.0
+  rain_peak_mm_h: 2.0
+  rain_start_fraction: 0.4
+  rain_duration_fraction: 0.2
+  background_air_temperature_c: 27.0

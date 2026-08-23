@@ -1,0 +1,37 @@
+name: Research collaboration
+description: Propose a non-commercial research collaboration
+title: "[Collaboration] "
+labels: [collaboration]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not attach restricted, personal, sensitive, or unlicensed third-party data.
+  - type: textarea
+    id: team
+    attributes:
+      label: Team and institution
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question and intended outcome
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Data, models, observations, or compute
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation and evidence plan
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Research-use confirmation
+      options:
+        - label: This proposal is non-commercial and respects all data and software licenses.
+          required: true

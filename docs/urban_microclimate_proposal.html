@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>城市微气候三维元胞自动机｜研究与工程项目书</title>
+  <style>
+    :root{--ink:#172033;--muted:#657085;--paper:#f4f7f8;--card:#fff;--navy:#102c3d;--teal:#087f76;--sky:#dff4f1;--blue:#e7f0fb;--amber:#fff3dc;--red:#fff0ef;--line:#dbe4e8;--shadow:0 16px 42px rgba(16,44,61,.09)}
+    html,body{width:100%;max-width:100%;overflow-x:clip}body{overflow-wrap:anywhere}.hero,main,section,.nav,.nav>div,.pills,.grid2,.grid3,.grid4,.flow,.couple,.card,.node,.field,.table,.formula,.timeline,.phase{min-width:0;max-width:100%}img,svg,canvas{max-width:100%;height:auto}.table,.formula{overscroll-behavior-inline:contain}p,li,h1,h2,h3,h4,.eyebrow,.pill,.node,.field{overflow-wrap:anywhere;word-break:normal}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 12% 0,#dff4f1 0,transparent 28rem),var(--paper);font:16px/1.72 Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}a{color:#096aa8;text-underline-offset:3px}code{padding:.1em .35em;border-radius:5px;background:#edf2f4;color:#9a4234}.hero{padding:78px clamp(22px,7vw,104px) 66px;color:#fff;background:linear-gradient(125deg,#0d293b,#0b5c62 58%,#159184);overflow:hidden}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bfeee8}.hero h1{max-width:1050px;margin:17px 0 15px;font-size:clamp(2.35rem,5.8vw,5.2rem);line-height:1.08;letter-spacing:-.035em}.hero p{max-width:980px;color:#dcecef;font-size:1.13rem}.hero .boundary{padding:16px 19px;border-left:4px solid #8ce8df;background:rgba(255,255,255,.09)}.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:27px}.pill{padding:7px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.06);font-size:.84rem}.nav{position:sticky;top:0;z-index:10;overflow:auto;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}.nav div{display:flex;gap:18px;max-width:1400px;margin:auto;padding:11px 24px;white-space:nowrap}.nav a{text-decoration:none;color:#536476;font-size:.86rem;font-weight:750}main{max-width:1280px;margin:auto;padding:34px 20px 80px}section{margin:0 0 24px;padding:clamp(24px,4vw,46px);border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);scroll-margin-top:70px}h2{margin:0 0 20px;color:var(--navy);font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.22}h3{margin:29px 0 12px;color:#135566}h4{margin:7px 0;color:#163c50}.num{color:var(--teal);margin-right:.35em}.lead{font-size:1.1rem;color:#293b4b}.grid2,.grid3,.grid4{display:grid;gap:15px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:18px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(#fff,#fbfcfd)}.callout{margin:17px 0;padding:16px 19px;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;background:var(--sky)}.warn{border-left-color:#d78b20;background:var(--amber)}.risk{border-left-color:#c7554e;background:var(--red)}.flow{display:grid;grid-template-columns:repeat(6,minmax(125px,1fr));gap:11px}.node{position:relative;display:flex;min-height:105px;flex-direction:column;justify-content:center;padding:13px;border:1px solid #bfdad6;border-radius:12px;background:#f1faf8;text-align:center}.node b{color:#105d58}.node small{color:var(--muted)}.node:not(:last-child)::after{content:"→";position:absolute;right:-15px;color:var(--teal);font-size:1.25rem;font-weight:900;z-index:2}.couple{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.field{padding:15px;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--blue);border:1px solid #bed4ec;font-weight:800;color:#194c6a}.field.hot{background:#ffe8df;border-color:#f1c1ad}.field.wet{background:#e5f4ff}.field.green{background:#e8f6e8}.table{overflow:auto;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:.91rem}th,td{padding:10px 11px;border:1px solid var(--line);vertical-align:top}th{color:white;background:var(--navy);text-align:left}tbody tr:nth-child(even){background:#f8fafb}.formula{overflow:auto;margin:14px 0;padding:13px 16px;border:1px solid #cbdce4;border-radius:10px;background:#f5fafc;text-align:center;font-family:Georgia,serif}.timeline{border-left:3px solid #a7d9d3;margin-left:8px;padding-left:22px}.phase{position:relative;margin:0 0 14px;padding:15px 17px;border:1px solid var(--line);border-radius:11px;background:#fcfefe}.phase:before{content:"";position:absolute;left:-30px;top:21px;width:12px;height:12px;border:3px solid white;border-radius:50%;background:var(--teal)}.tag{display:inline-block;margin:0 5px 5px 0;padding:3px 8px;border-radius:999px;background:#e8f5f3;color:#17645f;font-size:.75rem;font-weight:800}.footer{padding:26px;text-align:center;color:#cbdde4;background:var(--navy);font-size:.84rem}@media(max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.node:after{display:none}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){html,body{overflow-x:hidden}.hero{width:100%;padding:46px 20px 44px}.hero h1{font-size:clamp(2.1rem,10vw,2.65rem)}.hero p{font-size:1rem}.hero .boundary{padding:13px 14px}.pills{gap:7px}.pill{max-width:100%;padding:6px 10px;white-space:normal}.nav{overflow-x:hidden}.nav>div{width:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:3px 6px;padding:7px 10px;white-space:normal}.nav a{padding:3px 6px;border-radius:999px;background:#f1f5f6;font-size:.78rem;line-height:1.35}.grid2,.grid3,.grid4,.flow,.couple{grid-template-columns:minmax(0,1fr)}.field{aspect-ratio:auto;border-radius:12px}.node{min-height:auto}.node:not(:last-child)::after{display:none}main{width:100%;padding:20px 12px 60px}section{width:100%;padding:20px 15px;border-radius:14px}.card{padding:15px}.callout{padding:14px 15px}.table{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}table{min-width:620px}.formula{width:100%;overflow-x:auto;text-align:left;white-space:normal;word-break:break-word}.timeline{margin-left:5px;padding-left:17px}.phase:before{left:-25px}ul,ol{padding-left:1.25rem}.footer{padding:22px 16px}}@media print{body{background:#fff}.nav{display:none}section{box-shadow:none;break-inside:avoid}.hero{print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">Research & Engineering Proposal · v0.1.0 · 2026-08-11</div>
+    <h1>城市微气候<br>三维元胞自动机</h1>
+    <p>以 DEM、建筑和气象/云量/降雨为输入，耦合辐射、风、热、水过程，面向分钟—小时—天尺度输出温度与蒸发的 Python 科研与工程平台。</p>
+    <p class="boundary"><strong>定位：</strong>先完成可审计、可复现、可验证的情景模拟，再通过本地观测校准走向预测。工程构建成功不是科学有效性证明。</p>
+    <div class="pills"><span class="pill">DEM + 建筑三维</span><span class="pill">云量 + 降雨</span><span class="pill">温度 + 蒸发</span><span class="pill">分钟 / 小时 / 天</span><span class="pill">Python → 服务器 → 前端</span></div>
+  </header>
+  <nav class="nav"><div><a href="#summary">摘要</a><a href="#scope">范围</a><a href="#architecture">系统</a><a href="#model">模型</a><a href="#metrics">指标</a><a href="#data">数据</a><a href="#validation">验证</a><a href="#roadmap">路线</a><a href="#deploy">部署</a><a href="#risks">风险</a><a href="#artifacts">契约</a></div></nav>
+  <main>
+    <section id="summary">
+      <h2><span class="num">01</span>执行摘要</h2>
+      <p class="lead">项目把城市空间离散为三维元胞：地形、建筑、空气、植被和水体具有不同状态与更新规则；连续守恒方程负责温度、水汽和材料热量，离散规则负责干湿、遮阴、材料与可通风状态。云量改变辐射，降雨补充表面水，风输运热湿，蒸发又通过潜热冷却表面并增加空气水汽。</p>
+      <div class="grid3">
+        <div class="card"><h4>空间骨架</h4><p>DEM + 建筑 footprint/height → 体素、表面、法向、材料和邻接。</p></div>
+        <div class="card"><h4>可信计算</h4><p>固定耦合顺序、稳定性限步、同步提交、质量/能量守恒诊断。</p></div>
+        <div class="card"><h4>证据输出</h4><p>每个数值绑定 run ID、输入/配置/代码哈希、单位、时间窗和质量标志。</p></div>
+      </div>
+    </section>
+
+    <section id="scope">
+      <h2><span class="num">02</span>MVP 与科学完整版</h2>
+      <div class="grid2">
+        <div class="card"><span class="tag">MVP</span><h4>可在第一阶段证明</h4><ul><li>单街区三维栅格和材料分类；</li><li>短波遮阴、简化长波、热湿输运；</li><li>降雨—表面蓄水—蒸发—潜热闭环；</li><li>分钟内部步进、小时/日聚合；</li><li>理想化基准、稳定性与守恒；</li><li>CLI/REST/前端契约。</li></ul></div>
+        <div class="card"><span class="tag">SCIENCE</span><h4>需后续验证</h4><ul><li>RANS/LES 或经验证的城市冠层风；</li><li>多次辐射交换、土壤多层、植被蒸腾；</li><li>本地传感器校准与独立时段验证；</li><li>集合、不确定性和跨城市外部验证；</li><li>连续数据同化与运行时延验证。</li></ul></div>
+      </div>
+      <div class="callout warn"><strong>不能混淆：</strong>空气温度 ≠ 地表温度；表面蒸发 ≠ 植物蒸腾 ≠ 总蒸散；公开气象插值到 5 m 网格也不等于获得了 5 m 实测数据。</div>
+    </section>
+
+    <section id="architecture">
+      <h2><span class="num">03</span>系统流程与多场耦合</h2>
+      <div class="flow">
+        <div class="node"><b>多源数据</b><small>DEM / 建筑 / 气象 / 云 / 雨</small></div>
+        <div class="node"><b>规范化</b><small>CRS / 单位 / 时间 / 哈希</small></div>
+        <div class="node"><b>场景编译</b><small>体素 / 表面 / 材料 / 边界</small></div>
+        <div class="node"><b>耦合求解</b><small>辐射 / 风 / 热 / 湿 / 水</small></div>
+        <div class="node"><b>聚合证据</b><small>分钟 / 小时 / 天 + 诊断</small></div>
+        <div class="node"><b>服务呈现</b><small>CLI / REST / 三维前端</small></div>
+      </div>
+      <h3>场之间的反馈</h3>
+      <div class="couple"><div class="field hot">辐射场<br>云与遮阴</div><div class="field">风场<br>平流与交换</div><div class="field wet">水场<br>雨、库存、湿度</div><div class="field hot">热场<br>空气与表面</div><div class="field green">蒸发场<br>水汽与潜热</div></div>
+      <p>固定顺序为：强迫 → 辐射 → 降雨/截留 → 风 → 热湿输运 → 表面能量与蒸发 → 固体导热 → 守恒/稳定性 → 同步提交。各模块必须可关闭，以形成机制消融。</p>
+    </section>
+
+    <section id="model">
+      <h2><span class="num">04</span>数值核心</h2>
+      <div class="grid2"><div><h3>空气热湿</h3><div class="formula">ρcₚ(∂T/∂t + u·∇T) = ∇·(k_eff∇T) + Q</div><div class="formula">∂q/∂t + u·∇q = ∇·(Dq∇q) + S_evap/ρ</div></div><div><h3>表面能量与水量</h3><div class="formula">R_net = H + LE + G + residual；LE = LᵥE</div><div class="formula">dW/dt = P − E − infiltration − runoff；W ≥ 0</div></div></div>
+      <h3>稳定性硬门槛</h3>
+      <div class="formula">Δt_adv ≤ C / (|uₓ|/Δx + |uᵧ|/Δy + |u_z|/Δz)</div>
+      <div class="formula">Nu_diff(D) = Δt · D · (1/Δx² + 1/Δy² + 1/Δz²) ≤ diffusion_limit</div>
+      <div class="formula">Δt_diff ≤ diffusion_limit / [D_max(1/Δx² + 1/Δy² + 1/Δz²)]</div>
+      <p>当前实现的公式没有额外因子 2：默认 <code>diffusion_limit=0.45</code>，配置只允许其位于 (0, 0.5]；<code>D_max</code> 取空气热扩散率与湿度扩散率的较大值。稳定步长还取平流门槛和表面交换/辐射时间尺度门槛的最小值，外部时间步按需自动拆分。</p>
+      <div class="callout warn"><strong>证据边界：</strong>以上只是当前显式实现采用的运行稳定性门槛，不是空间/时间收敛证明，也未单独证明完整耦合模型收敛。仍需时间步减半、网格加密、守恒与基准解测试。</div>
+    </section>
+
+    <section id="metrics">
+      <h2><span class="num">05</span>两个核心指标与三类时间尺度</h2>
+      <div class="table"><table><thead><tr><th>指标</th><th>分钟</th><th>小时</th><th>天</th><th>纪律</th></tr></thead><tbody>
+        <tr><td>空气/表面温度</td><td>快照或窗平均</td><td>时间加权均值、min/max</td><td>日均、min/max、分位数</td><td>空气与表面分开；K/°C 显式转换</td></tr>
+        <tr><td>蒸发</td><td>通量与窗积分</td><td>平均通量 + 累计 mm</td><td>累计 mm</td><td>累计必须积分，不能把平均通量标成累计</td></tr>
+      </tbody></table></div>
+      <p>内部物理步长通常短于一分钟；输出快照可为 60–300 s；气象强迫可以是 30/60 min；小时和天产品由守恒聚合器生成。风向先转矢量插值，累计降雨按闭合时间窗解码。</p>
+    </section>
+
+    <section id="data">
+      <h2><span class="num">06</span>数据底座与来源链接</h2>
+      <div class="table"><table><thead><tr><th>资产</th><th>公开 MVP 候选</th><th>高质量替代</th><th>边界</th></tr></thead><tbody>
+        <tr><td>DEM</td><td><a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM" target="_blank" rel="noopener">Copernicus DEM GLO-30</a></td><td>本地 LiDAR/测绘裸地 DEM</td><td>30 m 不支持街道微地形真值</td></tr>
+        <tr><td>建筑</td><td><a href="https://doi.org/10.5281/zenodo.15487037" target="_blank" rel="noopener">3D-GloBFP 2025 重发布</a> + Overture/OSM footprint</td><td>BIM/CityGML/LiDAR/测绘高度</td><td>约 2020 ML 高度非实测；匹配与本地验证前 fail closed</td></tr>
+        <tr><td>气象/云</td><td><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview" target="_blank" rel="noopener">ERA5 hourly</a>；<a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=overview" target="_blank" rel="noopener">ERA5-Land</a></td><td>本地自动站/城市传感器</td><td>再分析是背景强迫</td></tr>
+        <tr><td>降雨</td><td><a href="https://gpm.nasa.gov/data/imerg" target="_blank" rel="noopener">NASA GPM IMERG</a></td><td>雨量计/天气雷达</td><td>半小时、约 0.1° 仍远粗于元胞</td></tr>
+        <tr><td>校准观测</td><td>待登记</td><td>屏蔽温度站、热红外、EC/蒸渗仪</td><td>需独立验证时段</td></tr>
+      </tbody></table></div>
+      <div class="callout"><strong>来源状态：</strong>上表是官方候选链接，不表示资产已下载或许可已完成审查。接入后必须保存产品版本、查询、许可、变量字典、原始分辨率、转换链和 SHA-256。</div>
+      <div class="callout warn"><strong>石牌高度候选：</strong>3D-GloBFP grid 2264 原始 vector ZIP 已冻结；AOI 有 115 个候选 polygon，但 65 个 Overture footprint 中 best IoU ≥ 0.50 仅 20。它是约 2020 年 XGBoost 估计，不是实测；阈值只用于筛选，候选契约固定 no-promotion / no-voxelization / no-simulation。<a href="building_height_candidate.md">查看完整契约与许可边界</a>。</div>
+    </section>
+
+    <section id="validation">
+      <h2><span class="num">07</span>校准与验证阶梯</h2>
+      <div class="grid4"><div class="card"><h4>V0–V1</h4><p>契约、单位、守恒、制造解、收敛。</p></div><div class="card"><h4>V2</h4><p>阴影、导热、湿表面、平流扩散基准。</p></div><div class="card"><h4>V3–V4</h4><p>本地时段校准；冻结参数后独立验证。</p></div><div class="card"><h4>V5–V6</h4><p>跨地点验证；连续部署时延与故障。</p></div></div>
+      <h3>最低测试集</h3><ul><li>无源边界下总水量守恒；</li><li>平板导热和常量场保持；</li><li>太阳阴影几何；</li><li>干表面蒸发归零、饱和空气抑制；</li><li>降雨—库存—下渗—径流—蒸发闭合；</li><li>时间步减半、网格加密与边界敏感性；</li><li>固定输入/配置/代码/种子的确定性回归。</li></ul>
+      <div class="callout risk"><strong>声明门槛：</strong>V0/V1 只能证明契约和实现；V2 只能证明理想化机制；只有 V4 以后才可在限定地点、时段和误差范围内讨论预测能力。</div>
+    </section>
+
+    <section id="roadmap">
+      <h2><span class="num">08</span>可迭代阶段路线</h2>
+      <div class="timeline">
+        <div class="phase"><b>P0｜定义与调研（1 周）</b><br>术语、论文图谱、schema、数据许可与风险清单。</div>
+        <div class="phase"><b>P1｜数据与体素（1–2 周）</b><br>摄取、CRS/单位、建筑体素、理想化场景。</div>
+        <div class="phase"><b>P2｜MVP 物理（2–4 周）</b><br>辐射、热湿、降雨、蒸发、守恒和稳定性。</div>
+        <div class="phase"><b>P3｜本地校准（2–4 周）</b><br>观测 QC、参数登记、独立验证切分。</div>
+        <div class="phase"><b>P4｜多尺度与服务（2–4 周）</b><br>分钟/小时/日产品、API、队列、对象存储、前端。</div>
+        <div class="phase"><b>P5｜科学完整版（持续）</b><br>高保真风、植被/土壤、集合不确定性和跨城市验证。</div>
+      </div>
+      <div class="callout warn"><strong>首个“明天 12:00”冲刺的合理边界：</strong>仓库骨架、契约解析、理想化场景和 dry-run；不能把一天内完成的工程骨架包装成已校准城市微气候预报。</div>
+    </section>
+
+    <section id="deploy">
+      <h2><span class="num">09</span>服务器与终端</h2>
+      <div class="flow"><div class="node"><b>TLS / API</b><small>受控上传与提交</small></div><div class="node"><b>场景校验</b><small>schema + 跨字段</small></div><div class="node"><b>队列</b><small>资源/正式审批</small></div><div class="node"><b>Worker</b><small>CPU/GPU 求解</small></div><div class="node"><b>对象存储</b><small>不可变运行证据</small></div><div class="node"><b>Web/终端</b><small>只读查询与下载</small></div></div>
+      <p>核心 API：资产登记、场景校验/冻结、运行提交/查询/取消、指标、证据、瓦片和健康检查。状态严格区分 dry-run、运行中、成功、失败安全与取消。</p>
+    </section>
+
+    <section id="risks">
+      <h2><span class="num">10</span>主要风险与控制</h2>
+      <div class="table"><table><thead><tr><th>风险</th><th>后果</th><th>控制</th></tr></thead><tbody>
+        <tr><td>粗分辨率输入产生“假精细”</td><td>街道图看似精确但无观测支撑</td><td>同时显示原始分辨率、模拟/观测标签和不确定性</td></tr>
+        <tr><td>建筑高度/材料缺失</td><td>遮阴、储热和通风偏差</td><td>unknown/分支场景、本地数据优先、敏感性</td></tr>
+        <tr><td>ML 高度与 footprint 错配</td><td>错误遮阴与体素高度</td><td>EPSG:32649 完整几何 IoU、一对一冲突、阈值敏感性、独立本地验证</td></tr>
+        <tr><td>显式求解不稳定</td><td>非物理温度、水量和蒸发</td><td>CFL/扩散自适应限步、守恒和安全失败</td></tr>
+        <tr><td>参数过多且不可识别</td><td>校准集拟合好但验证失败</td><td>参数分组、物理先验、独立时段、可识别性报告</td></tr>
+        <tr><td>简化风场</td><td>街谷换热与蒸发定量失真</td><td>风场等级标签；关键结论使用 RANS/LES 复核</td></tr>
+        <tr><td>工程成功替代科学验证</td><td>过度声明</td><td>V0–V6 证据等级；结果绑定 run ID 和局限</td></tr>
+        <tr><td>服务器资源失控</td><td>队列阻塞、磁盘耗尽</td><td>网格预估、配额、审批、可恢复检查点和不可变归档</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="artifacts">
+      <h2><span class="num">11</span>本项目书配套契约</h2>
+      <div class="callout"><strong>契约状态：</strong>当前可执行对象是合成 <code>SimulationConfig</code> 映射，CLI 支持同结构 JSON/YAML/YML。Runtime YAML 与 minute JSON 语义相当并可直接运行，但仍是 synthetic/engineering-only。Scenario、RunRequest 与 EvidenceBundle 的合成桥只接受显式 bounded synthetic；AssetManifest/DataAdapter/NormalizedPilotBundle 只用于真实数据完整性、转换和 QC，不接入数值 runner。广州石牌建筑高度完整率为 0/65，因此必须 fail closed。</div>
+      <div class="table"><table><thead><tr><th>层级</th><th>文件</th><th>状态</th></tr></thead><tbody><tr><td>Active runtime</td><td><a href="../schemas/simulation_config.schema.json">SimulationConfig Schema</a></td><td>当前合成映射；CLI JSON/YAML/YML</td></tr><tr><td>Active example</td><td><a href="../configs/runtime.synthetic.example.yaml">Synthetic Runtime YAML</a></td><td>可直接 doctor/run；需 PyYAML</td></tr><tr><td>Rich contracts</td><td><a href="../schemas/scenario.schema.json">Scenario</a> / <a href="../schemas/run_request.schema.json">RunRequest</a> / <a href="../schemas/evidence_bundle.schema.json">EvidenceBundle</a></td><td>仅 bounded synthetic bridge；真实资产拒绝</td></tr><tr><td>Real-data preflight</td><td><a href="../schemas/asset_manifest.schema.json">AssetManifest</a> / <a href="../data/shipai_pilot/asset_manifest.json">石牌本地 manifest</a></td><td>六个资产、71,494 bytes；仅预检</td></tr><tr><td>Height candidate</td><td><a href="../schemas/building_height_candidate.schema.json">BuildingHeightCandidate</a> / <a href="../data/candidates/shipai_building_height_candidate.json">grid 2264 source fixture</a></td><td>ML/vector/2020；匹配 QC 后仍阻断仿真</td></tr><tr><td>Data adapter</td><td><a href="../schemas/data_adapter.schema.json">DataAdapter</a> / <a href="../schemas/normalized_pilot_bundle.schema.json">NormalizedPilotBundle</a></td><td>POWER /24 转换与 QC；建筑高度阻断仿真</td></tr><tr><td>Target config</td><td><a href="../configs/mvp.example.yaml">MVP</a> / <a href="../configs/scientific.example.yaml">科学版</a></td><td>蓝图，不可运行</td></tr></tbody></table></div>
+      <p>最小接线应先实现受控合成桥：解析 refs、分别校验富契约与 active config、检查兼容性、只把 SimulationConfig 交给当前 runner，再将现有 manifest 规范化为 EvidenceBundle。真实 DEM/建筑/气象资产在 adapter 完成前必须明确拒绝。</p>
+      <div class="callout warn"><strong>POWER 降雨单位冲突：</strong>官方 Hourly 文档描述 mm/hour，但本次响应 metadata 为 mm/day。契约保留原值，按 hourly mean rate expressed as mm/day 解释并用 <code>value/24</code> 得到小时深度；逐 UTC 日与 Daily API 比较，保守舍入容差为 0.01 mm/day。两日通过不等于降雨科学验证。</div>
+      <div class="grid2"><div class="card"><h4>设计文档</h4><ul><li><a href="project_definition.md">项目定义</a></li><li><a href="architecture.md">架构</a></li><li><a href="numerical_model.md">数值模型</a></li><li><a href="validation_protocol.md">验证协议</a></li><li><a href="data_sources.md">数据源</a></li><li><a href="real_data_preflight.md">石牌真实数据预检</a></li><li><a href="data_adapter_contract.md">数据适配契约</a></li><li><a href="building_height_candidate.md">建筑高度候选契约</a></li><li><a href="deployment_interfaces.md">部署接口</a></li></ul></div><div class="card"><h4>使用纪律</h4><ul><li>直接运行：<code>examples/synthetic_*.json</code></li><li>直接运行 YAML：runtime synthetic example</li><li>目标契约：只做设计/桥接测试</li><li>真实 pilot：只做来源/转换/QC</li><li>ML 高度候选：不自动解除仿真</li><li>目标配置：不得交给当前 CLI</li></ul></div></div>
+    </section>
+  </main>
+  <footer class="footer">城市微气候三维元胞自动机 · 设计基线 v0.1.0 · 模拟给出条件结果，观测验证决定科学声明</footer>
+</body>
+</html>

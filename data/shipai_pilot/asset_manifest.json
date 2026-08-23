@@ -1,0 +1,638 @@
+{
+  "area_of_interest": {
+    "bbox_wgs84": {
+      "east": 113.342,
+      "north": 23.132,
+      "south": 23.128,
+      "west": 113.338
+    },
+    "boundary_status": "approximate_screening_bbox",
+    "intended_use": "真实数据下载、血缘、哈希、许可、内容完整性和 fail-closed preflight；不作为权威样区边界或科学模拟结果。",
+    "name": "广州石牌 0.4 km 受控筛选框"
+  },
+  "assets": [
+    {
+      "asset_id": "shipai-dem-copernicus-glo90-local-20260812",
+      "bytes": 5112,
+      "content_summary": {
+        "attribute_completeness": [
+          {
+            "attribute": "elevation_m",
+            "fraction": 1.0,
+            "non_null_count": 49,
+            "total_count": 49
+          }
+        ],
+        "feature_count": 49,
+        "raster_dimensions": [
+          7,
+          7
+        ]
+      },
+      "download_status": "verified_local",
+      "license": {
+        "attribution": "produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; accessed via Open-Meteo",
+        "name": "Copernicus WorldDEM-90 free and open terms plus Open-Meteo attribution",
+        "terms_checked_at": "2026-08-11T16:04:16.486457+00:00",
+        "uri": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+      },
+      "limitations": [
+        "Copernicus DEM is a surface model and the 90 m source cannot resolve street-scale terrain or individual roofs.",
+        "The 7x7 sampling grid does not increase the native spatial information.",
+        "Not admitted to the current synthetic runner."
+      ],
+      "local_path": "assets/copernicus_glo90_dem_grid.json",
+      "media_type": "application/json",
+      "product": "Copernicus DEM GLO-90 2021 point-sampled grid",
+      "product_version": "2021",
+      "provider": "Copernicus Programme via Open-Meteo",
+      "quality": {
+        "flags": [
+          "VERIFIED_LOCAL_BYTES",
+          "POINT_SAMPLED_DSM",
+          "90M_NATIVE_RESOLUTION",
+          "PREFLIGHT_ONLY"
+        ],
+        "limitations_reviewed": true,
+        "status": "verified"
+      },
+      "query": {
+        "access_method": "Open-Meteo Elevation API GET; paired 49 WGS84 points",
+        "endpoint": "https://api.open-meteo.com/v1/elevation",
+        "http_method": "GET",
+        "parameters": {
+          "bbox_wgs84": [
+            113.338,
+            23.128,
+            113.342,
+            23.132
+          ],
+          "columns": 7,
+          "paired_points": 49,
+          "rows": 7
+        },
+        "request_body": null
+      },
+      "release": "Copernicus DEM 2021 GLO-90",
+      "role": "dem",
+      "sha256": "1217985395999dc5b664f5a59089ce6b80c4199e2190a65037d5e3c2b14c788b",
+      "source_uri": "https://open-meteo.com/en/docs/elevation-api",
+      "spatial": {
+        "bbox_wgs84": {
+          "east": 113.342,
+          "north": 23.132,
+          "south": 23.128,
+          "west": 113.338
+        },
+        "crs": "EPSG:4326",
+        "native_resolution": "Copernicus GLO-90, 3 arc-second / about 90 m source grid",
+        "vertical_datum": "EGM2008 (EPSG:3855) orthometric heights"
+      },
+      "temporal": {
+        "end": null,
+        "resolution": null,
+        "start": null,
+        "timezone": null
+      },
+      "variables": [
+        {
+          "name": "elevation",
+          "units": "m",
+          "value_semantics": "instantaneous"
+        }
+      ]
+    },
+    {
+      "asset_id": "shipai-buildings-overture-2026-06-17-local",
+      "bytes": 48996,
+      "content_summary": {
+        "attribute_completeness": [
+          {
+            "attribute": "height",
+            "fraction": 0.0,
+            "non_null_count": 0,
+            "total_count": 65
+          },
+          {
+            "attribute": "num_floors",
+            "fraction": 0.03076923076923077,
+            "non_null_count": 2,
+            "total_count": 65
+          }
+        ],
+        "feature_count": 65,
+        "raster_dimensions": null
+      },
+      "download_status": "verified_local",
+      "license": {
+        "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+        "name": "Open Data Commons Open Database License 1.0",
+        "terms_checked_at": "2026-08-11T16:04:16.486457+00:00",
+        "uri": "https://docs.overturemaps.org/attribution/"
+      },
+      "limitations": [
+        "All 65 footprints lack direct height; only 2 have num_floors. Missing height must not be silently imputed.",
+        "Overture geometry is not a cadastral or facade survey.",
+        "Not admitted to voxelization or simulation until a documented height strategy and geometry QC are approved."
+      ],
+      "local_path": "assets/overture_buildings_2026-06-17.geojson",
+      "media_type": "application/geo+json",
+      "product": "Overture Buildings",
+      "product_version": "schema v1.17.0",
+      "provider": "Overture Maps Foundation",
+      "quality": {
+        "flags": [
+          "VERIFIED_LOCAL_BYTES",
+          "ODBL",
+          "HEIGHT_COMPLETENESS_ZERO",
+          "FLOOR_COMPLETENESS_LOW",
+          "PREFLIGHT_ONLY"
+        ],
+        "limitations_reviewed": true,
+        "status": "verified"
+      },
+      "query": {
+        "access_method": "DuckDB anonymous read_parquet against official AWS public release with bbox predicate",
+        "endpoint": "https://docs.overturemaps.org/guides/buildings/",
+        "http_method": "CATALOGUE",
+        "parameters": {
+          "bbox_wgs84": [
+            113.338,
+            23.128,
+            113.342,
+            23.132
+          ],
+          "release": "2026-06-17.0",
+          "theme": "buildings",
+          "type": "building"
+        },
+        "request_body": null
+      },
+      "release": "2026-06-17.0",
+      "role": "buildings",
+      "sha256": "dc87b2404bc98c194b93b73ee1b3f903febe20f2d07dba7a7659e4e899bbc6b8",
+      "source_uri": "https://docs.overturemaps.org/guides/buildings/",
+      "spatial": {
+        "bbox_wgs84": {
+          "east": 113.342,
+          "north": 23.132,
+          "south": 23.128,
+          "west": 113.338
+        },
+        "crs": "OGC:CRS84 / WGS84 longitude-latitude",
+        "native_resolution": "vector footprints from multiple sources; no uniform resolution",
+        "vertical_datum": null
+      },
+      "temporal": {
+        "end": null,
+        "resolution": "release snapshot 2026-06-17.0",
+        "start": null,
+        "timezone": "UTC"
+      },
+      "variables": [
+        {
+          "name": "building_footprint",
+          "units": null,
+          "value_semantics": "geometry"
+        },
+        {
+          "name": "height",
+          "units": "m",
+          "value_semantics": "instantaneous"
+        },
+        {
+          "name": "num_floors",
+          "units": "count",
+          "value_semantics": "instantaneous"
+        }
+      ]
+    },
+    {
+      "asset_id": "shipai-meteorology-nasa-power-20240601-02-local",
+      "bytes": 5850,
+      "content_summary": {
+        "attribute_completeness": [
+          {
+            "attribute": "T2M",
+            "fraction": 1.0,
+            "non_null_count": 48,
+            "total_count": 48
+          },
+          {
+            "attribute": "RH2M",
+            "fraction": 1.0,
+            "non_null_count": 48,
+            "total_count": 48
+          },
+          {
+            "attribute": "WS10M",
+            "fraction": 1.0,
+            "non_null_count": 48,
+            "total_count": 48
+          },
+          {
+            "attribute": "WD10M",
+            "fraction": 1.0,
+            "non_null_count": 48,
+            "total_count": 48
+          }
+        ],
+        "feature_count": 48,
+        "raster_dimensions": null
+      },
+      "download_status": "verified_local",
+      "license": {
+        "attribution": "Data obtained from NASA Langley Research Center POWER Hourly API v2.9.8; accessed 2026-08-12.",
+        "name": "NASA POWER public data with project reference and data citation requested",
+        "terms_checked_at": "2026-08-11T16:04:16.486457+00:00",
+        "uri": "https://power.larc.nasa.gov/docs/referencing/"
+      },
+      "limitations": [
+        "POWER meteorology is a coarse regional source product, not a Shipai sensor or street-canyon observation.",
+        "Point selection and voxel interpolation do not create street-scale information.",
+        "Not admitted to the current synthetic runner."
+      ],
+      "local_path": "assets/nasa_power_meteorology_20240601_20240602.json",
+      "media_type": "application/json",
+      "product": "NASA POWER hourly meteorology point series",
+      "product_version": "Hourly API v2.9.8",
+      "provider": "NASA Langley Research Center POWER",
+      "quality": {
+        "flags": [
+          "VERIFIED_LOCAL_BYTES",
+          "NO_FILL_VALUES",
+          "REGIONAL_BOUNDARY_NOT_LOCAL_OBSERVATION",
+          "PREFLIGHT_ONLY"
+        ],
+        "limitations_reviewed": true,
+        "status": "verified"
+      },
+      "query": {
+        "access_method": "NASA POWER Hourly point API GET",
+        "endpoint": "https://power.larc.nasa.gov/api/temporal/hourly/point",
+        "http_method": "GET",
+        "parameters": {
+          "community": "SB",
+          "end": "20240602",
+          "format": "JSON",
+          "latitude": 23.13,
+          "longitude": 113.34,
+          "parameters": [
+            "T2M",
+            "RH2M",
+            "WS10M",
+            "WD10M"
+          ],
+          "start": "20240601",
+          "time_standard": "UTC"
+        },
+        "request_body": null
+      },
+      "release": null,
+      "role": "meteorology",
+      "sha256": "6de2503ebf87a6eae8cdf097d8dd74fc5f855e1b8073ababb07528cab20516e8",
+      "source_uri": "https://power.larc.nasa.gov/docs/services/api/temporal/hourly/",
+      "spatial": {
+        "bbox_wgs84": {
+          "east": 113.34,
+          "north": 23.13,
+          "south": 23.13,
+          "west": 113.34
+        },
+        "crs": "EPSG:4326 point request",
+        "native_resolution": "POWER meteorology source about 0.5 x 0.625 degree",
+        "vertical_datum": null
+      },
+      "temporal": {
+        "end": "2024-06-02T23:00:00Z",
+        "resolution": "PT1H",
+        "start": "2024-06-01T00:00:00Z",
+        "timezone": "UTC"
+      },
+      "variables": [
+        {
+          "name": "T2M",
+          "units": "C",
+          "value_semantics": "mean"
+        },
+        {
+          "name": "RH2M",
+          "units": "%",
+          "value_semantics": "mean"
+        },
+        {
+          "name": "WS10M",
+          "units": "m/s",
+          "value_semantics": "mean"
+        },
+        {
+          "name": "WD10M",
+          "units": "degrees",
+          "value_semantics": "mean"
+        }
+      ]
+    },
+    {
+      "asset_id": "shipai-cloud-nasa-power-20240601-02-local",
+      "bytes": 5350,
+      "content_summary": {
+        "attribute_completeness": [
+          {
+            "attribute": "CLOUD_AMT",
+            "fraction": 1.0,
+            "non_null_count": 48,
+            "total_count": 48
+          },
+          {
+            "attribute": "ALLSKY_SFC_SW_DWN",
+            "fraction": 1.0,
+            "non_null_count": 48,
+            "total_count": 48
+          }
+        ],
+        "feature_count": 48,
+        "raster_dimensions": null
+      },
+      "download_status": "verified_local",
+      "license": {
+        "attribution": "Data obtained from NASA Langley Research Center POWER Hourly API v2.9.8; accessed 2026-08-12.",
+        "name": "NASA POWER public data with project reference and data citation requested",
+        "terms_checked_at": "2026-08-11T16:04:16.486457+00:00",
+        "uri": "https://power.larc.nasa.gov/docs/referencing/"
+      },
+      "limitations": [
+        "Cloud and radiation fields are much coarser than the pilot block and are boundary candidates only.",
+        "Cloud amount to local shading/radiation still requires a validated adapter.",
+        "Not admitted to the current synthetic runner."
+      ],
+      "local_path": "assets/nasa_power_cloud_20240601_20240602.json",
+      "media_type": "application/json",
+      "product": "NASA POWER hourly cloud and shortwave point series",
+      "product_version": "Hourly API v2.9.8",
+      "provider": "NASA Langley Research Center POWER",
+      "quality": {
+        "flags": [
+          "VERIFIED_LOCAL_BYTES",
+          "NO_FILL_VALUES",
+          "COARSE_CLOUD_BOUNDARY",
+          "PREFLIGHT_ONLY"
+        ],
+        "limitations_reviewed": true,
+        "status": "verified"
+      },
+      "query": {
+        "access_method": "NASA POWER Hourly point API GET",
+        "endpoint": "https://power.larc.nasa.gov/api/temporal/hourly/point",
+        "http_method": "GET",
+        "parameters": {
+          "community": "SB",
+          "end": "20240602",
+          "format": "JSON",
+          "latitude": 23.13,
+          "longitude": 113.34,
+          "parameters": [
+            "CLOUD_AMT",
+            "ALLSKY_SFC_SW_DWN"
+          ],
+          "start": "20240601",
+          "time_standard": "UTC"
+        },
+        "request_body": null
+      },
+      "release": null,
+      "role": "cloud",
+      "sha256": "0a31e87caca24aa2dd5c32c0eadeae2a4a82c1418914222824fdb3395816676a",
+      "source_uri": "https://power.larc.nasa.gov/docs/services/api/temporal/hourly/",
+      "spatial": {
+        "bbox_wgs84": {
+          "east": 113.34,
+          "north": 23.13,
+          "south": 23.13,
+          "west": 113.34
+        },
+        "crs": "EPSG:4326 point request",
+        "native_resolution": "POWER solar/cloud source about 1 x 1 degree",
+        "vertical_datum": null
+      },
+      "temporal": {
+        "end": "2024-06-02T23:00:00Z",
+        "resolution": "PT1H",
+        "start": "2024-06-01T00:00:00Z",
+        "timezone": "UTC"
+      },
+      "variables": [
+        {
+          "name": "CLOUD_AMT",
+          "units": "%",
+          "value_semantics": "mean"
+        },
+        {
+          "name": "ALLSKY_SFC_SW_DWN",
+          "units": "W m-2",
+          "value_semantics": "mean"
+        }
+      ]
+    },
+    {
+      "asset_id": "shipai-precipitation-nasa-power-20240601-02-local",
+      "bytes": 4260,
+      "content_summary": {
+        "attribute_completeness": [
+          {
+            "attribute": "PRECTOTCORR",
+            "fraction": 1.0,
+            "non_null_count": 48,
+            "total_count": 48
+          }
+        ],
+        "feature_count": 48,
+        "raster_dimensions": null
+      },
+      "download_status": "verified_local",
+      "license": {
+        "attribution": "Data obtained from NASA Langley Research Center POWER Hourly API v2.9.8; accessed 2026-08-12.",
+        "name": "NASA POWER public data with project reference and data citation requested",
+        "terms_checked_at": "2026-08-11T16:04:16.486457+00:00",
+        "uri": "https://power.larc.nasa.gov/docs/referencing/"
+      },
+      "limitations": [
+        "The API response metadata for this request says mm/day; it must not be silently treated as mm/hour or accumulation.",
+        "This product cannot validate street-block rainfall without gauge/radar comparison.",
+        "Not admitted to the current synthetic runner."
+      ],
+      "local_path": "assets/nasa_power_precipitation_20240601_20240602.json",
+      "media_type": "application/json",
+      "product": "NASA POWER hourly corrected precipitation point series",
+      "product_version": "Hourly API v2.9.8",
+      "provider": "NASA Langley Research Center POWER",
+      "quality": {
+        "flags": [
+          "VERIFIED_LOCAL_BYTES",
+          "NO_FILL_VALUES",
+          "RETURNED_UNIT_MM_PER_DAY",
+          "TEMPORAL_SEMANTICS_ADAPTER_REQUIRED",
+          "PREFLIGHT_ONLY"
+        ],
+        "limitations_reviewed": true,
+        "status": "verified"
+      },
+      "query": {
+        "access_method": "NASA POWER Hourly point API GET",
+        "endpoint": "https://power.larc.nasa.gov/api/temporal/hourly/point",
+        "http_method": "GET",
+        "parameters": {
+          "community": "SB",
+          "end": "20240602",
+          "format": "JSON",
+          "latitude": 23.13,
+          "longitude": 113.34,
+          "parameters": [
+            "PRECTOTCORR"
+          ],
+          "start": "20240601",
+          "time_standard": "UTC"
+        },
+        "request_body": null
+      },
+      "release": null,
+      "role": "precipitation",
+      "sha256": "072b4c650db0bff45c32f40e2526593f9ebc48428242516705e5bc132719b613",
+      "source_uri": "https://power.larc.nasa.gov/docs/services/api/temporal/hourly/",
+      "spatial": {
+        "bbox_wgs84": {
+          "east": 113.34,
+          "north": 23.13,
+          "south": 23.13,
+          "west": 113.34
+        },
+        "crs": "EPSG:4326 point request",
+        "native_resolution": "POWER/GPM-derived source grid; regional boundary, not street scale",
+        "vertical_datum": null
+      },
+      "temporal": {
+        "end": "2024-06-02T23:00:00Z",
+        "resolution": "PT1H",
+        "start": "2024-06-01T00:00:00Z",
+        "timezone": "UTC"
+      },
+      "variables": [
+        {
+          "name": "PRECTOTCORR",
+          "units": "mm/day as returned in response metadata",
+          "value_semantics": "rate"
+        }
+      ]
+    },
+    {
+      "asset_id": "shipai-land-cover-overture-2026-06-17-local",
+      "bytes": 1926,
+      "content_summary": {
+        "attribute_completeness": [
+          {
+            "attribute": "subtype",
+            "fraction": 1.0,
+            "non_null_count": 2,
+            "total_count": 2
+          }
+        ],
+        "feature_count": 2,
+        "raster_dimensions": null
+      },
+      "download_status": "verified_local",
+      "license": {
+        "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+        "name": "Open Data Commons Open Database License 1.0",
+        "terms_checked_at": "2026-08-11T16:04:16.486457+00:00",
+        "uri": "https://docs.overturemaps.org/attribution/"
+      },
+      "limitations": [
+        "Both clipped features are broad urban land-cover polygons; the raw bbox-intersection source also contains one forest feature that does not survive the pilot-bbox clip. Materials and vegetation physiology are absent.",
+        "Clipping does not imply semantic rasterization or parameter calibration.",
+        "Not admitted to the current synthetic runner."
+      ],
+      "local_path": "assets/overture_land_cover_2026-06-17_clipped.geojson",
+      "media_type": "application/geo+json",
+      "product": "Overture Base land_cover clipped pilot extract",
+      "product_version": "schema v1.17.0",
+      "provider": "Overture Maps Foundation",
+      "quality": {
+        "flags": [
+          "VERIFIED_LOCAL_BYTES",
+          "ODBL",
+          "CLIPPED_TO_PILOT_BBOX",
+          "CLIPPED_CATEGORY_URBAN_ONLY",
+          "PREFLIGHT_ONLY"
+        ],
+        "limitations_reviewed": true,
+        "status": "verified"
+      },
+      "query": {
+        "access_method": "DuckDB anonymous read_parquet bbox predicate, then Shapely intersection with pilot bbox",
+        "endpoint": "https://docs.overturemaps.org/guides/base/",
+        "http_method": "CATALOGUE",
+        "parameters": {
+          "bbox_wgs84": [
+            113.338,
+            23.128,
+            113.342,
+            23.132
+          ],
+          "release": "2026-06-17.0",
+          "theme": "base",
+          "type": "land_cover"
+        },
+        "request_body": null
+      },
+      "release": "2026-06-17.0",
+      "role": "land_cover",
+      "sha256": "ba73a6cd721516560ba9d6b1022c2a8547314b672bcf8a7244843c058fbba3fb",
+      "source_uri": "https://docs.overturemaps.org/guides/base/",
+      "spatial": {
+        "bbox_wgs84": {
+          "east": 113.342,
+          "north": 23.132,
+          "south": 23.128,
+          "west": 113.338
+        },
+        "crs": "OGC:CRS84 / WGS84 longitude-latitude",
+        "native_resolution": "vector polygons from multiple sources; no uniform resolution",
+        "vertical_datum": null
+      },
+      "temporal": {
+        "end": null,
+        "resolution": "release snapshot 2026-06-17.0",
+        "start": null,
+        "timezone": "UTC"
+      },
+      "variables": [
+        {
+          "name": "land_cover_subtype",
+          "units": null,
+          "value_semantics": "categorical"
+        },
+        {
+          "name": "geometry",
+          "units": null,
+          "value_semantics": "geometry"
+        }
+      ]
+    }
+  ],
+  "execution_eligibility": "preflight_only",
+  "limitations": [
+    "All six assets are preflight-only and are not connected to the current synthetic model.",
+    "Building height completeness is insufficient for 3D voxel simulation.",
+    "Meteorology, cloud, precipitation and DEM native resolutions are coarser than the pilot grid and cannot be presented as street-scale observations.",
+    "No local station, rain gauge, radar, flux or surface-temperature observation is included."
+  ],
+  "manifest_id": "shipai-pilot-local-assets-20260812",
+  "path_base": "manifest_directory",
+  "provenance": {
+    "created_at": "2026-08-11T16:04:16.486457+00:00",
+    "created_by": "UrbanMicroCA manager controlled acquisition",
+    "source_links_checked_at": "2026-08-11T16:04:16.486457+00:00"
+  },
+  "schema_version": "0.1.0",
+  "status": "verified_local",
+  "title": "广州石牌 0.4 km pilot 本地真实资产包（仅预检，不执行模拟）"
+}

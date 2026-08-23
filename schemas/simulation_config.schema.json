@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simurisk.local/urban-microclimate/schemas/simulation_config.schema.json",
+  "title": "UrbanMicroclimate active SimulationConfig mapping",
+  "description": "Active bounded synthetic runtime mapping accepted by SimulationConfig.from_dict. The current CLI deserializes this same mapping from JSON, YAML, or YML; YAML requires the declared PyYAML dependency.",
+  "$comment": "Defaults and ranges mirror src/urban_microclimate/config.py as read on 2026-08-11. Cross-field building_max_height_m >= building_min_height_m and finite-number checks remain runtime validation rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "default": "synthetic_block"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 42
+    },
+    "grid": {
+      "$ref": "#/$defs/grid"
+    },
+    "time": {
+      "$ref": "#/$defs/time"
+    },
+    "inputs": {
+      "$ref": "#/$defs/inputs"
+    },
+    "forcing": {
+      "$ref": "#/$defs/forcing"
+    },
+    "physics": {
+      "$ref": "#/$defs/physics"
+    }
+  },
+  "$defs": {
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nx": {"type": "integer", "minimum": 3, "default": 18},
+        "ny": {"type": "integer", "minimum": 3, "default": 18},
+        "nz": {"type": "integer", "minimum": 2, "default": 8},
+        "dx_m": {"type": "number", "exclusiveMinimum": 0, "default": 20.0},
+        "dy_m": {"type": "number", "exclusiveMinimum": 0, "default": 20.0},
+        "dz_m": {"type": "number", "exclusiveMinimum": 0, "default": 5.0}
+      },
+      "default": {}
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {"type": "number", "exclusiveMinimum": 0, "default": 10.0},
+        "unit": {"enum": ["minute", "hour", "day"], "default": "minute"},
+        "steps": {"type": "integer", "minimum": 1, "default": 12},
+        "auto_substep": {"type": "boolean", "default": true},
+        "max_internal_substeps": {"type": "integer", "minimum": 1, "default": 10000}
+      },
+      "default": {}
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base_elevation_m": {"type": "number", "default": 1.0},
+        "dem_amplitude_m": {"type": "number", "minimum": 0, "default": 2.0},
+        "building_fraction": {"type": "number", "minimum": 0, "maximum": 0.75, "default": 0.14},
+        "building_min_height_m": {"type": "number", "minimum": 0, "default": 5.0},
+        "building_max_height_m": {"type": "number", "minimum": 0, "default": 18.0},
+        "initial_air_temperature_c": {"type": "number", "default": 27.0},
+        "initial_surface_temperature_c": {"type": "number", "default": 30.0},
+        "initial_relative_humidity": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.60},
+        "initial_surface_water_kg_m2": {"type": "number", "minimum": 0, "default": 0.30},
+        "vegetation_fraction": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.20},
+        "wind_m_s": {
+          "type": "array",
+          "prefixItems": [
+            {"type": "number"},
+            {"type": "number"},
+            {"type": "number"}
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3,
+          "default": [0.8, 0.2, 0.0]
+        }
+      },
+      "default": {}
+    },
+    "forcing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "solar_peak_w_m2": {"type": "number", "minimum": 0, "default": 650.0},
+        "cloud_mean": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.35},
+        "cloud_amplitude": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.20},
+        "cloud_period_hours": {"type": "number", "exclusiveMinimum": 0, "default": 6.0},
+        "rain_peak_mm_h": {"type": "number", "minimum": 0, "default": 2.5},
+        "rain_start_fraction": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.40},
+        "rain_duration_fraction": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.20},
+        "background_air_temperature_c": {"type": "number", "default": 26.0}
+      },
+      "default": {}
+    },
+    "physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "air_thermal_diffusivity_m2_s": {"type": "number", "minimum": 0, "default": 0.08},
+        "humidity_diffusivity_m2_s": {"type": "number", "minimum": 0, "default": 0.05},
+        "cfl_limit": {"type": "number", "exclusiveMinimum": 0, "maximum": 1, "default": 0.45},
+        "diffusion_limit": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5, "default": 0.45},
+        "surface_exchange_timescale_s": {"type": "number", "exclusiveMinimum": 0, "default": 1200.0},
+        "surface_radiative_timescale_s": {"type": "number", "exclusiveMinimum": 0, "default": 7200.0},
+        "solar_gain_k_per_w_m2_s": {"type": "number", "minimum": 0, "default": 0.000006},
+        "evaporation_coefficient_kg_m2_s": {"type": "number", "minimum": 0, "default": 0.0012},
+        "evapotranspiration_multiplier": {"type": "number", "minimum": 0, "default": 1.6},
+        "latent_heat_j_kg": {"type": "number", "exclusiveMinimum": 0, "default": 2450000.0},
+        "surface_heat_capacity_j_m2_k": {"type": "number", "exclusiveMinimum": 0, "default": 300000.0},
+        "humidity_mixing_depth_m": {"type": "number", "exclusiveMinimum": 0, "default": 10.0},
+        "air_density_kg_m3": {"type": "number", "exclusiveMinimum": 0, "default": 1.2}
+      },
+      "default": {}
+    }
+  },
+  "default": {}
+}

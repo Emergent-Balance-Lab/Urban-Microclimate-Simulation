@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.1.0",
+  "scenario_id": "shipai-real-data-preflight-20260812",
+  "description": "广州石牌约 0.4 km 小区域已落盘真实数据资产的 V0 预检场景；只用于契约、来源、许可、覆盖和资源预检，不进入当前合成 runner。",
+  "contract_status": "target_design_not_runtime",
+  "execution_eligibility": "preflight_only",
+  "domain": {
+    "crs": "LOCAL_METRIC_CRS_TO_BE_SELECTED_DURING_PREPROCESSING",
+    "vertical_datum": null,
+    "bounds_m": {
+      "xmin": 0.0,
+      "ymin": 0.0,
+      "zmin": 0.0,
+      "xmax": 410.0,
+      "ymax": 445.0,
+      "zmax": 120.0
+    },
+    "grid": {
+      "dx_m": 10.0,
+      "dy_m": 10.0,
+      "dz_m": 5.0,
+      "max_cells": 60000
+    }
+  },
+  "time": {
+    "start": "2024-06-01T00:00:00Z",
+    "end": "2024-06-02T23:00:00Z",
+    "timezone": "Asia/Shanghai",
+    "spinup_seconds": 0
+  },
+  "asset_manifest_ref": {
+    "manifest_id": "shipai-pilot-local-assets-20260812",
+    "uri": "data/shipai_pilot/asset_manifest.json",
+    "sha256": "94fcb2ffd57fee873b29f923c808cfa71c768213fafacb148df28eec37eced7e"
+  },
+  "normalized_pilot_bundle_ref": {
+    "uri": "data/candidates/pilot_normalized_bundle.json",
+    "sha256": "b615fd739345cb1245df60dbbece28142ef503ef384456a6b42c3c769c0fa886",
+    "adapter_status": "QC_COMPLETE_SIMULATION_BLOCKED",
+    "simulation_eligibility": "BLOCKED_MISSING_BUILDING_HEIGHTS"
+  },
+  "building_height_candidate_ref": {
+    "uri": "data/candidates/shipai_building_height_candidate.json",
+    "sha256": "78fe89bf96a4d532ae024f2ff68906237260f5a78b351f202eafb88800c598c5",
+    "status": "SOURCE_ARCHIVE_VERIFIED_MATCH_NOT_RUN",
+    "execution_eligibility": "BLOCKED_CANDIDATE_ONLY"
+  },
+  "outputs": {
+    "core_metrics": [
+      "air_temperature_K",
+      "surface_temperature_K",
+      "evaporation_flux_kg_m2_s",
+      "evaporation_depth_mm"
+    ],
+    "snapshot_interval_seconds": 60,
+    "aggregation_windows": ["minute", "hour", "day"]
+  },
+  "provenance": {
+    "created_at": "2026-08-12T00:00:00+08:00",
+    "created_by": "Design/Contracts Agent",
+    "scenario_sha256": null,
+    "limitations": [
+      "This controlled preflight fixture binds the current local AssetManifest hash, but the scenario self-hash remains null until a future registry freezes the complete object.",
+      "The AOI bbox and local metric bounds are screening approximations, not authoritative survey geometry.",
+      "The 10 m target grid is an intended model discretization, not the observation resolution of GLO-90, NASA POWER or its GPM-derived precipitation.",
+      "No asset adapter, compatibility validator or real-data simulation route is claimed to be connected."
+    ]
+  }
+}

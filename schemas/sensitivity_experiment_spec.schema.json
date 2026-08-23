@@ -1,0 +1,514 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simurisk.local/urban-microclimate/schemas/sensitivity_experiment_spec.schema.json",
+  "title": "BoundedSyntheticSensitivityExperimentSpec",
+  "description": "Fail-closed target contract for paired time-step and spatial-refinement sensitivity screens. It is synthetic-only and cannot establish numerical convergence or scientific validity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "experiment_type",
+    "contract_status",
+    "execution_admission",
+    "claim_ceiling",
+    "scope",
+    "shared_case",
+    "families",
+    "thresholds",
+    "resources",
+    "required_outputs",
+    "prohibitions",
+    "result_contract_ref"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "experiment_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"},
+    "experiment_type": {"const": "BOUNDED_SYNTHETIC_NUMERICAL_SENSITIVITY"},
+    "contract_status": {"const": "TARGET_DESIGN_NOT_RUNTIME_WIRED"},
+    "execution_admission": {
+      "enum": ["BLOCKED_PENDING_THRESHOLD_REGISTRATION", "BOUNDED_TEST_ONLY"]
+    },
+    "claim_ceiling": {"const": "ENGINEERING_SENSITIVITY_SCREEN_ONLY_NOT_CONVERGENCE_PROOF"},
+    "scope": {"$ref": "#/$defs/scope"},
+    "shared_case": {"$ref": "#/$defs/sharedCase"},
+    "families": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time_step_refinement", "spatial_refinement"],
+      "properties": {
+        "time_step_refinement": {"$ref": "#/$defs/timeFamily"},
+        "spatial_refinement": {"$ref": "#/$defs/spatialFamily"}
+      }
+    },
+    "thresholds": {"$ref": "#/$defs/thresholdRegistry"},
+    "resources": {"$ref": "#/$defs/resources"},
+    "required_outputs": {
+      "const": [
+        "final_mean_air_temperature_c",
+        "final_mean_surface_temperature_c",
+        "cumulative_evaporation_mean_kg_m2",
+        "augmented_water_residual_mean_kg_m2",
+        "surface_energy_residual_mean_j_m2"
+      ]
+    },
+    "prohibitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "real_data",
+        "network_access",
+        "server_execution",
+        "formal_simulation",
+        "voxel_detail_comparison",
+        "scientific_convergence_claim",
+        "scientific_validation_claim"
+      ],
+      "properties": {
+        "real_data": {"const": true},
+        "network_access": {"const": true},
+        "server_execution": {"const": true},
+        "formal_simulation": {"const": true},
+        "voxel_detail_comparison": {"const": true},
+        "scientific_convergence_claim": {"const": true},
+        "scientific_validation_claim": {"const": true}
+      },
+      "description": "Every true property is prohibited, not enabled."
+    },
+    "result_contract_ref": {"const": "schemas/sensitivity_experiment_result.schema.json"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "thresholds": {
+            "properties": {"registration_status": {"const": "PENDING_PRE_REGISTRATION"}},
+            "required": ["registration_status"]
+          }
+        },
+        "required": ["thresholds"]
+      },
+      "then": {
+        "properties": {
+          "execution_admission": {"const": "BLOCKED_PENDING_THRESHOLD_REGISTRATION"}
+        }
+      },
+      "else": {
+        "properties": {"execution_admission": {"const": "BOUNDED_TEST_ONLY"}}
+      }
+    }
+  ],
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_mode",
+        "real_data_asset_refs",
+        "network_access",
+        "server_mode",
+        "formal_simulation",
+        "scientific_validation_status"
+      ],
+      "properties": {
+        "data_mode": {"const": "SYNTHETIC_ONLY"},
+        "real_data_asset_refs": {"type": "array", "maxItems": 0},
+        "network_access": {"const": false},
+        "server_mode": {"const": false},
+        "formal_simulation": {"const": false},
+        "scientific_validation_status": {"const": "NOT_VALIDATED"}
+      }
+    },
+    "sharedCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "duration_seconds",
+        "scene_mode",
+        "physical_extent_m",
+        "inputs",
+        "forcing",
+        "physics",
+        "invariant_fields",
+        "procedural_urban_family_admission"
+      ],
+      "properties": {
+        "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "scene_mode": {"const": "FLAT_HOMOGENEOUS_NO_BUILDING"},
+        "physical_extent_m": {"$ref": "#/$defs/extent"},
+        "inputs": {"$ref": "#/$defs/flatInputs"},
+        "forcing": {"$ref": "#/$defs/forcing"},
+        "physics": {"$ref": "#/$defs/physics"},
+        "invariant_fields": {
+          "const": [
+            "seed",
+            "duration_seconds",
+            "physical_extent_m",
+            "scene_mode",
+            "inputs",
+            "forcing",
+            "physics"
+          ]
+        },
+        "procedural_urban_family_admission": {
+          "const": "INPUT_PIPELINE_ROBUSTNESS_ONLY_NOT_SPATIAL_REFINEMENT"
+        }
+      }
+    },
+    "extent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": {"type": "number", "exclusiveMinimum": 0},
+        "y": {"type": "number", "exclusiveMinimum": 0},
+        "z": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "flatInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_elevation_m",
+        "dem_amplitude_m",
+        "building_fraction",
+        "building_min_height_m",
+        "building_max_height_m",
+        "initial_air_temperature_c",
+        "initial_surface_temperature_c",
+        "initial_relative_humidity",
+        "initial_surface_water_kg_m2",
+        "vegetation_fraction",
+        "wind_m_s"
+      ],
+      "properties": {
+        "base_elevation_m": {"const": 0},
+        "dem_amplitude_m": {"const": 0},
+        "building_fraction": {"const": 0},
+        "building_min_height_m": {"const": 0},
+        "building_max_height_m": {"const": 0},
+        "initial_air_temperature_c": {"type": "number"},
+        "initial_surface_temperature_c": {"type": "number"},
+        "initial_relative_humidity": {"type": "number", "minimum": 0, "maximum": 1},
+        "initial_surface_water_kg_m2": {"type": "number", "minimum": 0},
+        "vegetation_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "wind_m_s": {
+          "type": "array",
+          "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "forcing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "solar_peak_w_m2",
+        "cloud_mean",
+        "cloud_amplitude",
+        "cloud_period_hours",
+        "rain_peak_mm_h",
+        "rain_start_fraction",
+        "rain_duration_fraction",
+        "background_air_temperature_c"
+      ],
+      "properties": {
+        "solar_peak_w_m2": {"type": "number", "minimum": 0},
+        "cloud_mean": {"type": "number", "minimum": 0, "maximum": 1},
+        "cloud_amplitude": {"type": "number", "minimum": 0, "maximum": 1},
+        "cloud_period_hours": {"type": "number", "exclusiveMinimum": 0},
+        "rain_peak_mm_h": {"type": "number", "minimum": 0},
+        "rain_start_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "rain_duration_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "background_air_temperature_c": {"type": "number"}
+      }
+    },
+    "physics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "air_thermal_diffusivity_m2_s",
+        "humidity_diffusivity_m2_s",
+        "cfl_limit",
+        "diffusion_limit",
+        "surface_exchange_timescale_s",
+        "surface_radiative_timescale_s",
+        "solar_gain_k_per_w_m2_s",
+        "evaporation_coefficient_kg_m2_s",
+        "evapotranspiration_multiplier",
+        "latent_heat_j_kg",
+        "surface_heat_capacity_j_m2_k",
+        "humidity_mixing_depth_m",
+        "air_density_kg_m3"
+      ],
+      "properties": {
+        "air_thermal_diffusivity_m2_s": {"type": "number", "minimum": 0},
+        "humidity_diffusivity_m2_s": {"type": "number", "minimum": 0},
+        "cfl_limit": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "diffusion_limit": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5},
+        "surface_exchange_timescale_s": {"type": "number", "exclusiveMinimum": 0},
+        "surface_radiative_timescale_s": {"type": "number", "exclusiveMinimum": 0},
+        "solar_gain_k_per_w_m2_s": {"type": "number", "minimum": 0},
+        "evaporation_coefficient_kg_m2_s": {"type": "number", "minimum": 0},
+        "evapotranspiration_multiplier": {"type": "number", "minimum": 0},
+        "latent_heat_j_kg": {"type": "number", "exclusiveMinimum": 0},
+        "surface_heat_capacity_j_m2_k": {"type": "number", "exclusiveMinimum": 0},
+        "humidity_mixing_depth_m": {"type": "number", "exclusiveMinimum": 0},
+        "air_density_kg_m3": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nx", "ny", "nz", "dx_m", "dy_m", "dz_m"],
+      "properties": {
+        "nx": {"type": "integer", "minimum": 3},
+        "ny": {"type": "integer", "minimum": 3},
+        "nz": {"type": "integer", "minimum": 2},
+        "dx_m": {"type": "number", "exclusiveMinimum": 0},
+        "dy_m": {"type": "number", "exclusiveMinimum": 0},
+        "dz_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "steps", "auto_substep", "max_internal_substeps"],
+      "properties": {
+        "value": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"enum": ["minute", "hour", "day"]},
+        "steps": {"type": "integer", "minimum": 1},
+        "auto_substep": {"type": "boolean"},
+        "max_internal_substeps": {"type": "integer", "minimum": 1, "maximum": 10000}
+      }
+    },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["member_id", "grid", "time"],
+      "properties": {
+        "member_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"},
+        "grid": {"$ref": "#/$defs/grid"},
+        "time": {"$ref": "#/$defs/time"}
+      }
+    },
+    "nonSubsteppedMember": {
+      "allOf": [
+        {"$ref": "#/$defs/member"},
+        {
+          "properties": {
+            "time": {
+              "properties": {"auto_substep": {"const": false}},
+              "required": ["auto_substep"]
+            }
+          }
+        }
+      ]
+    },
+    "timeFamily": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family_kind",
+        "comparison_intent",
+        "coarse",
+        "refined",
+        "required_cross_field_checks"
+      ],
+      "properties": {
+        "family_kind": {"const": "TIME_STEP_REFINEMENT_PAIR"},
+        "comparison_intent": {"const": "INTERNAL_TIME_STEP_SENSITIVITY_SCREEN"},
+        "coarse": {"$ref": "#/$defs/nonSubsteppedMember"},
+        "refined": {"$ref": "#/$defs/nonSubsteppedMember"},
+        "required_cross_field_checks": {
+          "const": [
+            "same_seed",
+            "same_physical_extent",
+            "same_grid",
+            "same_total_duration",
+            "same_inputs",
+            "same_forcing",
+            "same_physics",
+            "automatic_substepping_disabled",
+            "refined_external_step_is_smaller",
+            "all_resource_limits_met"
+          ]
+        }
+      }
+    },
+    "spatialFamily": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family_kind",
+        "comparison_intent",
+        "scene_requirement",
+        "refinement_ratio",
+        "coarse",
+        "refined",
+        "required_cross_field_checks"
+      ],
+      "properties": {
+        "family_kind": {"const": "SPATIAL_REFINEMENT_PAIR"},
+        "comparison_intent": {"const": "AGGREGATE_SPATIAL_DISCRETIZATION_SENSITIVITY_SCREEN"},
+        "scene_requirement": {"const": "FLAT_HOMOGENEOUS_NO_BUILDING_ONLY"},
+        "refinement_ratio": {"type": "integer", "minimum": 2, "maximum": 4},
+        "coarse": {"$ref": "#/$defs/nonSubsteppedMember"},
+        "refined": {"$ref": "#/$defs/nonSubsteppedMember"},
+        "required_cross_field_checks": {
+          "const": [
+            "same_seed",
+            "same_physical_extent",
+            "same_total_duration",
+            "same_external_time_grid",
+            "same_inputs",
+            "same_forcing",
+            "same_physics",
+            "same_auto_substep_setting",
+            "flat_homogeneous_no_building_scene",
+            "integer_isotropic_refinement",
+            "all_resource_limits_met"
+          ]
+        }
+      }
+    },
+    "threshold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator", "value", "unit", "registration_ref", "rationale"],
+      "properties": {
+        "operator": {"enum": ["ABS_PAIR_DELTA_LE", "MAX_ABS_PAIR_VALUE_LE"]},
+        "value": {"type": ["number", "null"], "minimum": 0},
+        "unit": {"enum": ["degC", "kg m-2", "J m-2"]},
+        "registration_ref": {"type": ["string", "null"], "minLength": 1},
+        "rationale": {"type": "string", "minLength": 1}
+      }
+    },
+    "thresholdRegistry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registration_status",
+        "registration_rule",
+        "decision_rule",
+        "metrics"
+      ],
+      "properties": {
+        "registration_status": {
+          "enum": ["PENDING_PRE_REGISTRATION", "REGISTERED_BEFORE_EXECUTION"]
+        },
+        "registration_rule": {
+          "const": "REGISTER_BEFORE_READING_ANY_FAMILY_RESULT_AND_JUSTIFY_FROM_NUMERICS_OR_USE_CASE"
+        },
+        "decision_rule": {
+          "const": "ALL_INVARIANTS_TRUE_AND_ALL_FIVE_REGISTERED_THRESHOLDS_MET_PER_FAMILY"
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "final_mean_air_temperature_c",
+            "final_mean_surface_temperature_c",
+            "cumulative_evaporation_mean_kg_m2",
+            "augmented_water_residual_mean_kg_m2",
+            "surface_energy_residual_mean_j_m2"
+          ],
+          "properties": {
+            "final_mean_air_temperature_c": {
+              "allOf": [
+                {"$ref": "#/$defs/threshold"},
+                {"properties": {"operator": {"const": "ABS_PAIR_DELTA_LE"}, "unit": {"const": "degC"}}}
+              ]
+            },
+            "final_mean_surface_temperature_c": {
+              "allOf": [
+                {"$ref": "#/$defs/threshold"},
+                {"properties": {"operator": {"const": "ABS_PAIR_DELTA_LE"}, "unit": {"const": "degC"}}}
+              ]
+            },
+            "cumulative_evaporation_mean_kg_m2": {
+              "allOf": [
+                {"$ref": "#/$defs/threshold"},
+                {"properties": {"operator": {"const": "ABS_PAIR_DELTA_LE"}, "unit": {"const": "kg m-2"}}}
+              ]
+            },
+            "augmented_water_residual_mean_kg_m2": {
+              "allOf": [
+                {"$ref": "#/$defs/threshold"},
+                {"properties": {"operator": {"const": "MAX_ABS_PAIR_VALUE_LE"}, "unit": {"const": "kg m-2"}}}
+              ]
+            },
+            "surface_energy_residual_mean_j_m2": {
+              "allOf": [
+                {"$ref": "#/$defs/threshold"},
+                {"properties": {"operator": {"const": "MAX_ABS_PAIR_VALUE_LE"}, "unit": {"const": "J m-2"}}}
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"registration_status": {"const": "PENDING_PRE_REGISTRATION"}},
+            "required": ["registration_status"]
+          },
+          "then": {
+            "properties": {
+              "metrics": {
+                "properties": {
+                  "final_mean_air_temperature_c": {"properties": {"value": {"type": "null"}, "registration_ref": {"type": "null"}}},
+                  "final_mean_surface_temperature_c": {"properties": {"value": {"type": "null"}, "registration_ref": {"type": "null"}}},
+                  "cumulative_evaporation_mean_kg_m2": {"properties": {"value": {"type": "null"}, "registration_ref": {"type": "null"}}},
+                  "augmented_water_residual_mean_kg_m2": {"properties": {"value": {"type": "null"}, "registration_ref": {"type": "null"}}},
+                  "surface_energy_residual_mean_j_m2": {"properties": {"value": {"type": "null"}, "registration_ref": {"type": "null"}}}
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "metrics": {
+                "properties": {
+                  "final_mean_air_temperature_c": {"properties": {"value": {"type": "number"}, "registration_ref": {"type": "string"}}},
+                  "final_mean_surface_temperature_c": {"properties": {"value": {"type": "number"}, "registration_ref": {"type": "string"}}},
+                  "cumulative_evaporation_mean_kg_m2": {"properties": {"value": {"type": "number"}, "registration_ref": {"type": "string"}}},
+                  "augmented_water_residual_mean_kg_m2": {"properties": {"value": {"type": "number"}, "registration_ref": {"type": "string"}}},
+                  "surface_energy_residual_mean_j_m2": {"properties": {"value": {"type": "number"}, "registration_ref": {"type": "string"}}}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_runs",
+        "max_cells_per_run",
+        "max_internal_updates_per_run",
+        "max_wall_seconds_total",
+        "max_memory_gb",
+        "max_disk_mb",
+        "workers",
+        "gpu_count"
+      ],
+      "properties": {
+        "max_runs": {"const": 4},
+        "max_cells_per_run": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "max_internal_updates_per_run": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "max_wall_seconds_total": {"type": "integer", "minimum": 1, "maximum": 900},
+        "max_memory_gb": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
+        "max_disk_mb": {"type": "number", "exclusiveMinimum": 0, "maximum": 1024},
+        "workers": {"const": 1},
+        "gpu_count": {"const": 0}
+      }
+    }
+  }
+}

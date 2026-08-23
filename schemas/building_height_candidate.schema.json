@@ -1,0 +1,587 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simurisk.local/urban-microclimate/schemas/building_height_candidate.schema.json",
+  "title": "ShipaiBuildingHeightCandidate",
+  "description": "A fail-closed contract for a model-derived building-height source and its optional matching analysis. Passing this schema never grants voxelization or simulation eligibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "title",
+    "status",
+    "execution_eligibility",
+    "area_of_interest",
+    "source_release",
+    "archive",
+    "source_tile",
+    "vertical_semantics",
+    "coverage",
+    "uncertainty",
+    "target_footprints",
+    "matching",
+    "licenses",
+    "quality_gates",
+    "alternatives",
+    "provenance",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "candidate_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"},
+    "title": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": [
+        "SOURCE_ARCHIVE_VERIFIED_MATCH_NOT_RUN",
+        "MATCH_QC_COMPLETE_SIMULATION_BLOCKED",
+        "REJECTED"
+      ]
+    },
+    "execution_eligibility": {"const": "BLOCKED_CANDIDATE_ONLY"},
+    "area_of_interest": {"$ref": "#/$defs/aoi"},
+    "source_release": {"$ref": "#/$defs/source_release"},
+    "archive": {"$ref": "#/$defs/archive"},
+    "source_tile": {"$ref": "#/$defs/source_tile"},
+    "vertical_semantics": {"$ref": "#/$defs/vertical_semantics"},
+    "coverage": {"$ref": "#/$defs/coverage"},
+    "uncertainty": {"$ref": "#/$defs/uncertainty"},
+    "target_footprints": {"$ref": "#/$defs/target_footprints"},
+    "matching": {"$ref": "#/$defs/matching"},
+    "licenses": {"$ref": "#/$defs/licenses"},
+    "quality_gates": {"$ref": "#/$defs/quality_gates"},
+    "alternatives": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/alternative"}
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "created_by", "source_links_checked_at"],
+      "properties": {
+        "created_at": {"type": "string", "format": "date-time"},
+        "created_by": {"type": "string", "minLength": 1},
+        "source_links_checked_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "SOURCE_ARCHIVE_VERIFIED_MATCH_NOT_RUN"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "matching": {
+            "properties": {
+              "status": {"const": "NOT_RUN"},
+              "aoi_source_feature_count": {"type": "null"},
+              "matched_target_count": {"type": "null"},
+              "target_any_intersection_count": {"type": "null"},
+              "threshold_sensitivity": {"maxItems": 0},
+              "candidate_records": {"maxItems": 0}
+            }
+          },
+          "coverage": {
+            "properties": {
+              "aoi_clip_status": {"const": "NOT_RUN"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "MATCH_QC_COMPLETE_SIMULATION_BLOCKED"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "matching": {
+            "properties": {
+              "status": {"const": "QC_COMPLETE"},
+              "aoi_source_feature_count": {"type": "integer", "minimum": 0},
+              "matched_target_count": {"type": "integer", "minimum": 0},
+              "target_any_intersection_count": {"type": "integer", "minimum": 0},
+              "threshold_sensitivity": {"minItems": 2},
+              "candidate_records": {"minItems": 1},
+              "working_crs": {"const": "EPSG:32649"}
+            }
+          },
+          "coverage": {
+            "properties": {
+              "aoi_clip_status": {"const": "QC_COMPLETE"}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "md5": {"type": "string", "pattern": "^[a-fA-F0-9]{32}$"},
+    "bbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["west", "south", "east", "north"],
+      "properties": {
+        "west": {"type": "number", "minimum": -180, "maximum": 180},
+        "south": {"type": "number", "minimum": -90, "maximum": 90},
+        "east": {"type": "number", "minimum": -180, "maximum": 180},
+        "north": {"type": "number", "minimum": -90, "maximum": 90}
+      }
+    },
+    "aoi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "crs", "bbox", "boundary_status"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "crs": {"const": "EPSG:4326"},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "boundary_status": {"const": "APPROXIMATE_SCREENING_BBOX"}
+      }
+    },
+    "source_release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product",
+        "dataset_doi",
+        "release_record",
+        "release_version",
+        "figshare_article_id",
+        "figshare_file_id",
+        "figshare_version",
+        "observation_year",
+        "method",
+        "measurement_class",
+        "paper_doi",
+        "license_name",
+        "attribution",
+        "official_metadata"
+      ],
+      "properties": {
+        "product": {"const": "3D-GloBFP"},
+        "dataset_doi": {"type": "string", "format": "uri"},
+        "release_record": {"type": "string", "format": "uri"},
+        "release_version": {"type": "string", "minLength": 1},
+        "figshare_article_id": {"type": "integer", "minimum": 1},
+        "figshare_file_id": {"type": "integer", "minimum": 1},
+        "figshare_version": {"type": "integer", "minimum": 1},
+        "observation_year": {"type": "integer", "minimum": 1900, "maximum": 2100},
+        "method": {"const": "XGBOOST_EO_AND_FOOTPRINT_MORPHOLOGY_ESTIMATE"},
+        "measurement_class": {"const": "MODEL_DERIVED_NOT_MEASURED"},
+        "paper_doi": {"type": "string", "format": "uri"},
+        "license_name": {"const": "CC BY 4.0"},
+        "attribution": {"type": "string", "minLength": 1},
+        "official_metadata": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/metadata_fingerprint"},
+          "allOf": [
+            {"contains": {"type": "object", "properties": {"role": {"const": "FIGSHARE_ARTICLE_V4_JSON"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+            {"contains": {"type": "object", "properties": {"role": {"const": "ZENODO_RECORD_JSON"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1},
+            {"contains": {"type": "object", "properties": {"role": {"const": "WORLD_GRID_INDEX"}}, "required": ["role"]}, "minContains": 1, "maxContains": 1}
+          ]
+        }
+      }
+    },
+    "metadata_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "path_base", "local_path", "bytes", "sha256", "media_type", "source_uri"],
+      "properties": {
+        "role": {"enum": ["FIGSHARE_ARTICLE_V4_JSON", "ZENODO_RECORD_JSON", "WORLD_GRID_INDEX"]},
+        "path_base": {"const": "urban_microclimate_project_root"},
+        "local_path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "media_type": {"type": "string", "minLength": 1},
+        "source_uri": {"type": "string", "format": "uri"}
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path_base",
+        "local_path",
+        "download_url",
+        "bytes",
+        "sha256",
+        "official_md5",
+        "media_type",
+        "member_count",
+        "integrity_status",
+        "verified_at"
+      ],
+      "properties": {
+        "path_base": {"const": "urban_microclimate_project_root"},
+        "local_path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "download_url": {"type": "string", "format": "uri"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "official_md5": {"$ref": "#/$defs/md5"},
+        "media_type": {"const": "application/zip"},
+        "member_count": {"type": "integer", "minimum": 1},
+        "integrity_status": {"const": "BYTES_SHA256_MD5_AND_SAFE_MEMBERS_VERIFIED"},
+        "verified_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "source_tile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grid_id",
+        "bbox",
+        "crs",
+        "crs_evidence",
+        "representation",
+        "feature_count",
+        "height_field",
+        "id_field",
+        "source_identity_scheme",
+        "native_horizontal_resolution"
+      ],
+      "properties": {
+        "grid_id": {"type": "integer", "minimum": 0},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "crs": {"const": "EPSG:4326"},
+        "crs_evidence": {"const": "ARCHIVE_PRJ_MEMBER_VERIFIED"},
+        "representation": {"const": "INDIVIDUAL_BUILDING_VECTOR_FOOTPRINTS"},
+        "feature_count": {"type": "integer", "minimum": 0},
+        "height_field": {"type": "string", "minLength": 1},
+        "id_field": {"type": ["string", "null"], "minLength": 1},
+        "source_identity_scheme": {"const": "SOURCE_RECORD_INDEX_STABLE_WITHIN_FROZEN_ARCHIVE"},
+        "native_horizontal_resolution": {"type": "null"}
+      }
+    },
+    "vertical_semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quantity",
+        "units",
+        "height_reference",
+        "vertical_reference_status",
+        "vertical_datum",
+        "roof_statistic",
+        "is_absolute_elevation",
+        "is_measured",
+        "intended_voxel_interpretation"
+      ],
+      "properties": {
+        "quantity": {"const": "building_height"},
+        "units": {"const": "m"},
+        "height_reference": {"const": "MODEL_ESTIMATED_RELATIVE_BUILDING_HEIGHT"},
+        "vertical_reference_status": {"const": "VERTICAL_REFERENCE_NOT_EXPLICIT_IN_RELEASE"},
+        "vertical_datum": {"type": "null"},
+        "roof_statistic": {"const": "NOT_SPECIFIED_BY_RELEASE"},
+        "is_absolute_elevation": {"const": false},
+        "is_measured": {"const": false},
+        "intended_voxel_interpretation": {"const": "EXTRUSION_HEIGHT_CANDIDATE_AFTER_MATCH_AND_VALIDATION_ONLY"}
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tile_contains_aoi",
+        "planned_clip_path",
+        "aoi_clip_status",
+        "aoi_clip_path",
+        "aoi_clip_sha256",
+        "aoi_feature_count",
+        "aoi_height_completeness"
+      ],
+      "properties": {
+        "tile_contains_aoi": {"const": true},
+        "planned_clip_path": {"const": "data/candidates/shipai_3d_globfp_aoi_source_footprints.geojson"},
+        "aoi_clip_status": {"enum": ["NOT_RUN", "QC_COMPLETE", "QC_FAILED"]},
+        "aoi_clip_path": {"type": ["string", "null"]},
+        "aoi_clip_sha256": {
+          "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+        },
+        "aoi_feature_count": {"type": ["integer", "null"], "minimum": 0},
+        "aoi_height_completeness": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"aoi_clip_status": {"const": "NOT_RUN"}}, "required": ["aoi_clip_status"]},
+          "then": {
+            "properties": {
+              "aoi_clip_path": {"type": "null"},
+              "aoi_clip_sha256": {"type": "null"},
+              "aoi_feature_count": {"type": "null"},
+              "aoi_height_completeness": {"type": "null"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"aoi_clip_status": {"const": "QC_COMPLETE"}}, "required": ["aoi_clip_status"]},
+          "then": {
+            "properties": {
+              "aoi_clip_path": {"const": "data/candidates/shipai_3d_globfp_aoi_source_footprints.geojson"},
+              "aoi_clip_sha256": {"$ref": "#/$defs/sha256"},
+              "aoi_feature_count": {"type": "integer", "minimum": 0},
+              "aoi_height_completeness": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"aoi_clip_status": {"const": "QC_FAILED"}}, "required": ["aoi_clip_status"]},
+          "then": {
+            "properties": {
+              "aoi_clip_path": {"type": "null"},
+              "aoi_clip_sha256": {"type": "null"},
+              "aoi_feature_count": {"type": "null"},
+              "aoi_height_completeness": {"type": "null"}
+            }
+          }
+        }
+      ]
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shipai_validation_status",
+        "shipai_rmse_m",
+        "per_feature_uncertainty_available",
+        "publication_rmse_range_m",
+        "china_comparison",
+        "publication_metric_scope",
+        "transferable_to_shipai",
+        "limitations"
+      ],
+      "properties": {
+        "shipai_validation_status": {"const": "NOT_VALIDATED"},
+        "shipai_rmse_m": {"type": "null"},
+        "per_feature_uncertainty_available": {"const": false},
+        "publication_rmse_range_m": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimum", "maximum"],
+          "properties": {
+            "minimum": {"type": "number", "minimum": 0},
+            "maximum": {"type": "number", "minimum": 0}
+          }
+        },
+        "china_comparison": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["correlation_r", "rmse_m", "scope", "usable_as_per_building_error"],
+          "properties": {
+            "correlation_r": {"type": "number", "minimum": -1, "maximum": 1},
+            "rmse_m": {"type": "number", "minimum": 0},
+            "scope": {"const": "PUBLISHED_CHINA_COMPARISON_REGIONAL_PRIOR"},
+            "usable_as_per_building_error": {"const": false}
+          }
+        },
+        "publication_metric_scope": {"const": "33_SUBREGION_MODEL_CROSS_VALIDATION_NOT_SHIPAI"},
+        "transferable_to_shipai": {"const": false},
+        "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "target_footprints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product",
+        "release",
+        "local_path",
+        "sha256",
+        "feature_count",
+        "height_non_null_count",
+        "floor_non_null_count",
+        "license"
+      ],
+      "properties": {
+        "product": {"const": "Overture Buildings"},
+        "release": {"type": "string", "minLength": 1},
+        "local_path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "feature_count": {"type": "integer", "minimum": 0},
+        "height_non_null_count": {"type": "integer", "minimum": 0},
+        "floor_non_null_count": {"type": "integer", "minimum": 0},
+        "license": {"const": "ODbL-1.0"}
+      }
+    },
+    "matching": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "operation",
+        "working_crs",
+        "candidate_output_path",
+        "assignment_rule",
+        "primary_iou_threshold",
+        "threshold_status",
+        "aoi_source_feature_count",
+        "target_any_intersection_count",
+        "matched_target_count",
+        "unmatched_target_count",
+        "ambiguous_target_count",
+        "threshold_sensitivity",
+        "aoi_height_summary_m",
+        "candidate_records",
+        "silent_imputation",
+        "writeback_to_target",
+        "admission_policy"
+      ],
+      "properties": {
+        "status": {"enum": ["NOT_RUN", "QC_COMPLETE", "QC_FAILED"]},
+        "operation": {"const": "AOI_SELECT_THEN_FULL_GEOMETRY_METRIC_OVERLAP_ANALYSIS"},
+        "working_crs": {"enum": ["LOCAL_METRIC_CRS_TO_BE_RECORDED_BY_ADAPTER", "EPSG:32649"]},
+        "candidate_output_path": {"type": "string", "pattern": "^data/candidates/(?!.*\\.\\.)(?!.*//)[A-Za-z0-9._/-]+\\.json$"},
+        "assignment_rule": {"const": "MAX_IOU_WITH_GLOBAL_ONE_TO_ONE_CONFLICT_CHECK"},
+        "primary_iou_threshold": {"const": 0.5},
+        "threshold_status": {"const": "SCREENING_ONLY_NOT_SCIENTIFICALLY_VALIDATED"},
+        "aoi_source_feature_count": {"type": ["integer", "null"], "minimum": 0},
+        "target_any_intersection_count": {"type": ["integer", "null"], "minimum": 0},
+        "matched_target_count": {"type": ["integer", "null"], "minimum": 0},
+        "unmatched_target_count": {"type": ["integer", "null"], "minimum": 0},
+        "ambiguous_target_count": {"type": ["integer", "null"], "minimum": 0},
+        "threshold_sensitivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["metric", "threshold", "target_count"],
+            "properties": {
+              "metric": {"enum": ["BEST_IOU", "TARGET_AREA_COVERAGE"]},
+              "threshold": {"type": "number", "minimum": 0, "maximum": 1},
+              "target_count": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "aoi_height_summary_m": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["minimum", "median", "mean", "maximum", "finite_positive_count"],
+              "properties": {
+                "minimum": {"type": "number"},
+                "median": {"type": "number"},
+                "mean": {"type": "number"},
+                "maximum": {"type": "number"},
+                "finite_positive_count": {"type": "integer", "minimum": 0}
+              }
+            }
+          ]
+        },
+        "candidate_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target_id", "decision", "source_id", "height_m", "best_iou", "target_area_coverage"],
+            "properties": {
+              "target_id": {"type": "string", "minLength": 1},
+              "decision": {"enum": ["HIGH_CONFIDENCE_CANDIDATE", "BELOW_PRIMARY_IOU", "AMBIGUOUS", "UNMATCHED", "REJECTED_INVALID"]},
+              "source_id": {"type": ["string", "null"]},
+              "height_m": {"type": ["number", "null"], "exclusiveMinimum": 0},
+              "best_iou": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+              "target_area_coverage": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+            }
+          }
+        },
+        "silent_imputation": {"const": false},
+        "writeback_to_target": {"const": false},
+        "admission_policy": {"const": "REPORT_CANDIDATES_ONLY_NO_HEIGHT_PROMOTION"}
+      }
+    },
+    "licenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["height_source", "target_database", "combination_review"],
+      "properties": {
+        "height_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "uri", "creator", "citation", "attribution", "change_notice", "attribution_required", "changes_notice_required", "commercial_use_license_barrier"],
+          "properties": {
+            "name": {"const": "CC BY 4.0"},
+            "uri": {"const": "https://creativecommons.org/licenses/by/4.0/"},
+            "creator": {"type": "string", "minLength": 1},
+            "citation": {"type": "string", "minLength": 1},
+            "attribution": {"type": "string", "minLength": 1},
+            "change_notice": {"type": "string", "minLength": 1},
+            "attribution_required": {"const": true},
+            "changes_notice_required": {"const": true},
+            "commercial_use_license_barrier": {"const": false}
+          }
+        },
+        "target_database": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "uri", "attribution_required", "share_alike_review_required"],
+          "properties": {
+            "name": {"const": "ODbL-1.0"},
+            "uri": {"const": "https://opendatacommons.org/licenses/odbl/1-0/"},
+            "attribution_required": {"const": true},
+            "share_alike_review_required": {"const": true}
+          }
+        },
+        "combination_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "by_nc_conflict", "public_redistribution", "reviewer", "decision_record"],
+          "properties": {
+            "status": {"const": "HUMAN_LICENSE_REVIEW_REQUIRED"},
+            "by_nc_conflict": {"const": false},
+            "public_redistribution": {"const": "BLOCKED_PENDING_REVIEW"},
+            "reviewer": {"type": "null"},
+            "decision_record": {"type": "null"}
+          }
+        }
+      }
+    },
+    "quality_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["no_promotion", "simulation_admission", "voxelization_admission", "fail_closed_reasons", "required_before_future_promotion"],
+      "properties": {
+        "no_promotion": {"const": true},
+        "simulation_admission": {"const": false},
+        "voxelization_admission": {"const": false},
+        "fail_closed_reasons": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "required_before_future_promotion": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "alternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["product", "catalogue_uri", "license", "representation", "native_resolution", "acquisition_status", "parent_archive_bytes", "local_path", "sha256", "license_combination", "blocking_reason"],
+      "properties": {
+        "product": {"type": "string", "minLength": 1},
+        "catalogue_uri": {"type": "string", "format": "uri"},
+        "license": {"type": "string", "minLength": 1},
+        "representation": {"enum": ["RASTER_HEIGHT_MAP", "VECTOR_BUILDING_HEIGHTS"]},
+        "native_resolution": {"type": ["string", "null"]},
+        "acquisition_status": {"const": "NOT_ACQUIRED_BLOCKED"},
+        "parent_archive_bytes": {"type": ["integer", "null"], "minimum": 1},
+        "local_path": {"type": "null"},
+        "sha256": {"type": "null"},
+        "license_combination": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["by_nc_restriction", "commercial_use", "overture_combination", "public_redistribution", "use_policy"],
+          "properties": {
+            "by_nc_restriction": {"const": true},
+            "commercial_use": {"const": "PROHIBITED_WITHOUT_SEPARATE_PERMISSION"},
+            "overture_combination": {"const": "HUMAN_LEGAL_REVIEW_REQUIRED"},
+            "public_redistribution": {"const": "BLOCKED_PENDING_REVIEW"},
+            "use_policy": {"const": "NONCOMMERCIAL_RESEARCH_ONLY_PENDING_REVIEW"}
+          }
+        },
+        "blocking_reason": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

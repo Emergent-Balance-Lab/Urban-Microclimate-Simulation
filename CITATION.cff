@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the repository and archived release when available."
+title: "Urban Micro-climate Simulation"
+type: software
+authors:
+  - family-names: Song
+    given-names: Chun
+repository-code: "https://github.com/Emergent-Balance-Lab/Urban-Microclimate-Simulation"
+url: "https://chun-song.com"
+version: 0.5.0
+date-released: 2026-08-23
+abstract: "A deterministic 3D voxel urban micro-climate research prototype with temperature, evaporation, evidence manifests, a live web simulator, local GIS import, and AOI selection."

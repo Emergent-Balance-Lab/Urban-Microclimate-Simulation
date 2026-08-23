@@ -1,0 +1,37 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# JavaScript / web builds
+web/node_modules/
+web/dist/
+web/.vinext/
+web/.wrangler/
+web/.next/
+web/tsconfig.tsbuildinfo
+
+# Generated execution artifacts
+runs/
+outputs/
+output/
+*.log
+
+# Third-party and local research assets
+reference/*.pdf
+data/raw/
+data/**/source/
+data/**/assets/
+*.zip
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.playwright-cli/
